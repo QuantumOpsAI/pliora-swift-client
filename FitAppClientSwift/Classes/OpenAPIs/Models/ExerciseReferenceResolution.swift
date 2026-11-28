@@ -18,7 +18,7 @@ public struct ExerciseReferenceResolution: Codable, JSONEncodable, Hashable {
         case notFound = "NOT_FOUND"
         case unknownDefaultOpenApi = "unknown_default_open_api"
     }
-    public static let catalogRefRule = StringRule(minLength: 1, maxLength: 256, pattern: "/^[A-Za-z0-9_-]+$/")
+    public static let catalogRefRule = StringRule(minLength: 1, maxLength: 256, pattern: "^[A-Za-z0-9_-]+$")
     public static let exerciseIdRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
     public static let variantIdRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
     /** Referência opaca de um exercício do catálogo que ainda pode não ter identidade no Pliora, emitida pelo servidor. **Não é o identificador da origem e não é derivável dele pelo cliente**: não tem formato, ordem nem significado, e só se compara por igualdade. Não é identidade durável — o servidor pode deixar de reconhecê-la —, e por isso o app a troca por `exerciseId` em `resolveExerciseReferences` ao confirmar a seleção e nunca a guarda nem a grava na prescrição. */

@@ -15,7 +15,7 @@ public struct WorkoutControlEndRestAndBeginPayload: Codable, JSONEncodable, Hash
 
     public static let restPeriodIdRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
     public static let exerciseExecutionIdRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
-    public static let setExecutionIdRule = StringRule(minLength: nil, maxLength: nil, pattern: "/^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/")
+    public static let setExecutionIdRule = StringRule(minLength: nil, maxLength: nil, pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$")
     /** Identificador público opaco. O cliente não deve inferir semântica, ordem ou tipo interno. */
     public var restPeriodId: String
     /** Identificador público opaco. O cliente não deve inferir semântica, ordem ou tipo interno. */

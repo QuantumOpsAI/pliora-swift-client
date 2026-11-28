@@ -15,7 +15,7 @@ public struct StudentPrivacyCatalogItemView: Codable, JSONEncodable, Hashable {
 
     public static let documentVersionRule = StringRule(minLength: 1, maxLength: 32, pattern: nil)
     public static let documentTextRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
-    public static let documentSha256Rule = StringRule(minLength: nil, maxLength: nil, pattern: "/^[0-9a-f]{64}$/")
+    public static let documentSha256Rule = StringRule(minLength: nil, maxLength: nil, pattern: "^[0-9a-f]{64}$")
     public static let declineConsequenceRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
     public static let titleRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
     public static let summaryRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)

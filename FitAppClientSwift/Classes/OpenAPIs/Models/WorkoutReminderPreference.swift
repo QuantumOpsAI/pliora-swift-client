@@ -13,7 +13,7 @@ import AnyCodable
 /** WEEKDAYS segue dias do domínio com followPlanDays; SEQUENCE exige weekdays confirmados explicitamente. Defaults não habilitam envio. */
 public struct WorkoutReminderPreference: Codable, JSONEncodable, Hashable {
 
-    public static let localTimeRule = StringRule(minLength: nil, maxLength: nil, pattern: "/^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/")
+    public static let localTimeRule = StringRule(minLength: nil, maxLength: nil, pattern: "^(?:[01][0-9]|2[0-3]):[0-5][0-9]$")
     public static let weekdaysRule = ArrayRule(minItems: 1, maxItems: 7, uniqueItems: true)
     public var enabled: Bool = false
     public var localTime: String

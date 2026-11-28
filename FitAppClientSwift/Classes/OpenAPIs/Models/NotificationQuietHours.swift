@@ -13,8 +13,8 @@ import AnyCodable
 /** Quando enabled&#x3D;true, startLocal e endLocal devem diferir (422); permite atravessar meia-noite. */
 public struct NotificationQuietHours: Codable, JSONEncodable, Hashable {
 
-    public static let startLocalRule = StringRule(minLength: nil, maxLength: nil, pattern: "/^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/")
-    public static let endLocalRule = StringRule(minLength: nil, maxLength: nil, pattern: "/^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/")
+    public static let startLocalRule = StringRule(minLength: nil, maxLength: nil, pattern: "^(?:[01][0-9]|2[0-3]):[0-5][0-9]$")
+    public static let endLocalRule = StringRule(minLength: nil, maxLength: nil, pattern: "^(?:[01][0-9]|2[0-3]):[0-5][0-9]$")
     public var enabled: Bool
     public var startLocal: String
     public var endLocal: String

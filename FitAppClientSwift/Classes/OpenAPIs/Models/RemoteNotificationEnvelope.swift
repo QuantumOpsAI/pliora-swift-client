@@ -17,7 +17,7 @@ public struct RemoteNotificationEnvelope: Codable, JSONEncodable, Hashable {
         case openNotification = "OPEN_NOTIFICATION"
         case unknownDefaultOpenApi = "unknown_default_open_api"
     }
-    public static let notificationIdRule = StringRule(minLength: nil, maxLength: nil, pattern: "/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/")
+    public static let notificationIdRule = StringRule(minLength: nil, maxLength: nil, pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$")
     /** UUIDv4 aleatório canônico minúsculo, não é bearer. Nunca deriva de entidade de domínio. */
     public var notificationId: UUID
     public var signal: Signal

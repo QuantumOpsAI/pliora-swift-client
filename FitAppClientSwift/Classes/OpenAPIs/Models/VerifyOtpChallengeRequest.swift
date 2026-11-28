@@ -12,7 +12,7 @@ import AnyCodable
 
 public struct VerifyOtpChallengeRequest: Codable, JSONEncodable, Hashable {
 
-    public static let codeRule = StringRule(minLength: nil, maxLength: nil, pattern: "/^[0-9]{8}$/")
+    public static let codeRule = StringRule(minLength: nil, maxLength: nil, pattern: "^[0-9]{8}$")
     /** Código numérico de uso único com exatamente oito dígitos. */
     public var code: String
     public var device: DeviceContext

@@ -19,7 +19,7 @@ public struct OfflineWorkoutBundleItem: Codable, JSONEncodable, Hashable {
     }
     public static let entityIdRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
     public static let revisionRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
-    public static let lastCommandIdRule = StringRule(minLength: nil, maxLength: nil, pattern: "/^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/")
+    public static let lastCommandIdRule = StringRule(minLength: nil, maxLength: nil, pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$")
     public var entityType: SyncEntityType
     /** Identificador público opaco. O cliente não deve inferir semântica, ordem ou tipo interno. */
     public var entityId: String

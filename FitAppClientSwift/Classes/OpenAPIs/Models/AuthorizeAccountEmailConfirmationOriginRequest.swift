@@ -20,7 +20,7 @@ public struct AuthorizeAccountEmailConfirmationOriginRequest: Codable, JSONEncod
     public static let originIntentIdRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
     public static let proofRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
     public static let originChallengeIdRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
-    public static let codeRule = StringRule(minLength: 6, maxLength: 6, pattern: "/^[0-9]{6}$/")
+    public static let codeRule = StringRule(minLength: 6, maxLength: 6, pattern: "^[0-9]{6}$")
     public var method: Method
     /** Identificador público opaco. O cliente não deve inferir semântica, ordem ou tipo interno. */
     public var originIntentId: String

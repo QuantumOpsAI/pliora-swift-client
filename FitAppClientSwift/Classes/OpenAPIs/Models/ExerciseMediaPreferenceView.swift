@@ -13,8 +13,8 @@ import AnyCodable
 /** Preferência de vídeo do personal. &#x60;null&#x60; significa \&quot;sem preferência\&quot; naquele campo. &#x60;revision&#x60; é opaca e é o valor a ecoar em &#x60;If-Match&#x60;; existe mesmo para quem nunca escolheu. */
 public struct ExerciseMediaPreferenceView: Codable, JSONEncodable, Hashable {
 
-    public static let demonstratorRule = StringRule(minLength: nil, maxLength: nil, pattern: "/^[A-Z][A-Z0-9_]{1,31}$/")
-    public static let angleRule = StringRule(minLength: nil, maxLength: nil, pattern: "/^[A-Z][A-Z0-9_]{1,31}$/")
+    public static let demonstratorRule = StringRule(minLength: nil, maxLength: nil, pattern: "^[A-Z][A-Z0-9_]{1,31}$")
+    public static let angleRule = StringRule(minLength: nil, maxLength: nil, pattern: "^[A-Z][A-Z0-9_]{1,31}$")
     public static let revisionRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
     /** Código opaco de `ExerciseMediaDemonstrator`, lido de um asset; nulo é \"sem preferência\". */
     public var demonstrator: String?

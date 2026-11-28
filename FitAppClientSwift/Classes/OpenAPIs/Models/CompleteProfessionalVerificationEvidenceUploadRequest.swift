@@ -14,7 +14,7 @@ import AnyCodable
 public struct CompleteProfessionalVerificationEvidenceUploadRequest: Codable, JSONEncodable, Hashable {
 
     public static let sizeBytesRule = NumericRule<Int>(minimum: 1, exclusiveMinimum: false, maximum: 20971520, exclusiveMaximum: false, multipleOf: nil)
-    public static let checksumSha256Rule = StringRule(minLength: nil, maxLength: nil, pattern: "/^[0-9a-f]{64}$/")
+    public static let checksumSha256Rule = StringRule(minLength: nil, maxLength: nil, pattern: "^[0-9a-f]{64}$")
     /** Tamanho exato em bytes efetivamente entregues, no máximo 20 MB. */
     public var sizeBytes: Int
     /** SHA-256 do conteúdo entregue, em minúsculas hexadecimais. Divergir do que o servidor calcula responde `422 VERIFICATION_CHECKSUM_MISMATCH`. */

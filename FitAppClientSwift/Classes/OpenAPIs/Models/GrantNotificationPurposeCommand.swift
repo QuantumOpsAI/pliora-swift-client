@@ -17,7 +17,7 @@ public struct GrantNotificationPurposeCommand: Codable, JSONEncodable, Hashable 
         case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public static let documentVersionRule = StringRule(minLength: 1, maxLength: 128, pattern: nil)
-    public static let documentDigestRule = StringRule(minLength: nil, maxLength: nil, pattern: "/^[0-9a-f]{64}$/")
+    public static let documentDigestRule = StringRule(minLength: nil, maxLength: nil, pattern: "^[0-9a-f]{64}$")
     public var decision: Decision
     public var documentVersion: String
     public var documentDigest: String

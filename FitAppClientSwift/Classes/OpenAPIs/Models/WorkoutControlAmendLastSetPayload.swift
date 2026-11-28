@@ -13,7 +13,7 @@ import AnyCodable
 /** AMEND_LAST_SET somente na última série prescrita COMPLETED/PARTIAL elegível de sessão IN_PROGRESS, inclusive pausada; validar setExecutionId/expectedSetRevision publicados. Sem reason ou instante declarado: emenda guarda motivo não informado (null), nunca DATA_ENTRY_ERROR/OTHER inferidos. replacement é correção deliberada; duração pode ser corrigida após o fato e conserva a medida original. RPE prévio, alvo capturado, descanso, fase, início e contagem permanecem. Substituição idêntica é recusada. A emenda nova usa UUIDv7 canônico lowercase. */
 public struct WorkoutControlAmendLastSetPayload: Codable, JSONEncodable, Hashable {
 
-    public static let amendmentIdRule = StringRule(minLength: nil, maxLength: nil, pattern: "/^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/")
+    public static let amendmentIdRule = StringRule(minLength: nil, maxLength: nil, pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$")
     public static let setExecutionIdRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
     public static let expectedSetRevisionRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
     /** Identidade gerada no cliente como UUIDv7 RFC9562, adotada sem reemissão; permanece opaca ao cliente. Wire canônico lowercase; não aceitar grafia alternativa para a mesma chave. */

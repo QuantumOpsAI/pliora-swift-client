@@ -14,7 +14,7 @@ import AnyCodable
 public struct ConfirmAccountEmailRequest: Codable, JSONEncodable, Hashable {
 
     public static let destinationChallengeIdRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
-    public static let codeRule = StringRule(minLength: 6, maxLength: 6, pattern: "/^[0-9]{6}$/")
+    public static let codeRule = StringRule(minLength: 6, maxLength: 6, pattern: "^[0-9]{6}$")
     /** Identificador público opaco. O cliente não deve inferir semântica, ordem ou tipo interno. */
     public var destinationChallengeId: String
     public var code: String

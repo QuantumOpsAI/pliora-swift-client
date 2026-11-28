@@ -13,7 +13,7 @@ import AnyCodable
 public struct SavePersonalSpecialtiesRequest: Codable, JSONEncodable, Hashable {
 
     public static let specialtiesRule = ArrayRule(minItems: 1, maxItems: nil, uniqueItems: true)
-    public static let otherSpecialtyRule = StringRule(minLength: 1, maxLength: 80, pattern: "/^(?!\\s*(?:[-+>]|[0-9]+\\.)\\s)(?!.*(?:[*_`#\\[\\]<>|]|---)).+$/")
+    public static let otherSpecialtyRule = StringRule(minLength: 1, maxLength: 80, pattern: "^(?!\\s*(?:[-+>]|[0-9]+\\.)\\s)(?!.*(?:[*_`#\\[\\]<>|]|---)).+$")
     public static let revisionRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
     public var specialties: Set<PersonalSpecialty>
     /** Texto após trim, sem Markdown ou HTML; permitido somente com OTHER. */

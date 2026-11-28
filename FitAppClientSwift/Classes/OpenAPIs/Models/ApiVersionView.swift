@@ -22,8 +22,8 @@ public struct ApiVersionView: Codable, JSONEncodable, Hashable {
         case ios = "IOS"
         case unknownDefaultOpenApi = "unknown_default_open_api"
     }
-    public static let contractVersionRule = StringRule(minLength: nil, maxLength: nil, pattern: "/^[0-9]+\\.[0-9]+\\.[0-9]+$/")
-    public static let minimumCompatibleContractVersionRule = StringRule(minLength: nil, maxLength: nil, pattern: "/^[0-9]+\\.[0-9]+\\.[0-9]+$/")
+    public static let contractVersionRule = StringRule(minLength: nil, maxLength: nil, pattern: "^[0-9]+\\.[0-9]+\\.[0-9]+$")
+    public static let minimumCompatibleContractVersionRule = StringRule(minLength: nil, maxLength: nil, pattern: "^[0-9]+\\.[0-9]+\\.[0-9]+$")
     public static let consumersRule = ArrayRule(minItems: 3, maxItems: nil, uniqueItems: true)
     /** Major version presente no base path público. */
     public var apiVersion: ApiVersion

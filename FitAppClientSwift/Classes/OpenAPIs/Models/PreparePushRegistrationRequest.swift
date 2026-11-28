@@ -13,7 +13,7 @@ import AnyCodable
 /** Locale omitido primeiro registro usa pt-BR; intenção inclui locale resolvido. Capabilities remotas só após cancelamento local comprovado. Permission negada/desconhecida exige DELETE; não autoriza registro. Campos de intenção devem coincidir integralmente com preparo. */
 public struct PreparePushRegistrationRequest: Codable, JSONEncodable, Hashable {
 
-    public static let installationIdRule = StringRule(minLength: 16, maxLength: 128, pattern: "/^[A-Za-z0-9_-]+$/")
+    public static let installationIdRule = StringRule(minLength: 16, maxLength: 128, pattern: "^[A-Za-z0-9_-]+$")
     public static let tokenRule = StringRule(minLength: 1, maxLength: 4096, pattern: nil)
     public static let capabilitiesRule = ArrayRule(minItems: nil, maxItems: 3, uniqueItems: true)
     /** Identidade opaca da instalação, **gerada pelo app** na conta que a registra: alfanumérica estável, sem espaço e sem pontuação fora `-` e `_`, e **nunca** identificador físico do aparelho — nem serial, IMEI, MAC, `ANDROID_ID`, `identifierForVendor` nem qualquer valor emitido por hardware, SO ou provedor de push. O servidor não a interpreta nem a expõe a outra conta; troca de conta gera identidade nova e exige preparo do novo binding; fencing atômico invalida o destino/token anterior antes de ativar o novo. */

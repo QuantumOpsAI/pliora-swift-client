@@ -22,7 +22,7 @@ public struct ActivityDigestReference: Codable, JSONEncodable, Hashable {
         case actions = "ACTIONS"
         case unknownDefaultOpenApi = "unknown_default_open_api"
     }
-    public static let digestIdRule = StringRule(minLength: nil, maxLength: nil, pattern: "/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/")
+    public static let digestIdRule = StringRule(minLength: nil, maxLength: nil, pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$")
     public static let deliveryTimeZoneSnapshotRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
     public static let itemCountRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: nil, exclusiveMaximum: false, multipleOf: nil)
     /** UUIDv4 aleatório canônico minúsculo, não é bearer. Nunca deriva de entidade de domínio. */

@@ -12,7 +12,7 @@ import AnyCodable
 
 public struct ExerciseCatalogFilterOption: Codable, JSONEncodable, Hashable {
 
-    public static let codeRule = StringRule(minLength: 1, maxLength: 64, pattern: "/^[A-Za-z0-9_.-]+$/")
+    public static let codeRule = StringRule(minLength: 1, maxLength: 64, pattern: "^[A-Za-z0-9_.-]+$")
     public static let labelRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
     public static let countRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: nil, exclusiveMaximum: false, multipleOf: nil)
     /** Código opaco de uma opção de filtro, emitido por `getExerciseCatalogFilters`. É vocabulário **aberto** lido da origem: não é enum, o app não o interpreta nem o traduz, e só o repassa e o compara por igualdade. */

@@ -18,7 +18,7 @@ public struct PlatformContactChannelGrant: Codable, JSONEncodable, Hashable {
         case voice = "VOICE"
         case unknownDefaultOpenApi = "unknown_default_open_api"
     }
-    public static let textVersionRule = StringRule(minLength: 1, maxLength: 64, pattern: "/^[A-Za-z0-9._:-]{1,64}$/")
+    public static let textVersionRule = StringRule(minLength: 1, maxLength: 64, pattern: "^[A-Za-z0-9._:-]{1,64}$")
     public var channel: Channel
     /** Versão aprovada no catálogo público do texto de autorização do canal. */
     public var textVersion: String

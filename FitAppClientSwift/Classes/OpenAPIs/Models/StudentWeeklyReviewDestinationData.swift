@@ -12,7 +12,7 @@ import AnyCodable
 
 public struct StudentWeeklyReviewDestinationData: Codable, JSONEncodable, Hashable {
 
-    public static let reviewIdRule = StringRule(minLength: nil, maxLength: nil, pattern: "/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/")
+    public static let reviewIdRule = StringRule(minLength: nil, maxLength: nil, pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$")
     /** UUIDv4 aleatório canônico minúsculo, não é bearer. Nunca deriva de entidade de domínio. */
     public var reviewId: UUID
 

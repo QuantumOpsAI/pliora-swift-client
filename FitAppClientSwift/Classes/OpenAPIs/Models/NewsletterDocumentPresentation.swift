@@ -13,10 +13,10 @@ import AnyCodable
 /** Emissão técnica do documento NEWSLETTER_OPT_IN vigente, com texto, versão e digest do mesmo snapshot do catálogo e a ref que o pedido de confirmação dupla consome (§8.1). Não concede consentimento nem afirma leitura; a mesma forma vale para qualquer elegibilidade (§8.2). */
 public struct NewsletterDocumentPresentation: Codable, JSONEncodable, Hashable {
 
-    public static let documentVersionRule = StringRule(minLength: 1, maxLength: 128, pattern: "/^[\\x21-\\x7E]+$/")
-    public static let documentDigestRule = StringRule(minLength: nil, maxLength: nil, pattern: "/^[0-9a-f]{64}$/")
+    public static let documentVersionRule = StringRule(minLength: 1, maxLength: 128, pattern: "^[\\x21-\\x7E]+$")
+    public static let documentDigestRule = StringRule(minLength: nil, maxLength: nil, pattern: "^[0-9a-f]{64}$")
     public static let documentTextRule = StringRule(minLength: 1, maxLength: 65536, pattern: nil)
-    public static let presentationRefRule = StringRule(minLength: 43, maxLength: 43, pattern: "/^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$/")
+    public static let presentationRefRule = StringRule(minLength: 43, maxLength: 43, pattern: "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$")
     /** Versão ASCII do documento aprovado, resolvida pelo catálogo do servidor. */
     public var documentVersion: String
     /** SHA-256, em hexadecimal minúsculo, dos bytes UTF-8 exatos de documentText. */

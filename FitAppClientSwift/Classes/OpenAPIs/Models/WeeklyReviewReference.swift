@@ -13,7 +13,7 @@ import AnyCodable
 /** Intervalo ISO MONDAY até MONDAY exclusiva imutável; contagens revalidadas no acesso. */
 public struct WeeklyReviewReference: Codable, JSONEncodable, Hashable {
 
-    public static let reviewIdRule = StringRule(minLength: nil, maxLength: nil, pattern: "/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/")
+    public static let reviewIdRule = StringRule(minLength: nil, maxLength: nil, pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$")
     public static let businessTimeZoneSnapshotRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
     public static let completedSessionCountRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: nil, exclusiveMaximum: false, multipleOf: nil)
     /** UUIDv4 aleatório canônico minúsculo, não é bearer. Nunca deriva de entidade de domínio. */

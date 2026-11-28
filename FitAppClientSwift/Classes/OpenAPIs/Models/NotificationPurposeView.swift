@@ -19,7 +19,7 @@ public struct NotificationPurposeView: Codable, JSONEncodable, Hashable {
         case revoked = "REVOKED"
         case unknownDefaultOpenApi = "unknown_default_open_api"
     }
-    public static let revisionRule = StringRule(minLength: nil, maxLength: nil, pattern: "/^[0-9a-f]{64}$/")
+    public static let revisionRule = StringRule(minLength: nil, maxLength: nil, pattern: "^[0-9a-f]{64}$")
     public var context: NotificationContext
     public var category: NotificationPurposeCategory
     public var revision: String
