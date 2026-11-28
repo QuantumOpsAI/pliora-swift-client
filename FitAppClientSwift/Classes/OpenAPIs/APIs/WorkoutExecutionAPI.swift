@@ -439,6 +439,59 @@ open class WorkoutExecutionAPI {
     }
 
     /**
+     Apagar o resumo de intensidade da sessão
+
+     - parameter sessionId: (path) Sessão do aluno autenticado, com a mesma identidade adotada em &#x60;POST /student/workout-sessions&#x60;. Existência fora do escopo do ator nunca é revelada: ausência e falta de autorização respondem de forma indistinguível.
+     - parameter acceptLanguage: (header) Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q&#x3D;0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func deleteStudentWorkoutSessionIntensity(sessionId: String, acceptLanguage: String? = nil, apiResponseQueue: DispatchQueue = FitAppClientSwiftAPI.apiResponseQueue, completion: @escaping ((_ data: Void?, _ error: Error?) -> Void)) -> RequestTask {
+        return deleteStudentWorkoutSessionIntensityWithRequestBuilder(sessionId: sessionId, acceptLanguage: acceptLanguage).execute(apiResponseQueue) { result in
+            switch result {
+            case .success:
+                completion((), nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Apagar o resumo de intensidade da sessão
+     - DELETE /student/workout-sessions/{sessionId}/intensity
+     - Apaga o resumo de intensidade da sessão e grava a **marca de exclusão** na mesma transação (`DOC-WEARABLE-HEALTH-RUNTIME-SERVER` §4.3): depois dela, a sessão nunca mais recebe resumo — todo `PUT` responde `409 INTENSITY_DELETED`, inclusive o recálculo do celular —, e o `GET` responde `404 INTENSITY_DELETED`. A marca não se desfaz por nenhuma operação. **Não exige consentimento**: apagar o próprio dado é sempre permitido. Responde `204` também quando não havia resumo — a marca é gravada mesmo assim, porque o aluno disse \"não guardar esta sessão\". Sessão de outra conta ou inexistente é `404 SESSION_NOT_FOUND`, indistinguível. Sem `Idempotency-Key` e sem `If-Match`: a repetição é `204` sem novo efeito.
+     - Bearer Token:
+       - type: http
+       - name: BearerAuth
+     - responseHeaders: [Content-Language(Locale), Vary(String), Cache-Control(String)]
+     - parameter sessionId: (path) Sessão do aluno autenticado, com a mesma identidade adotada em &#x60;POST /student/workout-sessions&#x60;. Existência fora do escopo do ator nunca é revelada: ausência e falta de autorização respondem de forma indistinguível.
+     - parameter acceptLanguage: (header) Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q&#x3D;0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. (optional)
+     - returns: RequestBuilder<Void>
+     */
+    open class func deleteStudentWorkoutSessionIntensityWithRequestBuilder(sessionId: String, acceptLanguage: String? = nil) -> RequestBuilder<Void> {
+        var localVariablePath = "/student/workout-sessions/{sessionId}/intensity"
+        let sessionIdPreEscape = "\(APIHelper.mapValueToPathItem(sessionId))"
+        let sessionIdPostEscape = sessionIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{sessionId}", with: sessionIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = FitAppClientSwiftAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            "Accept-Language": acceptLanguage?.encodeToJSON(),
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<Void>.Type = FitAppClientSwiftAPI.requestBuilderFactory.getNonDecodableBuilder()
+
+        return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
+
+    /**
      Aplicar uma intenção de controle e recuperar seu recibo confirmado
 
      - parameter sessionId: (path) Sessão do aluno autenticado, com a mesma identidade adotada em &#x60;POST /student/workout-sessions&#x60;. Existência fora do escopo do ator nunca é revelada: ausência e falta de autorização respondem de forma indistinguível.
@@ -766,6 +819,59 @@ open class WorkoutExecutionAPI {
     }
 
     /**
+     Ler o resumo de intensidade da sessão do aluno
+
+     - parameter sessionId: (path) Sessão do aluno autenticado, com a mesma identidade adotada em &#x60;POST /student/workout-sessions&#x60;. Existência fora do escopo do ator nunca é revelada: ausência e falta de autorização respondem de forma indistinguível.
+     - parameter acceptLanguage: (header) Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q&#x3D;0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getStudentWorkoutSessionIntensity(sessionId: String, acceptLanguage: String? = nil, apiResponseQueue: DispatchQueue = FitAppClientSwiftAPI.apiResponseQueue, completion: @escaping ((_ data: StudentWorkoutSessionIntensityView?, _ error: Error?) -> Void)) -> RequestTask {
+        return getStudentWorkoutSessionIntensityWithRequestBuilder(sessionId: sessionId, acceptLanguage: acceptLanguage).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Ler o resumo de intensidade da sessão do aluno
+     - GET /student/workout-sessions/{sessionId}/intensity
+     - A leitura do resumo de intensidade gravado na sessão (`DOC-WEARABLE-HEALTH-RUNTIME-SERVER` §4.1 e §4.7). **Não exige consentimento**: ler o próprio dado é sempre permitido — sem consentimento a sessão simplesmente não tem resumo, porque a revogação apagou. É como o app distingue \"nunca enviado\" de \"apagado\" (§4.3): `404 INTENSITY_NOT_FOUND` quando nunca houve resumo e não há marca de exclusão — a única sessão candidata ao recálculo do celular —, e `404 INTENSITY_DELETED` quando há marca, de origem `STUDENT_DELETE` ou `CONSENT_REVOKED`. A tela de resumo chama esta leitura em paralelo com o resultado do treino: `INTENSITY_NOT_FOUND` esconde o bloco (`TPS-DEC-22`). Sessão de outra conta ou inexistente é `404 SESSION_NOT_FOUND`, indistinguível.
+     - Bearer Token:
+       - type: http
+       - name: BearerAuth
+     - responseHeaders: [Content-Language(Locale), Vary(String), Cache-Control(String)]
+     - parameter sessionId: (path) Sessão do aluno autenticado, com a mesma identidade adotada em &#x60;POST /student/workout-sessions&#x60;. Existência fora do escopo do ator nunca é revelada: ausência e falta de autorização respondem de forma indistinguível.
+     - parameter acceptLanguage: (header) Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q&#x3D;0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. (optional)
+     - returns: RequestBuilder<StudentWorkoutSessionIntensityView>
+     */
+    open class func getStudentWorkoutSessionIntensityWithRequestBuilder(sessionId: String, acceptLanguage: String? = nil) -> RequestBuilder<StudentWorkoutSessionIntensityView> {
+        var localVariablePath = "/student/workout-sessions/{sessionId}/intensity"
+        let sessionIdPreEscape = "\(APIHelper.mapValueToPathItem(sessionId))"
+        let sessionIdPostEscape = sessionIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{sessionId}", with: sessionIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = FitAppClientSwiftAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            "Accept-Language": acceptLanguage?.encodeToJSON(),
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<StudentWorkoutSessionIntensityView>.Type = FitAppClientSwiftAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
+
+    /**
      Juntar de novo um bloco previamente separado na sessão
 
      - parameter sessionId: (path) Sessão do aluno autenticado, com a mesma identidade adotada em &#x60;POST /student/workout-sessions&#x60;. Existência fora do escopo do ator nunca é revelada: ausência e falta de autorização respondem de forma indistinguível.
@@ -822,6 +928,62 @@ open class WorkoutExecutionAPI {
         let localVariableRequestBuilder: RequestBuilder<StudentExerciseJoinResponse>.Type = FitAppClientSwiftAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
+
+    /**
+     Listar as intensidades gravadas das sessões do aluno
+
+     - parameter acceptLanguage: (header) Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q&#x3D;0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. (optional)
+     - parameter cursor: (query) Cursor opaco retornado por uma coleção paginada. (optional)
+     - parameter limit: (query) Tamanho da página, de 1 a 50; o padrão é 20. (optional, default to 20)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listStudentWorkoutIntensities(acceptLanguage: String? = nil, cursor: String? = nil, limit: Int? = nil, apiResponseQueue: DispatchQueue = FitAppClientSwiftAPI.apiResponseQueue, completion: @escaping ((_ data: StudentWorkoutIntensityPage?, _ error: Error?) -> Void)) -> RequestTask {
+        return listStudentWorkoutIntensitiesWithRequestBuilder(acceptLanguage: acceptLanguage, cursor: cursor, limit: limit).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Listar as intensidades gravadas das sessões do aluno
+     - GET /student/workout-intensities
+     - O histórico de intensidade do aluno (`DOC-WEARABLE-HEALTH-RUNTIME-SERVER` §6.4): um item por sessão com resumo gravado, do mais recente ao mais antigo, para a tela cruzar por `sessionId` com `listStudentWorkoutSessions`. Paginação por cursor opaco: `limit` de 1 a 50, padrão 20, e `nextCursor` nulo na última página — sem `total` nem contagem. **Sem exigir consentimento**: a lista atravessa troca de personal — o escopo é a conta do aluno, não o vínculo — e, sem consentimento, é simplesmente vazia, porque a revogação apagou os resumos. Sessões com marca de exclusão **não** são listadas. Cursor recusado — malformado, de outra rota ou de outra conta — é `422 VALIDATION_FAILED` com `field = cursor`, sem confirmar nada. O `403` só responde a conta sem o contexto de aluno (`FORBIDDEN`), e a leitura não passa pelo limitador do treino: não há `429`.
+     - Bearer Token:
+       - type: http
+       - name: BearerAuth
+     - responseHeaders: [Content-Language(Locale), Vary(String), Cache-Control(String)]
+     - parameter acceptLanguage: (header) Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q&#x3D;0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. (optional)
+     - parameter cursor: (query) Cursor opaco retornado por uma coleção paginada. (optional)
+     - parameter limit: (query) Tamanho da página, de 1 a 50; o padrão é 20. (optional, default to 20)
+     - returns: RequestBuilder<StudentWorkoutIntensityPage>
+     */
+    open class func listStudentWorkoutIntensitiesWithRequestBuilder(acceptLanguage: String? = nil, cursor: String? = nil, limit: Int? = nil) -> RequestBuilder<StudentWorkoutIntensityPage> {
+        let localVariablePath = "/student/workout-intensities"
+        let localVariableURLString = FitAppClientSwiftAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "cursor": (wrappedValue: cursor?.encodeToJSON(), isExplode: true),
+            "limit": (wrappedValue: limit?.encodeToJSON(), isExplode: true),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            "Accept-Language": acceptLanguage?.encodeToJSON(),
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<StudentWorkoutIntensityPage>.Type = FitAppClientSwiftAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
     }
 
     /**
@@ -999,6 +1161,62 @@ open class WorkoutExecutionAPI {
         let localVariableRequestBuilder: RequestBuilder<StudentSetExecutionResponse>.Type = FitAppClientSwiftAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
+
+    /**
+     Gravar o resumo de intensidade da sessão medida no pulso
+
+     - parameter sessionId: (path) Sessão do aluno autenticado, com a mesma identidade adotada em &#x60;POST /student/workout-sessions&#x60;. Existência fora do escopo do ator nunca é revelada: ausência e falta de autorização respondem de forma indistinguível.
+     - parameter recordStudentWorkoutSessionIntensityRequest: (body)
+     - parameter acceptLanguage: (header) Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q&#x3D;0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func recordStudentWorkoutSessionIntensity(sessionId: String, recordStudentWorkoutSessionIntensityRequest: RecordStudentWorkoutSessionIntensityRequest, acceptLanguage: String? = nil, apiResponseQueue: DispatchQueue = FitAppClientSwiftAPI.apiResponseQueue, completion: @escaping ((_ data: StudentWorkoutSessionIntensityView?, _ error: Error?) -> Void)) -> RequestTask {
+        return recordStudentWorkoutSessionIntensityWithRequestBuilder(sessionId: sessionId, recordStudentWorkoutSessionIntensityRequest: recordStudentWorkoutSessionIntensityRequest, acceptLanguage: acceptLanguage).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Gravar o resumo de intensidade da sessão medida no pulso
+     - PUT /student/workout-sessions/{sessionId}/intensity
+     - O resumo agregado da sessão medida no relógio (`DOC-WEARABLE-HEALTH-RUNTIME-SERVER` §4): duração ativa, batimentos médios e extremos, energia ativa ou total e as cinco zonas de frequência cardíaca. **Só agregado**: batimento a batimento, amostras, séries e timelines não existem neste contrato e um corpo que as traga é `422` — campo extra na forma fechada. `activeEnergyKcal` (sem a basal, Apple) e `totalEnergyKcal` (com a basal, Wear OS) são campos **independentes**: cada plataforma preenche só o que mede, e o servidor nunca deriva uma da outra nem as soma (`DOC-WEARABLE-HEALTH-RUNTIME-TECH` §6.5). **Gravação única, sem `Idempotency-Key` e sem `If-Match`** (§4.3): o primeiro `PUT` válido grava e responde `200` com a view; a repetição do **mesmo** corpo responde `200` com a mesma view, sem novo efeito — zonas comparam como conjunto; um corpo **diferente** depois de gravado é `409 INTENSITY_ALREADY_RECORDED`, e o gravado permanece — não existe troca. A avaliação segue §4.5: `403 HEALTH_METRICS_CONSENT_REQUIRED` sem consentimento efetivo; `404 SESSION_NOT_FOUND` para sessão de outra conta ou inexistente, de forma indistinguível; `409 INTENSITY_NOT_AVAILABLE` quando a sessão não está `COMPLETED`, não foi terminada pelo aluno ou foi marcada como feita depois; `409 INTENSITY_DELETED` quando há marca de exclusão — depois dela a sessão nunca mais recebe resumo; `409 INTENSITY_PREDATES_CONSENT` quando a sessão terminou antes da última revogação; e o `422` pelas regras do corpo descritas na resposta própria. `source.manufacturer` e `source.model` identificam o aparelho e viajam só no corpo: nunca entram em log, métrica nem ProblemDetails; o app os omite quando o texto da plataforma não casa o `pattern`, em vez de mandar e receber `422`.
+     - Bearer Token:
+       - type: http
+       - name: BearerAuth
+     - responseHeaders: [Content-Language(Locale), Vary(String), Cache-Control(String)]
+     - parameter sessionId: (path) Sessão do aluno autenticado, com a mesma identidade adotada em &#x60;POST /student/workout-sessions&#x60;. Existência fora do escopo do ator nunca é revelada: ausência e falta de autorização respondem de forma indistinguível.
+     - parameter recordStudentWorkoutSessionIntensityRequest: (body)
+     - parameter acceptLanguage: (header) Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q&#x3D;0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. (optional)
+     - returns: RequestBuilder<StudentWorkoutSessionIntensityView>
+     */
+    open class func recordStudentWorkoutSessionIntensityWithRequestBuilder(sessionId: String, recordStudentWorkoutSessionIntensityRequest: RecordStudentWorkoutSessionIntensityRequest, acceptLanguage: String? = nil) -> RequestBuilder<StudentWorkoutSessionIntensityView> {
+        var localVariablePath = "/student/workout-sessions/{sessionId}/intensity"
+        let sessionIdPreEscape = "\(APIHelper.mapValueToPathItem(sessionId))"
+        let sessionIdPostEscape = sessionIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{sessionId}", with: sessionIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = FitAppClientSwiftAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: recordStudentWorkoutSessionIntensityRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            "Content-Type": "application/json",
+            "Accept-Language": acceptLanguage?.encodeToJSON(),
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<StudentWorkoutSessionIntensityView>.Type = FitAppClientSwiftAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
     }
 
     /**

@@ -13,7 +13,7 @@ import AnyCodable
 /** Resposta do lote processado: exatamente um &#x60;SyncCommandResult&#x60; por command enviado, na mesma ordem, correlacionado por &#x60;commandId&#x60;. */
 public struct SyncCommandBatchResponse: Codable, JSONEncodable, Hashable {
 
-    public static let batchIdRule = StringRule(minLength: nil, maxLength: nil, pattern: "/^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/")
+    public static let batchIdRule = StringRule(minLength: nil, maxLength: nil, pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$")
     public static let resultsRule = ArrayRule(minItems: 1, maxItems: 100, uniqueItems: false)
     /** Identificador UUIDv7 em minúsculas, **gerado no device** e reutilizado em toda retentativa. Usado para `batchId`, `commandId`, `causationCommandId` e `replacementCommandId`. Opaco para o servidor: o timestamp embutido não ordena commands nem arbitra conflito. */
     public var batchId: String

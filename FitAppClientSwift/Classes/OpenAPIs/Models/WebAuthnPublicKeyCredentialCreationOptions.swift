@@ -16,7 +16,7 @@ public struct WebAuthnPublicKeyCredentialCreationOptions: Codable, JSONEncodable
         case _none = "none"
         case unknownDefaultOpenApi = "unknown_default_open_api"
     }
-    public static let challengeRule = StringRule(minLength: 1, maxLength: 8192, pattern: "/^[A-Za-z0-9_-]+={0,2}$/")
+    public static let challengeRule = StringRule(minLength: 1, maxLength: 8192, pattern: "^[A-Za-z0-9_-]+={0,2}$")
     public static let pubKeyCredParamsRule = ArrayRule(minItems: 1, maxItems: nil, uniqueItems: false)
     public static let timeoutRule = NumericRule<Int>(minimum: 1, exclusiveMinimum: false, maximum: nil, exclusiveMaximum: false, multipleOf: nil)
     public var rp: WebAuthnCredentialRp

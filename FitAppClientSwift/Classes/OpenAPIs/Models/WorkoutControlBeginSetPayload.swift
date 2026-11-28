@@ -14,7 +14,7 @@ import AnyCodable
 public struct WorkoutControlBeginSetPayload: Codable, JSONEncodable, Hashable {
 
     public static let exerciseExecutionIdRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
-    public static let setExecutionIdRule = StringRule(minLength: nil, maxLength: nil, pattern: "/^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/")
+    public static let setExecutionIdRule = StringRule(minLength: nil, maxLength: nil, pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$")
     /** Identificador público opaco. O cliente não deve inferir semântica, ordem ou tipo interno. */
     public var exerciseExecutionId: String
     /** Identidade gerada no cliente como UUIDv7 RFC9562, adotada sem reemissão; permanece opaca ao cliente. Wire canônico lowercase; não aceitar grafia alternativa para a mesma chave. */

@@ -21,8 +21,8 @@ public struct PlatformContactRequest: Codable, JSONEncodable, Hashable {
     }
     public static let nameRule = StringRule(minLength: 1, maxLength: 120, pattern: nil)
     public static let emailRule = StringRule(minLength: 1, maxLength: 254, pattern: nil)
-    public static let phoneRule = StringRule(minLength: nil, maxLength: nil, pattern: "/^\\+[1-9][0-9]{1,14}$/")
-    public static let originCodeRule = StringRule(minLength: 1, maxLength: 64, pattern: "/^[A-Za-z0-9_-]+$/")
+    public static let phoneRule = StringRule(minLength: nil, maxLength: nil, pattern: "^\\+[1-9][0-9]{1,14}$")
+    public static let originCodeRule = StringRule(minLength: 1, maxLength: 64, pattern: "^[A-Za-z0-9_-]+$")
     public static let timezoneRule = StringRule(minLength: nil, maxLength: 64, pattern: nil)
     public static let channelGrantsRule = ArrayRule(minItems: nil, maxItems: 3, uniqueItems: false)
     /** Nome Unicode sem controles nem conteúdo apenas em branco; validação runtime obrigatória. */

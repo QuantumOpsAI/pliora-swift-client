@@ -14,7 +14,7 @@ import AnyCodable
 public struct NewsletterChallengeRequest: Codable, JSONEncodable, Hashable {
 
     public typealias Affirmed = Bool
-    public static let presentationRefRule = StringRule(minLength: 43, maxLength: 43, pattern: "/^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$/")
+    public static let presentationRefRule = StringRule(minLength: 43, maxLength: 43, pattern: "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$")
     /** 32 bytes aleatórios em base64url sem padding: exatamente 43 caracteres, com o último restrito aos que codificam 32 bytes (pliora-docs architecture/admin-operations/contracts.md §8.1). Opaco; não identifica pessoa, lead, conta nem e-mail. */
     public var presentationRef: String
     public var affirmed: Affirmed

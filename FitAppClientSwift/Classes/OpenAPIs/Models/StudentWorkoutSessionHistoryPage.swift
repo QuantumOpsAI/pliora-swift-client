@@ -14,7 +14,7 @@ import AnyCodable
 public struct StudentWorkoutSessionHistoryPage: Codable, JSONEncodable, Hashable {
 
     public static let itemsRule = ArrayRule(minItems: nil, maxItems: 500, uniqueItems: false)
-    public static let nextCursorRule = StringRule(minLength: 1, maxLength: 512, pattern: "/^[A-Za-z0-9_-]+$/")
+    public static let nextCursorRule = StringRule(minLength: 1, maxLength: 512, pattern: "^[A-Za-z0-9_-]+$")
     /** Os treinos do recorte. No modo por cursor, no máximo `limit` (até 50); no modo de intervalo, todos os do intervalo, e o teto do esquema é só de segurança. */
     public var items: [StudentWorkoutSessionHistoryItem]
     /** Cursor opaco da próxima página, **nulo na última** e sempre nulo no modo de intervalo. Nunca é offset, índice ou dado a ser interpretado pelo cliente; é base64url, sem espaço nem pontuação. */

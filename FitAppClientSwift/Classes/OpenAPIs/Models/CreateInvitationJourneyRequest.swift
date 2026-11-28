@@ -13,8 +13,8 @@ import AnyCodable
 /** Entrada pública da URL canônica. &#x60;linkCode&#x60; é referência opaca e redigida, mas não é credencial de aceite. Nenhum dado pessoal é aceito neste corpo. */
 public struct CreateInvitationJourneyRequest: Codable, JSONEncodable, Hashable {
 
-    public static let linkCodeRule = StringRule(minLength: 22, maxLength: 128, pattern: "/^[A-Za-z0-9_-]+$/")
-    public static let appInstallationIdRule = StringRule(minLength: 16, maxLength: 128, pattern: "/^[A-Za-z0-9._~-]+$/")
+    public static let linkCodeRule = StringRule(minLength: 22, maxLength: 128, pattern: "^[A-Za-z0-9_-]+$")
+    public static let appInstallationIdRule = StringRule(minLength: 16, maxLength: 128, pattern: "^[A-Za-z0-9._~-]+$")
     public var linkCode: String
     public var platform: InvitationJourneyPlatform
     /** Identificador opaco opcional; nunca IDFA, AAID, e-mail ou fingerprint. */

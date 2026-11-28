@@ -20,7 +20,7 @@ public struct PrescriptionDraftExercise: Codable, JSONEncodable, Hashable {
     public static let derivedFromPrescribedExerciseIdRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
     public static let positionRule = NumericRule<Int>(minimum: 1, exclusiveMinimum: false, maximum: nil, exclusiveMaximum: false, multipleOf: nil)
     public static let blockKeyRule = StringRule(minLength: 1, maxLength: 64, pattern: nil)
-    public static let preferredAlternativesRevisionRule = StringRule(minLength: 1, maxLength: 64, pattern: "/^[A-Za-z0-9._-]+$/")
+    public static let preferredAlternativesRevisionRule = StringRule(minLength: 1, maxLength: 64, pattern: "^[A-Za-z0-9._-]+$")
     public static let dependsOnPrescribedExerciseIdRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
     public static let notesRule = StringRule(minLength: 1, maxLength: 2000, pattern: nil)
     public static let setsRule = ArrayRule(minItems: nil, maxItems: 50, uniqueItems: false)

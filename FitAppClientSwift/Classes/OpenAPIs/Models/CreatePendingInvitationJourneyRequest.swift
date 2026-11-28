@@ -14,7 +14,7 @@ import AnyCodable
 public struct CreatePendingInvitationJourneyRequest: Codable, JSONEncodable, Hashable {
 
     public static let emailDiscoveryProofIdRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
-    public static let appInstallationIdRule = StringRule(minLength: 16, maxLength: 128, pattern: "/^[A-Za-z0-9._~-]+$/")
+    public static let appInstallationIdRule = StringRule(minLength: 16, maxLength: 128, pattern: "^[A-Za-z0-9._~-]+$")
     public var platform: InvitationJourneyPlatform
     /** Prova de endereço devolvida por `verifyInvitationEmailDiscoveryChallenge` em `discoveryProofId`. Opcional. De uso único, presa à conta e válida por 30 minutos; esta operação a consome e grava a prova de posse somente do convite do path. Exige `Idempotency-Key`. */
     public var emailDiscoveryProofId: String?

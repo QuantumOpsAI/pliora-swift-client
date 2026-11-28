@@ -13,8 +13,8 @@ import AnyCodable
 /** A preferência inteira. Os dois campos são obrigatórios; &#x60;null&#x60; limpa o campo. */
 public struct PutExerciseMediaPreferenceRequest: Codable, JSONEncodable, Hashable {
 
-    public static let demonstratorRule = StringRule(minLength: nil, maxLength: nil, pattern: "/^[A-Z][A-Z0-9_]{1,31}$/")
-    public static let angleRule = StringRule(minLength: nil, maxLength: nil, pattern: "/^[A-Z][A-Z0-9_]{1,31}$/")
+    public static let demonstratorRule = StringRule(minLength: nil, maxLength: nil, pattern: "^[A-Z][A-Z0-9_]{1,31}$")
+    public static let angleRule = StringRule(minLength: nil, maxLength: nil, pattern: "^[A-Z][A-Z0-9_]{1,31}$")
     /** Código opaco de `ExerciseMediaDemonstrator`, lido de um asset; nulo é \"sem preferência\". */
     public var demonstrator: String?
     /** Código opaco de `ExerciseMediaAngle`, lido de um asset; nulo é \"sem preferência\". */

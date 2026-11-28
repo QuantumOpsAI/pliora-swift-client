@@ -14,7 +14,7 @@ import AnyCodable
 public struct StudentExerciseProgressPage: Codable, JSONEncodable, Hashable {
 
     public static let itemsRule = ArrayRule(minItems: nil, maxItems: 100, uniqueItems: false)
-    public static let nextCursorRule = StringRule(minLength: 1, maxLength: 512, pattern: "/^[A-Za-z0-9_-]+$/")
+    public static let nextCursorRule = StringRule(minLength: 1, maxLength: 512, pattern: "^[A-Za-z0-9_-]+$")
     /** Os exercícios da página, do que foi executado mais recentemente ao menos recentemente. */
     public var items: [StudentExerciseProgressItem]
     /** Cursor opaco da próxima página, **nulo na última**. Nunca é offset, índice ou dado a ser interpretado pelo cliente; é base64url, sem espaço nem pontuação. */

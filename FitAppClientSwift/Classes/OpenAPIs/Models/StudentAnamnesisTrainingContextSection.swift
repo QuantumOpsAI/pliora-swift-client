@@ -14,7 +14,7 @@ import AnyCodable
 public struct StudentAnamnesisTrainingContextSection: Codable, JSONEncodable, Hashable {
 
     public static let availableDaysPerWeekRule = NumericRule<Int>(minimum: 1, exclusiveMinimum: false, maximum: 7, exclusiveMaximum: false, multipleOf: nil)
-    public static let otherTrainingLocationRule = StringRule(minLength: 1, maxLength: 80, pattern: "/^(?!\\s*(?:[-+>]|[0-9]+\\.)\\s)(?!.*(?:[*_`#\\[\\]<>|]|---)).+$/")
+    public static let otherTrainingLocationRule = StringRule(minLength: 1, maxLength: 80, pattern: "^(?!\\s*(?:[-+>]|[0-9]+\\.)\\s)(?!.*(?:[*_`#\\[\\]<>|]|---)).+$")
     public static let availableEquipmentRule = ArrayRule(minItems: nil, maxItems: 12, uniqueItems: true)
     public var sectionKey: String
     public var previousExperience: StudentTrainingExperience

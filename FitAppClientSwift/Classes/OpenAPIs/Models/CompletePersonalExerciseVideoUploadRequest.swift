@@ -14,7 +14,7 @@ import AnyCodable
 public struct CompletePersonalExerciseVideoUploadRequest: Codable, JSONEncodable, Hashable {
 
     public static let contentLengthRule = NumericRule<Int>(minimum: 1, exclusiveMinimum: false, maximum: 104857600, exclusiveMaximum: false, multipleOf: nil)
-    public static let checksumSha256Rule = StringRule(minLength: nil, maxLength: nil, pattern: "/^[0-9a-f]{64}$/")
+    public static let checksumSha256Rule = StringRule(minLength: nil, maxLength: nil, pattern: "^[0-9a-f]{64}$")
     /** Tamanho exato em bytes efetivamente entregues, no máximo 100 MB. */
     public var contentLength: Int
     /** SHA-256 do conteúdo entregue, em minúsculas hexadecimais. Divergir do que o servidor calcula, ou do declarado na intenção, responde `422 EXERCISE_VIDEO_UPLOAD_MISMATCH`. */

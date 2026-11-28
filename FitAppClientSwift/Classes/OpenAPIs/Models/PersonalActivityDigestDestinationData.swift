@@ -12,7 +12,7 @@ import AnyCodable
 
 public struct PersonalActivityDigestDestinationData: Codable, JSONEncodable, Hashable {
 
-    public static let digestIdRule = StringRule(minLength: nil, maxLength: nil, pattern: "/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/")
+    public static let digestIdRule = StringRule(minLength: nil, maxLength: nil, pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$")
     /** UUIDv4 aleatório canônico minúsculo, não é bearer. Nunca deriva de entidade de domínio. */
     public var digestId: UUID
 

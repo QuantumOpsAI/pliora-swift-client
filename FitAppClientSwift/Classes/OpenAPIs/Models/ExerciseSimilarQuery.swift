@@ -13,12 +13,12 @@ import AnyCodable
 /** Conjunto de filtros que reproduz \&quot;exercícios similares\&quot; na busca: cada chave é o parâmetro homônimo de &#x60;listExerciseCatalog&#x60;, com um código opaco de &#x60;getExerciseCatalogFilters&#x60;. Só traz os filtros que a origem sabe responder. */
 public struct ExerciseSimilarQuery: Codable, JSONEncodable, Hashable {
 
-    public static let muscleRule = StringRule(minLength: 1, maxLength: 64, pattern: "/^[A-Za-z0-9_.-]+$/")
-    public static let equipmentRule = StringRule(minLength: 1, maxLength: 64, pattern: "/^[A-Za-z0-9_.-]+$/")
-    public static let gripRule = StringRule(minLength: 1, maxLength: 64, pattern: "/^[A-Za-z0-9_.-]+$/")
-    public static let difficultyRule = StringRule(minLength: 1, maxLength: 64, pattern: "/^[A-Za-z0-9_.-]+$/")
-    public static let mechanicRule = StringRule(minLength: 1, maxLength: 64, pattern: "/^[A-Za-z0-9_.-]+$/")
-    public static let forceRule = StringRule(minLength: 1, maxLength: 64, pattern: "/^[A-Za-z0-9_.-]+$/")
+    public static let muscleRule = StringRule(minLength: 1, maxLength: 64, pattern: "^[A-Za-z0-9_.-]+$")
+    public static let equipmentRule = StringRule(minLength: 1, maxLength: 64, pattern: "^[A-Za-z0-9_.-]+$")
+    public static let gripRule = StringRule(minLength: 1, maxLength: 64, pattern: "^[A-Za-z0-9_.-]+$")
+    public static let difficultyRule = StringRule(minLength: 1, maxLength: 64, pattern: "^[A-Za-z0-9_.-]+$")
+    public static let mechanicRule = StringRule(minLength: 1, maxLength: 64, pattern: "^[A-Za-z0-9_.-]+$")
+    public static let forceRule = StringRule(minLength: 1, maxLength: 64, pattern: "^[A-Za-z0-9_.-]+$")
     /** Código opaco de uma opção de filtro, emitido por `getExerciseCatalogFilters`. É vocabulário **aberto** lido da origem: não é enum, o app não o interpreta nem o traduz, e só o repassa e o compara por igualdade. */
     public var muscle: String?
     /** Código opaco de uma opção de filtro, emitido por `getExerciseCatalogFilters`. É vocabulário **aberto** lido da origem: não é enum, o app não o interpreta nem o traduz, e só o repassa e o compara por igualdade. */

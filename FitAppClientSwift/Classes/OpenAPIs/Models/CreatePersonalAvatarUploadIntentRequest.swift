@@ -14,7 +14,7 @@ import AnyCodable
 public struct CreatePersonalAvatarUploadIntentRequest: Codable, JSONEncodable, Hashable {
 
     public static let sizeBytesRule = NumericRule<Int>(minimum: 1, exclusiveMinimum: false, maximum: 10485760, exclusiveMaximum: false, multipleOf: nil)
-    public static let checksumSha256Rule = StringRule(minLength: nil, maxLength: nil, pattern: "/^[0-9a-f]{64}$/")
+    public static let checksumSha256Rule = StringRule(minLength: nil, maxLength: nil, pattern: "^[0-9a-f]{64}$")
     public var contentType: AvatarUploadContentType
     /** Tamanho exato em bytes, no máximo 10 MB (10485760). Um valor acima do limite responde `413 AVATAR_TOO_LARGE` sem abrir intenção. */
     public var sizeBytes: Int

@@ -24,7 +24,7 @@ public struct WebAuthnCredentialDescriptor: Codable, JSONEncodable, Hashable {
         case hybrid = "hybrid"
         case unknownDefaultOpenApi = "unknown_default_open_api"
     }
-    public static let idRule = StringRule(minLength: 1, maxLength: 8192, pattern: "/^[A-Za-z0-9_-]+={0,2}$/")
+    public static let idRule = StringRule(minLength: 1, maxLength: 8192, pattern: "^[A-Za-z0-9_-]+={0,2}$")
     public static let transportsRule = ArrayRule(minItems: 1, maxItems: nil, uniqueItems: false)
     /** Único tipo de credencial desta superfície. */
     public var type: ModelType

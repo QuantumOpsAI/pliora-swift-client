@@ -13,7 +13,7 @@ import AnyCodable
 /** Intervalo e reviewId imutáveis; datas históricas canônicas; paginação default20/max50. Falha não vira count0; total pode mudar por fatos atrasados e revogação com asOf atual. */
 public struct WeeklyReviewView: Codable, JSONEncodable, Hashable {
 
-    public static let reviewIdRule = StringRule(minLength: nil, maxLength: nil, pattern: "/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/")
+    public static let reviewIdRule = StringRule(minLength: nil, maxLength: nil, pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$")
     public static let businessTimeZoneSnapshotRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
     public static let completedSessionCountRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: nil, exclusiveMaximum: false, multipleOf: nil)
     public static let resultsRule = ArrayRule(minItems: nil, maxItems: 50, uniqueItems: false)

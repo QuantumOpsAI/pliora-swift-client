@@ -13,7 +13,7 @@ import AnyCodable
 /** Corpo fechado com só o receipt da captura de lead; o receipt não autentica e-mail (§8.1). */
 public struct NewsletterPublicPresentationRequest: Codable, JSONEncodable, Hashable {
 
-    public static let captureReceiptRule = StringRule(minLength: 43, maxLength: 43, pattern: "/^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$/")
+    public static let captureReceiptRule = StringRule(minLength: 43, maxLength: 43, pattern: "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$")
     /** 32 bytes aleatórios em base64url sem padding: exatamente 43 caracteres, com o último restrito aos que codificam 32 bytes (pliora-docs architecture/admin-operations/contracts.md §8.1). Opaco; não identifica pessoa, lead, conta nem e-mail. */
     public var captureReceipt: String
 

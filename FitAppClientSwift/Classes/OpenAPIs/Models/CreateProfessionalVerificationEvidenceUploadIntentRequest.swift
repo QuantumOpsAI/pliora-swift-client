@@ -14,7 +14,7 @@ import AnyCodable
 public struct CreateProfessionalVerificationEvidenceUploadIntentRequest: Codable, JSONEncodable, Hashable {
 
     public static let sizeBytesRule = NumericRule<Int>(minimum: 1, exclusiveMinimum: false, maximum: 20971520, exclusiveMaximum: false, multipleOf: nil)
-    public static let checksumSha256Rule = StringRule(minLength: nil, maxLength: nil, pattern: "/^[0-9a-f]{64}$/")
+    public static let checksumSha256Rule = StringRule(minLength: nil, maxLength: nil, pattern: "^[0-9a-f]{64}$")
     public var contentType: ProfessionalVerificationEvidenceContentType
     /** Tamanho exato em bytes, no máximo 20 MB (20971520). Um valor acima do limite responde `413 VERIFICATION_EVIDENCE_TOO_LARGE` sem abrir intenção. */
     public var sizeBytes: Int

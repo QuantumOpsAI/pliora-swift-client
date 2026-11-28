@@ -18,7 +18,7 @@ public struct PushDestinationView: Codable, JSONEncodable, Hashable {
         case inactive = "INACTIVE"
         case unknownDefaultOpenApi = "unknown_default_open_api"
     }
-    public static let installationIdRule = StringRule(minLength: 16, maxLength: 128, pattern: "/^[A-Za-z0-9_-]+$/")
+    public static let installationIdRule = StringRule(minLength: 16, maxLength: 128, pattern: "^[A-Za-z0-9_-]+$")
     public static let capabilitiesRule = ArrayRule(minItems: nil, maxItems: 3, uniqueItems: true)
     public static let revisionRule = StringRule(minLength: 1, maxLength: 256, pattern: nil)
     /** Identidade opaca da instalação, **gerada pelo app** na conta que a registra: alfanumérica estável, sem espaço e sem pontuação fora `-` e `_`, e **nunca** identificador físico do aparelho — nem serial, IMEI, MAC, `ANDROID_ID`, `identifierForVendor` nem qualquer valor emitido por hardware, SO ou provedor de push. O servidor não a interpreta nem a expõe a outra conta; troca de conta gera identidade nova e exige preparo do novo binding; fencing atômico invalida o destino/token anterior antes de ativar o novo. */

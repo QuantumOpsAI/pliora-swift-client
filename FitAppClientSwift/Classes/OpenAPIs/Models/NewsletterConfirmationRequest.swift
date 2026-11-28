@@ -13,7 +13,7 @@ import AnyCodable
 /** Confirmação pelo token da challenge; o token é a única referência (§8.1). */
 public struct NewsletterConfirmationRequest: Codable, JSONEncodable, Hashable {
 
-    public static let tokenRule = StringRule(minLength: 1, maxLength: 512, pattern: "/^[\\x00-\\x7F]+$/")
+    public static let tokenRule = StringRule(minLength: 1, maxLength: 512, pattern: "^[\\x00-\\x7F]+$")
     /** Token opaco ASCII de 1 a 512 bytes; o transporte não interpreta nem publica sua versão interna. */
     public var token: String
 

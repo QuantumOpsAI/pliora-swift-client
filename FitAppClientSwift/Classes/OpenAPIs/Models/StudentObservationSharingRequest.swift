@@ -13,7 +13,7 @@ import AnyCodable
 /** A escolha do aluno de mostrar ou não ao personal **uma** observação (&#x60;DOC-STUDENT-WORKOUT&#x60; §7.10). A regra está em &#x60;setStudentObservationSharing&#x60;. */
 public struct StudentObservationSharingRequest: Codable, JSONEncodable, Hashable {
 
-    public static let supportTextVersionRule = StringRule(minLength: 1, maxLength: 64, pattern: "/^[A-Za-z0-9._:-]{1,64}$/")
+    public static let supportTextVersionRule = StringRule(minLength: 1, maxLength: 64, pattern: "^[A-Za-z0-9._:-]{1,64}$")
     public var subject: StudentObservationSubject
     /** `true` marca `Mostrar ao personal`; `false` desmarca. */
     public var sharedWithPersonal: Bool

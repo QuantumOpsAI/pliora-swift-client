@@ -17,7 +17,7 @@ public struct BodyDocumentPresentation: Codable, JSONEncodable, Hashable {
     public static let documentRefRule = StringRule(minLength: 1, maxLength: 64, pattern: nil)
     public static let documentVersionRule = StringRule(minLength: 1, maxLength: 32, pattern: nil)
     public static let documentTextRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
-    public static let documentSha256Rule = StringRule(minLength: nil, maxLength: nil, pattern: "/^[0-9a-f]{64}$/")
+    public static let documentSha256Rule = StringRule(minLength: nil, maxLength: nil, pattern: "^[0-9a-f]{64}$")
     /** Identificador público opaco. O cliente não deve inferir semântica, ordem ou tipo interno. */
     public var presentationId: String
     /** Referência imutável e opaca do documento específico apresentado. */

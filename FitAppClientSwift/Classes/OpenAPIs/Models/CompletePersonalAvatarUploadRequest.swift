@@ -14,7 +14,7 @@ import AnyCodable
 public struct CompletePersonalAvatarUploadRequest: Codable, JSONEncodable, Hashable {
 
     public static let sizeBytesRule = NumericRule<Int>(minimum: 1, exclusiveMinimum: false, maximum: 10485760, exclusiveMaximum: false, multipleOf: nil)
-    public static let checksumSha256Rule = StringRule(minLength: nil, maxLength: nil, pattern: "/^[0-9a-f]{64}$/")
+    public static let checksumSha256Rule = StringRule(minLength: nil, maxLength: nil, pattern: "^[0-9a-f]{64}$")
     /** Tamanho exato em bytes efetivamente entregues, no máximo 10 MB. */
     public var sizeBytes: Int
     /** SHA-256 do conteúdo entregue, em minúsculas hexadecimais. Divergir do que o servidor calcula responde `422 AVATAR_CHECKSUM_MISMATCH`. */

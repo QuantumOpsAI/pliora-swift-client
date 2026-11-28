@@ -12,7 +12,7 @@ import AnyCodable
 
 public struct VerifyInvitationEmailDiscoveryChallengeRequest: Codable, JSONEncodable, Hashable {
 
-    public static let codeRule = StringRule(minLength: nil, maxLength: nil, pattern: "/^[0-9]{6}$/")
+    public static let codeRule = StringRule(minLength: nil, maxLength: nil, pattern: "^[0-9]{6}$")
     /** Código de seis dígitos recebido no endereço digitado. É segredo de uso único e nunca aparece em path, query, logs ou analytics. Seis dígitos porque o emissor é o mesmo desafio de posse do convite (D3). */
     public var code: String
 

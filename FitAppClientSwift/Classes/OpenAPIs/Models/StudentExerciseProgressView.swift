@@ -17,7 +17,7 @@ public struct StudentExerciseProgressView: Codable, JSONEncodable, Hashable {
     public static let displayNameRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
     public static let sessionsRule = ArrayRule(minItems: nil, maxItems: 20, uniqueItems: false)
     public static let recordsRule = ArrayRule(minItems: nil, maxItems: 200, uniqueItems: false)
-    public static let nextCursorRule = StringRule(minLength: 1, maxLength: 512, pattern: "/^[A-Za-z0-9_-]+$/")
+    public static let nextCursorRule = StringRule(minLength: 1, maxLength: 512, pattern: "^[A-Za-z0-9_-]+$")
     /** Identificador público opaco. O cliente não deve inferir semântica, ordem ou tipo interno. */
     public var exerciseId: String
     /** O rótulo mais recente que uma prescrição deu ao exercício, preservado verbatim e invariante de locale. */

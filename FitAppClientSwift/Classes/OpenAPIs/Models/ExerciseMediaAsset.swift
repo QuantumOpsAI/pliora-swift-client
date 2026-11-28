@@ -42,10 +42,10 @@ public struct ExerciseMediaAsset: Codable, JSONEncodable, Hashable {
     public static let mediaVersionRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
     public static let contentTypeRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
     public static let durationSecondsRule = NumericRule<Int>(minimum: 1, exclusiveMinimum: false, maximum: nil, exclusiveMaximum: false, multipleOf: nil)
-    public static let sha256Rule = StringRule(minLength: nil, maxLength: nil, pattern: "/^[0-9a-f]{64}$/")
+    public static let sha256Rule = StringRule(minLength: nil, maxLength: nil, pattern: "^[0-9a-f]{64}$")
     public static let byteSizeRule = NumericRule<Int64>(minimum: 1, exclusiveMinimum: false, maximum: nil, exclusiveMaximum: false, multipleOf: nil)
-    public static let angleRule = StringRule(minLength: nil, maxLength: nil, pattern: "/^[A-Z][A-Z0-9_]{1,31}$/")
-    public static let demonstratorRule = StringRule(minLength: nil, maxLength: nil, pattern: "/^[A-Z][A-Z0-9_]{1,31}$/")
+    public static let angleRule = StringRule(minLength: nil, maxLength: nil, pattern: "^[A-Z][A-Z0-9_]{1,31}$")
+    public static let demonstratorRule = StringRule(minLength: nil, maxLength: nil, pattern: "^[A-Z][A-Z0-9_]{1,31}$")
     /** Identificador público opaco. O cliente não deve inferir semântica, ordem ou tipo interno. */
     public var assetId: String
     /** Versão opaca do asset; comparar apenas por igualdade. */

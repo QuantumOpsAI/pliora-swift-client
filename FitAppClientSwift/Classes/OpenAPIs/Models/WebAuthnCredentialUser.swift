@@ -12,7 +12,7 @@ import AnyCodable
 
 public struct WebAuthnCredentialUser: Codable, JSONEncodable, Hashable {
 
-    public static let idRule = StringRule(minLength: 1, maxLength: 8192, pattern: "/^[A-Za-z0-9_-]+={0,2}$/")
+    public static let idRule = StringRule(minLength: 1, maxLength: 8192, pattern: "^[A-Za-z0-9_-]+={0,2}$")
     public static let nameRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
     public static let displayNameRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
     /** String base64url opaca do envelope WebAuthn — `challenge`, identificadores de credencial, `clientDataJSON`, `authenticatorData`, `attestationObject`, `signature` e `userHandle`. O cliente transporta sem interpretar e nunca a registra em log. */

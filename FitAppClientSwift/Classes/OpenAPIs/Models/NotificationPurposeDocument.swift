@@ -21,7 +21,7 @@ public struct NotificationPurposeDocument: Codable, JSONEncodable, Hashable {
     public static let versionRule = StringRule(minLength: 1, maxLength: 128, pattern: nil)
     public static let titleRule = StringRule(minLength: 1, maxLength: 200, pattern: nil)
     public static let paragraphsRule = ArrayRule(minItems: 1, maxItems: 20, uniqueItems: false)
-    public static let digestRule = StringRule(minLength: nil, maxLength: nil, pattern: "/^[0-9a-f]{64}$/")
+    public static let digestRule = StringRule(minLength: nil, maxLength: nil, pattern: "^[0-9a-f]{64}$")
     public var version: String
     public var locale: Locale
     public var title: String

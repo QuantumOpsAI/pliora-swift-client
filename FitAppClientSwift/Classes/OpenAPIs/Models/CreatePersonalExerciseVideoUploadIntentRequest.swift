@@ -15,7 +15,7 @@ public struct CreatePersonalExerciseVideoUploadIntentRequest: Codable, JSONEncod
 
     public typealias RightsDeclared = Bool
     public static let contentLengthRule = NumericRule<Int>(minimum: 1, exclusiveMinimum: false, maximum: 104857600, exclusiveMaximum: false, multipleOf: nil)
-    public static let checksumSha256Rule = StringRule(minLength: nil, maxLength: nil, pattern: "/^[0-9a-f]{64}$/")
+    public static let checksumSha256Rule = StringRule(minLength: nil, maxLength: nil, pattern: "^[0-9a-f]{64}$")
     public static let durationSecondsRule = NumericRule<Int>(minimum: 1, exclusiveMinimum: false, maximum: 60, exclusiveMaximum: false, multipleOf: nil)
     public var contentType: PersonalExerciseVideoUploadContentType
     /** Tamanho exato do corpo do PUT, em bytes, no máximo 100 MB (104857600). Um valor acima do limite responde `413 EXERCISE_VIDEO_TOO_LARGE` sem abrir intenção. */

@@ -13,9 +13,9 @@ import AnyCodable
 /** Objetivo principal, objetivos secundários e prazo esperado, declarados pelo aluno. O principal é **sempre exatamente um**; os secundários são **zero a dois** do mesmo catálogo, sem duplicatas e **nunca iguais ao principal** — a exclusão é regra do schema, não da prosa. A ordem dos secundários **não** indica prioridade: não existe terceiro grau de hierarquia, peso nem pontuação. \&quot;Outro\&quot; exige texto próprio em cada contexto: &#x60;otherGoal&#x60; descreve o principal e &#x60;otherSecondaryGoal&#x60; descreve o secundário \&quot;Outro\&quot; — dados distintos, e um nunca preenche nem é exibido no lugar do outro. Os objetivos são intenção declarada pelo aluno, não prescrição automática. Seções sem &#x60;secondaryGoals&#x60; — inclusive versões concluídas anteriores a este campo — significam **nenhum objetivo secundário**, nunca \&quot;não informado\&quot;. */
 public struct StudentAnamnesisGoalSection: Codable, JSONEncodable, Hashable {
 
-    public static let otherGoalRule = StringRule(minLength: 1, maxLength: 80, pattern: "/^(?!\\s*(?:[-+>]|[0-9]+\\.)\\s)(?!.*(?:[*_`#\\[\\]<>|]|---)).+$/")
+    public static let otherGoalRule = StringRule(minLength: 1, maxLength: 80, pattern: "^(?!\\s*(?:[-+>]|[0-9]+\\.)\\s)(?!.*(?:[*_`#\\[\\]<>|]|---)).+$")
     public static let secondaryGoalsRule = ArrayRule(minItems: 1, maxItems: 2, uniqueItems: true)
-    public static let otherSecondaryGoalRule = StringRule(minLength: 1, maxLength: 80, pattern: "/^(?!\\s*(?:[-+>]|[0-9]+\\.)\\s)(?!.*(?:[*_`#\\[\\]<>|]|---)).+$/")
+    public static let otherSecondaryGoalRule = StringRule(minLength: 1, maxLength: 80, pattern: "^(?!\\s*(?:[-+>]|[0-9]+\\.)\\s)(?!.*(?:[*_`#\\[\\]<>|]|---)).+$")
     public var sectionKey: String
     public var primaryGoal: StudentTrainingGoal
     /** Texto após trim, sem Markdown ou HTML; exigido com `primaryGoal: OTHER` e proibido sem ele — a regra é do schema, não da prosa. */

@@ -15,7 +15,7 @@ public struct ExerciseCatalogDetail: Codable, JSONEncodable, Hashable {
 
     public static let exerciseIdRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
     public static let variantIdRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
-    public static let catalogRefRule = StringRule(minLength: 1, maxLength: 256, pattern: "/^[A-Za-z0-9_-]+$/")
+    public static let catalogRefRule = StringRule(minLength: 1, maxLength: 256, pattern: "^[A-Za-z0-9_-]+$")
     public static let nameRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
     public static let primaryMusclesRule = ArrayRule(minItems: 1, maxItems: 20, uniqueItems: false)
     public static let secondaryMusclesRule = ArrayRule(minItems: 1, maxItems: 20, uniqueItems: false)
