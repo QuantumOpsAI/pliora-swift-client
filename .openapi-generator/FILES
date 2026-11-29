@@ -211,6 +211,7 @@ FitAppClientSwift/Classes/OpenAPIs/Models/ExerciseCatalogValidationProblemDetail
 FitAppClientSwift/Classes/OpenAPIs/Models/ExerciseExecutionSyncView.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/ExerciseHistoryEntry.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/ExerciseHistorySyncView.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/ExerciseIntensity.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/ExerciseMediaAsset.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/ExerciseMediaPreferenceView.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/ExerciseOrderPolicyView.swift
@@ -691,6 +692,7 @@ FitAppClientSwift/Classes/OpenAPIs/Models/RateLimitProblemDetails.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/RateWorkoutSessionEffortRequest.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/ReadinessView.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/RecognitionCommand.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/RecordStudentWorkoutSessionIntensityBreakdownRequest.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/RecordStudentWorkoutSessionIntensityRequest.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/RecordStudentWorkoutSessionRetroactivelyRequest.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/RecordedPrivacyDecisionView.swift
@@ -751,6 +753,7 @@ FitAppClientSwift/Classes/OpenAPIs/Models/SessionResponse.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/SessionRevocationConflictProblemDetails.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/SetAmendmentSyncView.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/SetExecutionSyncView.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/SetIntensity.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/SetPersonalStudentAnamnesisRequirementRequest.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/SetStudentBodyAuthorizationRequest.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/SetStudentHealthMetricsConsentRequest.swift
@@ -979,6 +982,8 @@ FitAppClientSwift/Classes/OpenAPIs/Models/StudentWorkoutExecutionConflictProblem
 FitAppClientSwift/Classes/OpenAPIs/Models/StudentWorkoutExecutionNotFoundProblemDetails.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/StudentWorkoutExecutionPreconditionProblemDetails.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/StudentWorkoutExecutionValidationProblemDetails.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/StudentWorkoutIntensityBreakdownConflictProblemDetails.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/StudentWorkoutIntensityBreakdownValidationProblemDetails.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/StudentWorkoutIntensityConflictProblemDetails.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/StudentWorkoutIntensityForbiddenProblemDetails.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/StudentWorkoutIntensityHistoryItem.swift
@@ -993,6 +998,7 @@ FitAppClientSwift/Classes/OpenAPIs/Models/StudentWorkoutSessionForbiddenProblemD
 FitAppClientSwift/Classes/OpenAPIs/Models/StudentWorkoutSessionGapClassification.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/StudentWorkoutSessionHistoryItem.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/StudentWorkoutSessionHistoryPage.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/StudentWorkoutSessionIntensityBreakdownView.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/StudentWorkoutSessionIntensityView.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/StudentWorkoutSessionNotFoundProblemDetails.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/StudentWorkoutSessionRecord.swift
@@ -1344,6 +1350,7 @@ docs/ExerciseCatalogValidationProblemDetails.md
 docs/ExerciseExecutionSyncView.md
 docs/ExerciseHistoryEntry.md
 docs/ExerciseHistorySyncView.md
+docs/ExerciseIntensity.md
 docs/ExerciseMediaAsset.md
 docs/ExerciseMediaPreferenceView.md
 docs/ExerciseOrderPolicyView.md
@@ -1839,6 +1846,7 @@ docs/RateLimitProblemDetails.md
 docs/RateWorkoutSessionEffortRequest.md
 docs/ReadinessView.md
 docs/RecognitionCommand.md
+docs/RecordStudentWorkoutSessionIntensityBreakdownRequest.md
 docs/RecordStudentWorkoutSessionIntensityRequest.md
 docs/RecordStudentWorkoutSessionRetroactivelyRequest.md
 docs/RecordedPrivacyDecisionView.md
@@ -1901,6 +1909,7 @@ docs/SessionRevocationConflictProblemDetails.md
 docs/SessionsAPI.md
 docs/SetAmendmentSyncView.md
 docs/SetExecutionSyncView.md
+docs/SetIntensity.md
 docs/SetPersonalStudentAnamnesisRequirementRequest.md
 docs/SetStudentBodyAuthorizationRequest.md
 docs/SetStudentHealthMetricsConsentRequest.md
@@ -2133,6 +2142,8 @@ docs/StudentWorkoutExecutionConflictProblemDetails.md
 docs/StudentWorkoutExecutionNotFoundProblemDetails.md
 docs/StudentWorkoutExecutionPreconditionProblemDetails.md
 docs/StudentWorkoutExecutionValidationProblemDetails.md
+docs/StudentWorkoutIntensityBreakdownConflictProblemDetails.md
+docs/StudentWorkoutIntensityBreakdownValidationProblemDetails.md
 docs/StudentWorkoutIntensityConflictProblemDetails.md
 docs/StudentWorkoutIntensityForbiddenProblemDetails.md
 docs/StudentWorkoutIntensityHistoryItem.md
@@ -2147,6 +2158,7 @@ docs/StudentWorkoutSessionForbiddenProblemDetails.md
 docs/StudentWorkoutSessionGapClassification.md
 docs/StudentWorkoutSessionHistoryItem.md
 docs/StudentWorkoutSessionHistoryPage.md
+docs/StudentWorkoutSessionIntensityBreakdownView.md
 docs/StudentWorkoutSessionIntensityView.md
 docs/StudentWorkoutSessionNotFoundProblemDetails.md
 docs/StudentWorkoutSessionRecord.md
