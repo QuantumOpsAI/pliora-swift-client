@@ -19,12 +19,14 @@ Method | HTTP request | Description
 [**getStudentWorkoutControl**](WorkoutExecutionAPI.md#getstudentworkoutcontrol) | **GET** /student/workout-sessions/{sessionId}/control | Ler o controle consistente da sessão e seus checkpoints
 [**getStudentWorkoutControlOperation**](WorkoutExecutionAPI.md#getstudentworkoutcontroloperation) | **GET** /student/workout-sessions/{sessionId}/control/operations/{operationId} | Recuperar recibo confirmado com autorização atual
 [**getStudentWorkoutSessionIntensity**](WorkoutExecutionAPI.md#getstudentworkoutsessionintensity) | **GET** /student/workout-sessions/{sessionId}/intensity | Ler o resumo de intensidade da sessão do aluno
+[**getStudentWorkoutSessionIntensityBreakdown**](WorkoutExecutionAPI.md#getstudentworkoutsessionintensitybreakdown) | **GET** /student/workout-sessions/{sessionId}/intensity/exercises | Ler o detalhe de intensidade por exercício e série da sessão do aluno
 [**joinStudentExerciseExecutionBlock**](WorkoutExecutionAPI.md#joinstudentexerciseexecutionblock) | **POST** /student/workout-sessions/{sessionId}/joins | Juntar de novo um bloco previamente separado na sessão
 [**listStudentWorkoutIntensities**](WorkoutExecutionAPI.md#liststudentworkoutintensities) | **GET** /student/workout-intensities | Listar as intensidades gravadas das sessões do aluno
 [**rateStudentWorkoutSessionEffort**](WorkoutExecutionAPI.md#ratestudentworkoutsessioneffort) | **PUT** /student/workout-sessions/{sessionId}/effort | Dar a nota de esforço do treino terminado
 [**recordStudentRestPeriod**](WorkoutExecutionAPI.md#recordstudentrestperiod) | **POST** /student/workout-sessions/{sessionId}/rest-periods | Registrar o descanso realmente medido entre séries
 [**recordStudentSetExecution**](WorkoutExecutionAPI.md#recordstudentsetexecution) | **POST** /student/workout-sessions/{sessionId}/set-executions | Registrar a série executada
 [**recordStudentWorkoutSessionIntensity**](WorkoutExecutionAPI.md#recordstudentworkoutsessionintensity) | **PUT** /student/workout-sessions/{sessionId}/intensity | Gravar o resumo de intensidade da sessão medida no pulso
+[**recordStudentWorkoutSessionIntensityBreakdown**](WorkoutExecutionAPI.md#recordstudentworkoutsessionintensitybreakdown) | **PUT** /student/workout-sessions/{sessionId}/intensity/exercises | Gravar o detalhe de intensidade por exercício e série
 [**registerStudentSubstitution**](WorkoutExecutionAPI.md#registerstudentsubstitution) | **POST** /student/workout-sessions/{sessionId}/substitutions | Registrar a substituição autorizada de variante, equipamento ou exercício
 [**reorderStudentExerciseExecution**](WorkoutExecutionAPI.md#reorderstudentexerciseexecution) | **POST** /student/workout-sessions/{sessionId}/reorders | Reordenar a fila executada da sessão dentro da política do personal
 [**reportStudentDiscomfort**](WorkoutExecutionAPI.md#reportstudentdiscomfort) | **POST** /student/workout-sessions/{sessionId}/discomfort-reports | Relatar desconforto durante a execução
@@ -857,6 +859,58 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **getStudentWorkoutSessionIntensityBreakdown**
+```swift
+    open class func getStudentWorkoutSessionIntensityBreakdown(sessionId: String, acceptLanguage: String? = nil, completion: @escaping (_ data: StudentWorkoutSessionIntensityBreakdownView?, _ error: Error?) -> Void)
+```
+
+Ler o detalhe de intensidade por exercício e série da sessão do aluno
+
+A leitura do detalhe de intensidade gravado na sessão (`DOC-WEARABLE-HEALTH-RUNTIME-SERVER` §7.4): os exercícios na ordem da posição gravada, cada um com as métricas e `sets[]` — ausentes quando não existem. **Não exige consentimento**: ler o próprio dado é sempre permitido — sem consentimento a sessão simplesmente não tem detalhe, porque a revogação apagou resumo e detalhe. `404 INTENSITY_NOT_FOUND` quando não há detalhe — inclusive quando o resumo existe e o detalhe nunca veio — e `404 INTENSITY_DELETED` quando a sessão tem marca de exclusão, de origem `STUDENT_DELETE` ou `CONSENT_REVOKED`. Sessão de outra conta ou inexistente é `404 SESSION_NOT_FOUND`, indistinguível. O detalhe nunca entra no resultado, no histórico, na fila de atenção nem em aviso.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import FitAppClientSwift
+
+let sessionId = "sessionId_example" // String | Sessão do aluno autenticado, com a mesma identidade adotada em `POST /student/workout-sessions`. Existência fora do escopo do ator nunca é revelada: ausência e falta de autorização respondem de forma indistinguível.
+let acceptLanguage = "acceptLanguage_example" // String | Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q=0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. (optional)
+
+// Ler o detalhe de intensidade por exercício e série da sessão do aluno
+WorkoutExecutionAPI.getStudentWorkoutSessionIntensityBreakdown(sessionId: sessionId, acceptLanguage: acceptLanguage) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **sessionId** | **String** | Sessão do aluno autenticado, com a mesma identidade adotada em &#x60;POST /student/workout-sessions&#x60;. Existência fora do escopo do ator nunca é revelada: ausência e falta de autorização respondem de forma indistinguível. |
+ **acceptLanguage** | **String** | Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q&#x3D;0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. | [optional]
+
+### Return type
+
+[**StudentWorkoutSessionIntensityBreakdownView**](StudentWorkoutSessionIntensityBreakdownView.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **joinStudentExerciseExecutionBlock**
 ```swift
     open class func joinStudentExerciseExecutionBlock(sessionId: String, idempotencyKey: String, executionExerciseJoinPayload: ExecutionExerciseJoinPayload, acceptLanguage: String? = nil, completion: @escaping (_ data: StudentExerciseJoinResponse?, _ error: Error?) -> Void)
@@ -1177,6 +1231,60 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**StudentWorkoutSessionIntensityView**](StudentWorkoutSessionIntensityView.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **recordStudentWorkoutSessionIntensityBreakdown**
+```swift
+    open class func recordStudentWorkoutSessionIntensityBreakdown(sessionId: String, recordStudentWorkoutSessionIntensityBreakdownRequest: RecordStudentWorkoutSessionIntensityBreakdownRequest, acceptLanguage: String? = nil, completion: @escaping (_ data: StudentWorkoutSessionIntensityBreakdownView?, _ error: Error?) -> Void)
+```
+
+Gravar o detalhe de intensidade por exercício e série
+
+O detalhe da intensidade por exercício e por série da sessão medida no relógio (`DOC-WEARABLE-HEALTH-RUNTIME-SERVER` §7): uma linha por `exerciseExecutionId` da sessão, cada uma com as métricas do exercício e, opcionalmente, das suas séries executadas. É uma operação separada do resumo — o schema da fase 1 fica congelado e o detalhe **exige o resumo gravado**: sem ele a resposta é `409 INTENSITY_SUMMARY_REQUIRED`. A série leva **só batimentos** (`DOC-WEARABLE-HEALTH-RUNTIME-TECH` §14.2): série sem cobertura de FC não é enviada, e energia em `sets[]` é recusada pela forma fechada — campo extra é `422`. Cada exercício leva só o tipo de energia que o resumo da sessão tem — `activeEnergyKcal` quando o resumo não tem `activeEnergyKcal`, ou `totalEnergyKcal` quando o resumo não tem `totalEnergyKcal`, é `422 ENERGY_KIND_MISMATCH` — e a soma por tipo nunca passa do resumo além da folga de arredondamento (`ENERGY_EXCEEDS_PARENT`). **Gravação única, sem `Idempotency-Key` e sem `If-Match`** (§7.3, mesmo modelo de §4.3): o primeiro `PUT` válido grava e responde `200` com a view; a repetição do **mesmo** corpo responde `200` com a mesma view, sem novo efeito; um corpo **diferente** depois de gravado é `409 INTENSITY_BREAKDOWN_ALREADY_RECORDED`, e o gravado permanece — não existe troca. A avaliação repete os passos 1–5 de §4.5 — `403 HEALTH_METRICS_CONSENT_REQUIRED` sem consentimento efetivo, `404 SESSION_NOT_FOUND` indistinguível para sessão de outra conta ou inexistente, `409 INTENSITY_NOT_AVAILABLE` quando a sessão não está `COMPLETED`, não foi terminada pelo aluno ou foi marcada como feita depois —, confere a marca de exclusão **antes** de pedir o resumo (`409 INTENSITY_DELETED`: sem resumo por exclusão do aluno não é \"falta o resumo\") e recusa pertencimento e coerência com o `422` da resposta própria.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import FitAppClientSwift
+
+let sessionId = "sessionId_example" // String | Sessão do aluno autenticado, com a mesma identidade adotada em `POST /student/workout-sessions`. Existência fora do escopo do ator nunca é revelada: ausência e falta de autorização respondem de forma indistinguível.
+let recordStudentWorkoutSessionIntensityBreakdownRequest = RecordStudentWorkoutSessionIntensityBreakdownRequest(exercises: [ExerciseIntensity(exerciseExecutionId: "exerciseExecutionId_example", averageHeartRateBpm: 123, maximumHeartRateBpm: 123, activeEnergyKcal: 123, totalEnergyKcal: 123, sets: [SetIntensity(setExecutionId: "setExecutionId_example", averageHeartRateBpm: 123, maximumHeartRateBpm: 123)])]) // RecordStudentWorkoutSessionIntensityBreakdownRequest |
+let acceptLanguage = "acceptLanguage_example" // String | Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q=0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. (optional)
+
+// Gravar o detalhe de intensidade por exercício e série
+WorkoutExecutionAPI.recordStudentWorkoutSessionIntensityBreakdown(sessionId: sessionId, recordStudentWorkoutSessionIntensityBreakdownRequest: recordStudentWorkoutSessionIntensityBreakdownRequest, acceptLanguage: acceptLanguage) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **sessionId** | **String** | Sessão do aluno autenticado, com a mesma identidade adotada em &#x60;POST /student/workout-sessions&#x60;. Existência fora do escopo do ator nunca é revelada: ausência e falta de autorização respondem de forma indistinguível. |
+ **recordStudentWorkoutSessionIntensityBreakdownRequest** | [**RecordStudentWorkoutSessionIntensityBreakdownRequest**](RecordStudentWorkoutSessionIntensityBreakdownRequest.md) |  |
+ **acceptLanguage** | **String** | Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q&#x3D;0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. | [optional]
+
+### Return type
+
+[**StudentWorkoutSessionIntensityBreakdownView**](StudentWorkoutSessionIntensityBreakdownView.md)
 
 ### Authorization
 
