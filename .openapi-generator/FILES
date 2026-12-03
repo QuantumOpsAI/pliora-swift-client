@@ -279,6 +279,7 @@ FitAppClientSwift/Classes/OpenAPIs/Models/MediaManifestSyncView.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/NewsletterChallengeRequest.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/NewsletterConfirmationRequest.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/NewsletterDocumentPresentation.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/NewsletterEmailChallengeRequest.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/NewsletterProblem400.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/NewsletterProblem401.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/NewsletterProblem409.swift
@@ -445,6 +446,7 @@ FitAppClientSwift/Classes/OpenAPIs/Models/PersonalPrescriptionPage.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/PersonalPrescriptionPreconditionProblemDetails.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/PersonalPrescriptionUnauthenticatedProblemDetails.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/PersonalPrescriptionValidationProblemDetails.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/PersonalProfessionalRegistrationView.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/PersonalProfileForbiddenProblemDetails.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/PersonalProfileUnauthenticatedProblemDetails.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/PersonalProfileValidationProblemDetails.swift
@@ -654,6 +656,7 @@ FitAppClientSwift/Classes/OpenAPIs/Models/ProfessionalContactProblem428.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/ProfessionalContactProblem429.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/ProfessionalContactProblem500.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/ProfessionalContactProblem503.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/ProfessionalRegistrationCategory.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/ProfessionalRegistrationInput.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/ProfessionalRegistrationStatus.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/ProfessionalRegistrationView.swift
@@ -1421,6 +1424,7 @@ docs/NewsletterAPI.md
 docs/NewsletterChallengeRequest.md
 docs/NewsletterConfirmationRequest.md
 docs/NewsletterDocumentPresentation.md
+docs/NewsletterEmailChallengeRequest.md
 docs/NewsletterProblem400.md
 docs/NewsletterProblem401.md
 docs/NewsletterProblem409.md
@@ -1593,6 +1597,7 @@ docs/PersonalPrescriptionPage.md
 docs/PersonalPrescriptionPreconditionProblemDetails.md
 docs/PersonalPrescriptionUnauthenticatedProblemDetails.md
 docs/PersonalPrescriptionValidationProblemDetails.md
+docs/PersonalProfessionalRegistrationView.md
 docs/PersonalProfileAPI.md
 docs/PersonalProfileForbiddenProblemDetails.md
 docs/PersonalProfileUnauthenticatedProblemDetails.md
@@ -1808,6 +1813,7 @@ docs/ProfessionalContactProblem429.md
 docs/ProfessionalContactProblem500.md
 docs/ProfessionalContactProblem503.md
 docs/ProfessionalContactsAPI.md
+docs/ProfessionalRegistrationCategory.md
 docs/ProfessionalRegistrationInput.md
 docs/ProfessionalRegistrationStatus.md
 docs/ProfessionalRegistrationView.md

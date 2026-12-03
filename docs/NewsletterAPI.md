@@ -8,8 +8,10 @@ Method | HTTP request | Description
 [**prepareNewsletterUnsubscription**](NewsletterAPI.md#preparenewsletterunsubscription) | **GET** /newsletter/unsubscriptions | Preparar o descadastro da newsletter sem efeito
 [**presentPersonalNewsletterDocument**](NewsletterAPI.md#presentpersonalnewsletterdocument) | **POST** /personal/newsletter/presentations | Apresentar ao Personal o documento vigente de opt-in da newsletter
 [**presentPublicNewsletterDocument**](NewsletterAPI.md#presentpublicnewsletterdocument) | **POST** /newsletter/presentations | Apresentar o documento vigente de opt-in da newsletter a partir de uma captura pública
+[**presentPublicNewsletterEmailDocument**](NewsletterAPI.md#presentpublicnewsletteremaildocument) | **POST** /newsletter/email-presentations | Apresentar o documento vigente de opt-in da newsletter na inscrição só com e-mail
 [**requestPersonalNewsletterChallenge**](NewsletterAPI.md#requestpersonalnewsletterchallenge) | **POST** /personal/newsletter/challenges | Pedir a confirmação dupla da newsletter para o Personal autenticado
 [**requestPublicNewsletterChallenge**](NewsletterAPI.md#requestpublicnewsletterchallenge) | **POST** /newsletter/challenges | Pedir a confirmação dupla da newsletter a partir de uma apresentação pública
+[**requestPublicNewsletterEmailChallenge**](NewsletterAPI.md#requestpublicnewsletteremailchallenge) | **POST** /newsletter/email-challenges | Pedir a confirmação dupla da newsletter na inscrição só com e-mail
 [**submitNewsletterUnsubscription**](NewsletterAPI.md#submitnewsletterunsubscription) | **POST** /newsletter/unsubscriptions | Descadastrar da newsletter em um clique (RFC 8058)
 
 
@@ -217,6 +219,58 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **presentPublicNewsletterEmailDocument**
+```swift
+    open class func presentPublicNewsletterEmailDocument(body: AnyCodable, acceptLanguage: String? = nil, completion: @escaping (_ data: NewsletterDocumentPresentation?, _ error: Error?) -> Void)
+```
+
+Apresentar o documento vigente de opt-in da newsletter na inscrição só com e-mail
+
+pliora-docs architecture/admin-operations/contracts.md §8.1 e architecture/web-institutional-technical-spec.md §9.2 (D-SITE-02). Anônimo e sem recibo de captura: é a apresentação pública da inscrição só com e-mail, que não captura PlatformLead e não vincula lead. O corpo é exatamente {} com teto bruto de 1 KiB antes do parse; UTF-8 estrito, chaves duplicadas e bytes após o objeto exigem validação no runtime: o schema não a prova. Devolve o mesmo documento aprovado, versão, digest e presentationRef das demais apresentações; e-mail, captureReceipt, subject, originCode, documentVersion ou operatorId do caller são 400 por forma. Fonte ou policy inconclusiva e catálogo sem texto aprovado ou com digest divergente são 503, nunca ref com documento implícito. CORS admite só origens aprovadas do portal, sem credenciais. Esta publicação não ativa rota no runtime (§8.4).
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import FitAppClientSwift
+
+let body = "TODO" // AnyCodable |
+let acceptLanguage = "acceptLanguage_example" // String | Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q=0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. (optional)
+
+// Apresentar o documento vigente de opt-in da newsletter na inscrição só com e-mail
+NewsletterAPI.presentPublicNewsletterEmailDocument(body: body, acceptLanguage: acceptLanguage) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **body** | **AnyCodable** |  |
+ **acceptLanguage** | **String** | Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q&#x3D;0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. | [optional]
+
+### Return type
+
+[**NewsletterDocumentPresentation**](NewsletterDocumentPresentation.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **requestPersonalNewsletterChallenge**
 ```swift
     open class func requestPersonalNewsletterChallenge(idempotencyKey: UUID, newsletterChallengeRequest: NewsletterChallengeRequest, completion: @escaping (_ data: NewsletterReceipt?, _ error: Error?) -> Void)
@@ -305,6 +359,58 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **idempotencyKey** | **UUID** | UUID canônico minúsculo não nil, por tentativa lógica, escopado à fonte e à apresentação verificadas e ao pedido protegido (pliora-docs architecture/admin-operations/contracts.md §8.2). Ausente ou malformada é 400 antes de procurar sujeito; reusada com pedido divergente é 409 IDEMPOTENCY_CONFLICT. |
  **newsletterChallengeRequest** | [**NewsletterChallengeRequest**](NewsletterChallengeRequest.md) |  |
+
+### Return type
+
+[**NewsletterReceipt**](NewsletterReceipt.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **requestPublicNewsletterEmailChallenge**
+```swift
+    open class func requestPublicNewsletterEmailChallenge(idempotencyKey: UUID, newsletterEmailChallengeRequest: NewsletterEmailChallengeRequest, completion: @escaping (_ data: NewsletterReceipt?, _ error: Error?) -> Void)
+```
+
+Pedir a confirmação dupla da newsletter na inscrição só com e-mail
+
+pliora-docs architecture/admin-operations/contracts.md §8.1 e §8.2 e architecture/web-institutional-technical-spec.md §9.2 (D-SITE-02). Anônimo, com as mesmas regras de ref, documento e Idempotency-Key do pedido público, inclusive o teto bruto de 1 KiB antes do parse e a validação de UTF-8 estrito e chaves duplicadas no runtime. O corpo fechado leva e-mail, presentationRef de uma apresentação emitida por /newsletter/email-presentations e affirmed:true; false, null, string ou chave extra são 400, e captureReceipt, subject, originCode, documentVersion ou operatorId do caller não entram. A presentationRef deve estar vigente, não consumida e ligada ao mesmo ambiente e à fonte de apresentação só com e-mail; ref desconhecida, expirada, usada por outra chave ou de contexto divergente é 409 PRESENTATION_REQUIRED, e documento trocado desde a apresentação é 409 DOCUMENT_CHANGED, sem challenge nem outbox. A mesma Idempotency-Key com o mesmo pedido recupera o recibo original sem criar ou enfileirar outro token, inclusive depois do consumo da ref; pedido divergente com a chave é 409 IDEMPOTENCY_CONFLICT. O 202 é o mesmo para endereço novo, já inscrito, suprimido ou descadastrado; nada é consentido antes da confirmação pelo link do e-mail, e a inscrição não cria PlatformLead, pedido de contato nem permissão de canal. O 202 só sai após o commit único de challenge, outbox, consumo da ref e recibo de idempotência; falha de owner, policy, custódia ou commit é 503, nunca 202. CORS admite só origens aprovadas do portal, sem credenciais. Esta publicação não ativa rota no runtime (§8.4).
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import FitAppClientSwift
+
+let idempotencyKey = 987 // UUID | UUID canônico minúsculo não nil, por tentativa lógica, escopado à fonte e à apresentação verificadas e ao pedido protegido (pliora-docs architecture/admin-operations/contracts.md §8.2). Ausente ou malformada é 400 antes de procurar sujeito; reusada com pedido divergente é 409 IDEMPOTENCY_CONFLICT.
+let newsletterEmailChallengeRequest = NewsletterEmailChallengeRequest(email: "email_example", presentationRef: "presentationRef_example", affirmed: false) // NewsletterEmailChallengeRequest |
+
+// Pedir a confirmação dupla da newsletter na inscrição só com e-mail
+NewsletterAPI.requestPublicNewsletterEmailChallenge(idempotencyKey: idempotencyKey, newsletterEmailChallengeRequest: newsletterEmailChallengeRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **idempotencyKey** | **UUID** | UUID canônico minúsculo não nil, por tentativa lógica, escopado à fonte e à apresentação verificadas e ao pedido protegido (pliora-docs architecture/admin-operations/contracts.md §8.2). Ausente ou malformada é 400 antes de procurar sujeito; reusada com pedido divergente é 409 IDEMPOTENCY_CONFLICT. |
+ **newsletterEmailChallengeRequest** | [**NewsletterEmailChallengeRequest**](NewsletterEmailChallengeRequest.md) |  |
 
 ### Return type
 

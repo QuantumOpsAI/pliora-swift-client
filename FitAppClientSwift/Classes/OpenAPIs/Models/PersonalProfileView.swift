@@ -29,7 +29,7 @@ public struct PersonalProfileView: Codable, JSONEncodable, Hashable {
     /** Classificação canônica da conta usada também por `GET /identity/me`. Sessão GOOGLE ou EMAIL não torna exibível o endereço de uma conta HIDDEN_EMAIL. */
     public var emailKind: IdentityEmailKind
     public var sessionProvider: SessionIdentityProvider
-    public var professionalRegistration: ProfessionalRegistrationView?
+    public var professionalRegistration: PersonalProfessionalRegistrationView?
     public var professionalRegistrationStatus: ProfessionalRegistrationStatus
     public var professionalVerification: ProfessionalVerificationView
     /** Cidade autorada pela própria pessoa; ausente quando não informada. */
@@ -46,7 +46,7 @@ public struct PersonalProfileView: Codable, JSONEncodable, Hashable {
     public var preferences: PersonalPreferencesView
     public var relationshipSummary: PersonalRelationshipSummary
 
-    public init(revision: String, displayName: String? = nil, avatar: AvatarView, email: String? = nil, emailKind: IdentityEmailKind, sessionProvider: SessionIdentityProvider, professionalRegistration: ProfessionalRegistrationView? = nil, professionalRegistrationStatus: ProfessionalRegistrationStatus, professionalVerification: ProfessionalVerificationView, city: String? = nil, canInvite: Bool, canImportGooglePhoto: Bool, specialties: Set<PersonalSpecialty>, otherSpecialty: String? = nil, workStyle: PersonalWorkStyleView, preferences: PersonalPreferencesView, relationshipSummary: PersonalRelationshipSummary) {
+    public init(revision: String, displayName: String? = nil, avatar: AvatarView, email: String? = nil, emailKind: IdentityEmailKind, sessionProvider: SessionIdentityProvider, professionalRegistration: PersonalProfessionalRegistrationView? = nil, professionalRegistrationStatus: ProfessionalRegistrationStatus, professionalVerification: ProfessionalVerificationView, city: String? = nil, canInvite: Bool, canImportGooglePhoto: Bool, specialties: Set<PersonalSpecialty>, otherSpecialty: String? = nil, workStyle: PersonalWorkStyleView, preferences: PersonalPreferencesView, relationshipSummary: PersonalRelationshipSummary) {
         self.revision = revision
         self.displayName = displayName
         self.avatar = avatar
@@ -107,7 +107,7 @@ public struct PersonalProfileView: Codable, JSONEncodable, Hashable {
         self.email = try container.decodeIfPresent(String.self, forKey: .email)
         self.emailKind = kind
         self.sessionProvider = try container.decode(SessionIdentityProvider.self, forKey: .sessionProvider)
-        self.professionalRegistration = try container.decodeIfPresent(ProfessionalRegistrationView.self, forKey: .professionalRegistration)
+        self.professionalRegistration = try container.decodeIfPresent(PersonalProfessionalRegistrationView.self, forKey: .professionalRegistration)
         self.professionalRegistrationStatus = try container.decode(ProfessionalRegistrationStatus.self, forKey: .professionalRegistrationStatus)
         self.professionalVerification = try container.decode(ProfessionalVerificationView.self, forKey: .professionalVerification)
         self.city = try container.decodeIfPresent(String.self, forKey: .city)

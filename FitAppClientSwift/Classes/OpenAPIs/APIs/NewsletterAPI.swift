@@ -205,6 +205,54 @@ open class NewsletterAPI {
     }
 
     /**
+     Apresentar o documento vigente de opt-in da newsletter na inscrição só com e-mail
+
+     - parameter newsletterEmailPresentationRequest: (body)
+     - parameter acceptLanguage: (header) Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q&#x3D;0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func presentPublicNewsletterEmailDocument(newsletterEmailPresentationRequest: NewsletterEmailPresentationRequest, acceptLanguage: String? = nil, apiResponseQueue: DispatchQueue = FitAppClientSwiftAPI.apiResponseQueue, completion: @escaping ((_ data: NewsletterDocumentPresentation?, _ error: Error?) -> Void)) -> RequestTask {
+        return presentPublicNewsletterEmailDocumentWithRequestBuilder(newsletterEmailPresentationRequest: newsletterEmailPresentationRequest, acceptLanguage: acceptLanguage).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Apresentar o documento vigente de opt-in da newsletter na inscrição só com e-mail
+     - POST /newsletter/email-presentations
+     - pliora-docs architecture/admin-operations/contracts.md §8.1 e architecture/web-institutional-technical-spec.md §9.2 (D-SITE-02). Anônimo e sem recibo de captura: é a apresentação pública da inscrição só com e-mail, que não captura PlatformLead e não vincula lead. O corpo é exatamente {} com teto bruto de 1 KiB antes do parse; UTF-8 estrito, chaves duplicadas e bytes após o objeto exigem validação no runtime: o schema não a prova. Devolve o mesmo documento aprovado, versão, digest e presentationRef das demais apresentações; e-mail, captureReceipt, subject, originCode, documentVersion ou operatorId do caller são 400 por forma. Fonte ou policy inconclusiva e catálogo sem texto aprovado ou com digest divergente são 503, nunca ref com documento implícito. CORS admite só origens aprovadas do portal, sem credenciais. Esta publicação não ativa rota no runtime (§8.4).
+     - responseHeaders: [Content-Language(Locale), Vary(String), Cache-Control(String), Referrer-Policy(String), X-Correlation-Id(String)]
+     - parameter newsletterEmailPresentationRequest: (body)
+     - parameter acceptLanguage: (header) Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q&#x3D;0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. (optional)
+     - returns: RequestBuilder<NewsletterDocumentPresentation>
+     */
+    open class func presentPublicNewsletterEmailDocumentWithRequestBuilder(newsletterEmailPresentationRequest: NewsletterEmailPresentationRequest, acceptLanguage: String? = nil) -> RequestBuilder<NewsletterDocumentPresentation> {
+        let localVariablePath = "/newsletter/email-presentations"
+        let localVariableURLString = FitAppClientSwiftAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: newsletterEmailPresentationRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            "Content-Type": "application/json",
+            "Accept-Language": acceptLanguage?.encodeToJSON(),
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<NewsletterDocumentPresentation>.Type = FitAppClientSwiftAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: false)
+    }
+
+    /**
      Pedir a confirmação dupla da newsletter para o Personal autenticado
 
      - parameter idempotencyKey: (header) UUID canônico minúsculo não nil, por tentativa lógica, escopado à fonte e à apresentação verificadas e ao pedido protegido (pliora-docs architecture/admin-operations/contracts.md §8.2). Ausente ou malformada é 400 antes de procurar sujeito; reusada com pedido divergente é 409 IDEMPOTENCY_CONFLICT.
@@ -288,6 +336,54 @@ open class NewsletterAPI {
         let localVariablePath = "/newsletter/challenges"
         let localVariableURLString = FitAppClientSwiftAPI.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: newsletterChallengeRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            "Content-Type": "application/json",
+            "Idempotency-Key": idempotencyKey.encodeToJSON(),
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<NewsletterReceipt>.Type = FitAppClientSwiftAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: false)
+    }
+
+    /**
+     Pedir a confirmação dupla da newsletter na inscrição só com e-mail
+
+     - parameter idempotencyKey: (header) UUID canônico minúsculo não nil, por tentativa lógica, escopado à fonte e à apresentação verificadas e ao pedido protegido (pliora-docs architecture/admin-operations/contracts.md §8.2). Ausente ou malformada é 400 antes de procurar sujeito; reusada com pedido divergente é 409 IDEMPOTENCY_CONFLICT.
+     - parameter newsletterEmailChallengeRequest: (body)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func requestPublicNewsletterEmailChallenge(idempotencyKey: UUID, newsletterEmailChallengeRequest: NewsletterEmailChallengeRequest, apiResponseQueue: DispatchQueue = FitAppClientSwiftAPI.apiResponseQueue, completion: @escaping ((_ data: NewsletterReceipt?, _ error: Error?) -> Void)) -> RequestTask {
+        return requestPublicNewsletterEmailChallengeWithRequestBuilder(idempotencyKey: idempotencyKey, newsletterEmailChallengeRequest: newsletterEmailChallengeRequest).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Pedir a confirmação dupla da newsletter na inscrição só com e-mail
+     - POST /newsletter/email-challenges
+     - pliora-docs architecture/admin-operations/contracts.md §8.1 e §8.2 e architecture/web-institutional-technical-spec.md §9.2 (D-SITE-02). Anônimo, com as mesmas regras de ref, documento e Idempotency-Key do pedido público, inclusive o teto bruto de 1 KiB antes do parse e a validação de UTF-8 estrito e chaves duplicadas no runtime. O corpo fechado leva e-mail, presentationRef de uma apresentação emitida por /newsletter/email-presentations e affirmed:true; false, null, string ou chave extra são 400, e captureReceipt, subject, originCode, documentVersion ou operatorId do caller não entram. A presentationRef deve estar vigente, não consumida e ligada ao mesmo ambiente e à fonte de apresentação só com e-mail; ref desconhecida, expirada, usada por outra chave ou de contexto divergente é 409 PRESENTATION_REQUIRED, e documento trocado desde a apresentação é 409 DOCUMENT_CHANGED, sem challenge nem outbox. A mesma Idempotency-Key com o mesmo pedido recupera o recibo original sem criar ou enfileirar outro token, inclusive depois do consumo da ref; pedido divergente com a chave é 409 IDEMPOTENCY_CONFLICT. O 202 é o mesmo para endereço novo, já inscrito, suprimido ou descadastrado; nada é consentido antes da confirmação pelo link do e-mail, e a inscrição não cria PlatformLead, pedido de contato nem permissão de canal. O 202 só sai após o commit único de challenge, outbox, consumo da ref e recibo de idempotência; falha de owner, policy, custódia ou commit é 503, nunca 202. CORS admite só origens aprovadas do portal, sem credenciais. Esta publicação não ativa rota no runtime (§8.4).
+     - responseHeaders: [Cache-Control(String), Referrer-Policy(String), X-Correlation-Id(String)]
+     - parameter idempotencyKey: (header) UUID canônico minúsculo não nil, por tentativa lógica, escopado à fonte e à apresentação verificadas e ao pedido protegido (pliora-docs architecture/admin-operations/contracts.md §8.2). Ausente ou malformada é 400 antes de procurar sujeito; reusada com pedido divergente é 409 IDEMPOTENCY_CONFLICT.
+     - parameter newsletterEmailChallengeRequest: (body)
+     - returns: RequestBuilder<NewsletterReceipt>
+     */
+    open class func requestPublicNewsletterEmailChallengeWithRequestBuilder(idempotencyKey: UUID, newsletterEmailChallengeRequest: NewsletterEmailChallengeRequest) -> RequestBuilder<NewsletterReceipt> {
+        let localVariablePath = "/newsletter/email-challenges"
+        let localVariableURLString = FitAppClientSwiftAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: newsletterEmailChallengeRequest)
 
         let localVariableUrlComponents = URLComponents(string: localVariableURLString)
 
