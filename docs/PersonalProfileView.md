@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **email** | **String** | Endereço verificado exibível da própria conta, **somente leitura**. Presente exatamente com &#x60;emailKind &#x3D; EMAIL&#x60;; com &#x60;HIDDEN_EMAIL&#x60; a chave é omitida estruturalmente, nunca &#x60;null&#x60;, endereço mascarado, nome ou placeholder. O tipo pertence à conta, não ao provider da sessão. Nenhum request de edição de Perfil publicado neste contrato transporta e-mail. | [optional]
 **emailKind** | [**IdentityEmailKind**](IdentityEmailKind.md) | Classificação canônica da conta usada também por &#x60;GET /identity/me&#x60;. Sessão GOOGLE ou EMAIL não torna exibível o endereço de uma conta HIDDEN_EMAIL. |
 **sessionProvider** | [**SessionIdentityProvider**](SessionIdentityProvider.md) |  |
-**professionalRegistration** | [**ProfessionalRegistrationView**](ProfessionalRegistrationView.md) |  | [optional]
+**professionalRegistration** | [**PersonalProfessionalRegistrationView**](PersonalProfessionalRegistrationView.md) |  | [optional]
 **professionalRegistrationStatus** | [**ProfessionalRegistrationStatus**](ProfessionalRegistrationStatus.md) |  |
 **professionalVerification** | [**ProfessionalVerificationView**](ProfessionalVerificationView.md) |  |
 **city** | **String** | Cidade autorada pela própria pessoa; ausente quando não informada. | [optional]

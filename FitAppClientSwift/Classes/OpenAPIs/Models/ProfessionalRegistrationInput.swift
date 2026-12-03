@@ -10,21 +10,25 @@ import Foundation
 import AnyCodable
 #endif
 
+/** Registro profissional informado pelo personal: número, UF e categoria formam uma unidade, exigidos juntos. Se &#x60;registrationNumber&#x60; terminar em &#x60;-&lt;letra&gt;&#x60;, a letra deve ser igual a &#x60;category&#x60;; a divergência é recusada pelo servidor com &#x60;422 VALIDATION_ERROR&#x60; e &#x60;fieldErrors&#x60; de código &#x60;MISMATCH&#x60; em &#x60;professionalRegistration.category&#x60;. */
 public struct ProfessionalRegistrationInput: Codable, JSONEncodable, Hashable {
 
     public static let registrationNumberRule = StringRule(minLength: 1, maxLength: 32, pattern: nil)
     /** Trim, espaços colapsados e uppercase, preservando zeros e categoria; sem consulta externa. */
     public var registrationNumber: String
     public var region: BrazilianState
+    public var category: ProfessionalRegistrationCategory
 
-    public init(registrationNumber: String, region: BrazilianState) {
+    public init(registrationNumber: String, region: BrazilianState, category: ProfessionalRegistrationCategory) {
         self.registrationNumber = registrationNumber
         self.region = region
+        self.category = category
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case registrationNumber
         case region
+        case category
     }
 
     // Encodable protocol methods
@@ -33,6 +37,7 @@ public struct ProfessionalRegistrationInput: Codable, JSONEncodable, Hashable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(registrationNumber, forKey: .registrationNumber)
         try container.encode(region, forKey: .region)
+        try container.encode(category, forKey: .category)
     }
 }
 
@@ -40,6 +45,7 @@ public struct ProfessionalRegistrationInput: Codable, JSONEncodable, Hashable {
 extension ProfessionalRegistrationInput: UnknownCaseCheckable {
     public var containsUnknownDefaultOpenApiCase: Bool {
         if region == .unknownDefaultOpenApi { return true }
+        if category == .unknownDefaultOpenApi { return true }
         return false
     }
 }
