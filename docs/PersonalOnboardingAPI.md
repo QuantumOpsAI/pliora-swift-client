@@ -187,7 +187,7 @@ Atualiza o perfil por compare-and-set. Não valida registro em CONFEF/CREF, não
 import FitAppClientSwift
 
 let ifMatch = "ifMatch_example" // String | ETag exata da revisão lida pelo cliente; impede last-write-wins.
-let savePersonalProfileRequest = SavePersonalProfileRequest(displayName: "displayName_example", professionalRegistration: ProfessionalRegistrationInput(registrationNumber: "registrationNumber_example", region: BrazilianState(), category: ProfessionalRegistrationCategory()), city: "city_example", revision: "revision_example") // SavePersonalProfileRequest |
+let savePersonalProfileRequest = SavePersonalProfileRequest(displayName: "displayName_example", professionalRegistration: ProfessionalRegistrationInput(registrationNumber: "registrationNumber_example", region: BrazilianState(), category: ProfessionalRegistrationCategory()), location: PersonalLocationInput(state: nil, cityIbgeCode: "cityIbgeCode_example"), revision: "revision_example") // SavePersonalProfileRequest |
 let acceptLanguage = "acceptLanguage_example" // String | Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q=0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. (optional)
 
 // Salvar o perfil profissional do personal
