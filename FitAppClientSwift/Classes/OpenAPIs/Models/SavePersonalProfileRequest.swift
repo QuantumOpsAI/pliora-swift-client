@@ -13,25 +13,24 @@ import AnyCodable
 public struct SavePersonalProfileRequest: Codable, JSONEncodable, Hashable {
 
     public static let displayNameRule = StringRule(minLength: 1, maxLength: 120, pattern: nil)
-    public static let cityRule = StringRule(minLength: 1, maxLength: 120, pattern: nil)
     public static let revisionRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
     /** Nome editável após trim; não aceita valor vazio. */
     public var displayName: String
     public var professionalRegistration: ProfessionalRegistrationInput?
-    public var city: String?
+    public var location: PersonalLocationInput?
     public var revision: String
 
-    public init(displayName: String, professionalRegistration: ProfessionalRegistrationInput? = nil, city: String? = nil, revision: String) {
+    public init(displayName: String, professionalRegistration: ProfessionalRegistrationInput? = nil, location: PersonalLocationInput? = nil, revision: String) {
         self.displayName = displayName
         self.professionalRegistration = professionalRegistration
-        self.city = city
+        self.location = location
         self.revision = revision
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case displayName
         case professionalRegistration
-        case city
+        case location
         case revision
     }
 
@@ -41,7 +40,7 @@ public struct SavePersonalProfileRequest: Codable, JSONEncodable, Hashable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(displayName, forKey: .displayName)
         try container.encodeIfPresent(professionalRegistration, forKey: .professionalRegistration)
-        try container.encodeIfPresent(city, forKey: .city)
+        try container.encodeIfPresent(location, forKey: .location)
         try container.encode(revision, forKey: .revision)
     }
 }

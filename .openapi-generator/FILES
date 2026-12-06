@@ -22,6 +22,7 @@ FitAppClientSwift/Classes/OpenAPIs/APIs/PersonalStepUpAPI.swift
 FitAppClientSwift/Classes/OpenAPIs/APIs/PlatformAPI.swift
 FitAppClientSwift/Classes/OpenAPIs/APIs/PlatformLeadsAPI.swift
 FitAppClientSwift/Classes/OpenAPIs/APIs/ProfessionalContactsAPI.swift
+FitAppClientSwift/Classes/OpenAPIs/APIs/ReferenceDataAPI.swift
 FitAppClientSwift/Classes/OpenAPIs/APIs/RelationshipLifecycleAPI.swift
 FitAppClientSwift/Classes/OpenAPIs/APIs/SessionsAPI.swift
 FitAppClientSwift/Classes/OpenAPIs/APIs/StudentInvitationsAPI.swift
@@ -131,6 +132,9 @@ FitAppClientSwift/Classes/OpenAPIs/Models/BodyAuthorizationScope.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/BodyDeclarationsCursorExpiredProblemDetails.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/BodyDeclarationsValidationProblemDetails.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/BodyDocumentPresentation.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/BrazilianMunicipalitySearchValidationProblemDetails.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/BrazilianMunicipalitySearchView.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/BrazilianMunicipalityView.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/BrazilianState.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/CalculatedLoadTarget.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/CalculatedLoadTargetState.swift
@@ -429,6 +433,9 @@ FitAppClientSwift/Classes/OpenAPIs/Models/PersonalHomeUnauthenticatedProblemDeta
 FitAppClientSwift/Classes/OpenAPIs/Models/PersonalHomeUnavailableProblemDetails.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/PersonalHomeValidationProblemDetails.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/PersonalHomeView.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/PersonalLocationCityView.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/PersonalLocationInput.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/PersonalLocationView.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/PersonalMeasurementSystem.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/PersonalNotificationPreferences.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/PersonalObservationReviewDestination.swift
@@ -1288,6 +1295,9 @@ docs/BodyAuthorizationScope.md
 docs/BodyDeclarationsCursorExpiredProblemDetails.md
 docs/BodyDeclarationsValidationProblemDetails.md
 docs/BodyDocumentPresentation.md
+docs/BrazilianMunicipalitySearchValidationProblemDetails.md
+docs/BrazilianMunicipalitySearchView.md
+docs/BrazilianMunicipalityView.md
 docs/BrazilianState.md
 docs/CalculatedLoadTarget.md
 docs/CalculatedLoadTargetState.md
@@ -1593,6 +1603,9 @@ docs/PersonalHomeUnauthenticatedProblemDetails.md
 docs/PersonalHomeUnavailableProblemDetails.md
 docs/PersonalHomeValidationProblemDetails.md
 docs/PersonalHomeView.md
+docs/PersonalLocationCityView.md
+docs/PersonalLocationInput.md
+docs/PersonalLocationView.md
 docs/PersonalMeasurementSystem.md
 docs/PersonalNotificationPreferences.md
 docs/PersonalObservationReviewDestination.md
@@ -1890,6 +1903,7 @@ docs/RecordStudentWorkoutSessionRetroactivelyRequest.md
 docs/RecordedPrivacyDecisionView.md
 docs/RecordedSetStatus.md
 docs/RecordedSharingGrantView.md
+docs/ReferenceDataAPI.md
 docs/ReferenceLoadBasis.md
 docs/ReferenceLoadConfirmationSource.md
 docs/ReferenceLoadConfirmed.md

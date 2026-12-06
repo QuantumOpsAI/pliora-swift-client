@@ -16,7 +16,6 @@ public struct PersonalProfileView: Codable, JSONEncodable, Hashable {
     public static let revisionRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
     public static let displayNameRule = StringRule(minLength: 1, maxLength: 120, pattern: nil)
     public static let emailRule = StringRule(minLength: nil, maxLength: 320, pattern: nil)
-    public static let cityRule = StringRule(minLength: 1, maxLength: 120, pattern: nil)
     public static let specialtiesRule = ArrayRule(minItems: nil, maxItems: nil, uniqueItems: true)
     public static let otherSpecialtyRule = StringRule(minLength: 1, maxLength: 80, pattern: nil)
     /** Validador opaco da revisão do Perfil, idêntico ao `ETag` desta leitura e ao valor exigido em `If-Match` pelos quatro commands de edição. */
@@ -32,8 +31,7 @@ public struct PersonalProfileView: Codable, JSONEncodable, Hashable {
     public var professionalRegistration: PersonalProfessionalRegistrationView?
     public var professionalRegistrationStatus: ProfessionalRegistrationStatus
     public var professionalVerification: ProfessionalVerificationView
-    /** Cidade autorada pela própria pessoa; ausente quando não informada. */
-    public var city: String?
+    public var location: PersonalLocationView?
     /** Elegibilidade para convidar alunos, calculada exclusivamente pelo servidor. Falsa sempre que o registro profissional está ausente. */
     public var canInvite: Bool
     /** Capacidade de **oferta** da fonte Google na edição da foto de perfil, calculada exclusivamente pelo servidor para a própria conta — publicada aqui e só aqui, porque a decisão de oferecer a fonte é owner-only e nunca alcança o `AvatarView` compartilhado com alunos. Verdadeiro exige, ao mesmo tempo: `sessionProvider` corrente `GOOGLE`, referência de foto Google verificada resolvida do lado do servidor para a identidade desta conta, nenhum avatar `USER_UPLOAD` prevalente — prevalente é `USER_UPLOAD` em `READY` ou `PROCESSING`; um `REJECTED` nunca prevalece — e nenhuma operação de avatar em conflito, isto é, avatar em `PROCESSING` ou intenção de envio aceita e ainda não expirada. `APPLE` e `EMAIL` respondem `false` por política de UX — mesmo com identidade Google vinculada, a disponibilidade é do método da sessão, não do conjunto de provedores da conta. É elegibilidade de tentativa, **não** promessa de sucesso remoto: `POST /personal/profile/avatar/import-google` revalida autorização, referência e precedência no comando, e race e precedência continuam erros tipados de lá; a indisponibilidade do provedor permanece local ao comando. Nenhuma busca a provedor acontece nesta leitura. O campo nunca expõe URL de provedor, identidade externa, bucket, credencial ou dado de vinculação; campo ausente ou falha de decodificação da resposta valem oferta indisponível no cliente, nunca autorização. */
@@ -46,7 +44,7 @@ public struct PersonalProfileView: Codable, JSONEncodable, Hashable {
     public var preferences: PersonalPreferencesView
     public var relationshipSummary: PersonalRelationshipSummary
 
-    public init(revision: String, displayName: String? = nil, avatar: AvatarView, email: String? = nil, emailKind: IdentityEmailKind, sessionProvider: SessionIdentityProvider, professionalRegistration: PersonalProfessionalRegistrationView? = nil, professionalRegistrationStatus: ProfessionalRegistrationStatus, professionalVerification: ProfessionalVerificationView, city: String? = nil, canInvite: Bool, canImportGooglePhoto: Bool, specialties: Set<PersonalSpecialty>, otherSpecialty: String? = nil, workStyle: PersonalWorkStyleView, preferences: PersonalPreferencesView, relationshipSummary: PersonalRelationshipSummary) {
+    public init(revision: String, displayName: String? = nil, avatar: AvatarView, email: String? = nil, emailKind: IdentityEmailKind, sessionProvider: SessionIdentityProvider, professionalRegistration: PersonalProfessionalRegistrationView? = nil, professionalRegistrationStatus: ProfessionalRegistrationStatus, professionalVerification: ProfessionalVerificationView, location: PersonalLocationView? = nil, canInvite: Bool, canImportGooglePhoto: Bool, specialties: Set<PersonalSpecialty>, otherSpecialty: String? = nil, workStyle: PersonalWorkStyleView, preferences: PersonalPreferencesView, relationshipSummary: PersonalRelationshipSummary) {
         self.revision = revision
         self.displayName = displayName
         self.avatar = avatar
@@ -56,7 +54,7 @@ public struct PersonalProfileView: Codable, JSONEncodable, Hashable {
         self.professionalRegistration = professionalRegistration
         self.professionalRegistrationStatus = professionalRegistrationStatus
         self.professionalVerification = professionalVerification
-        self.city = city
+        self.location = location
         self.canInvite = canInvite
         self.canImportGooglePhoto = canImportGooglePhoto
         self.specialties = specialties
@@ -76,7 +74,7 @@ public struct PersonalProfileView: Codable, JSONEncodable, Hashable {
         case professionalRegistration
         case professionalRegistrationStatus
         case professionalVerification
-        case city
+        case location
         case canInvite
         case canImportGooglePhoto
         case specialties
@@ -110,7 +108,7 @@ public struct PersonalProfileView: Codable, JSONEncodable, Hashable {
         self.professionalRegistration = try container.decodeIfPresent(PersonalProfessionalRegistrationView.self, forKey: .professionalRegistration)
         self.professionalRegistrationStatus = try container.decode(ProfessionalRegistrationStatus.self, forKey: .professionalRegistrationStatus)
         self.professionalVerification = try container.decode(ProfessionalVerificationView.self, forKey: .professionalVerification)
-        self.city = try container.decodeIfPresent(String.self, forKey: .city)
+        self.location = try container.decodeIfPresent(PersonalLocationView.self, forKey: .location)
         self.canInvite = try container.decode(Bool.self, forKey: .canInvite)
         self.canImportGooglePhoto = try container.decode(Bool.self, forKey: .canImportGooglePhoto)
         self.specialties = try container.decode(Set<PersonalSpecialty>.self, forKey: .specialties)
@@ -134,7 +132,7 @@ public struct PersonalProfileView: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(professionalRegistration, forKey: .professionalRegistration)
         try container.encode(professionalRegistrationStatus, forKey: .professionalRegistrationStatus)
         try container.encode(professionalVerification, forKey: .professionalVerification)
-        try container.encodeIfPresent(city, forKey: .city)
+        try container.encodeIfPresent(location, forKey: .location)
         try container.encode(canInvite, forKey: .canInvite)
         try container.encode(canImportGooglePhoto, forKey: .canImportGooglePhoto)
         try container.encode(specialties, forKey: .specialties)
