@@ -18,15 +18,19 @@ public struct StudentInvitationAcceptanceContextRequest: Codable, JSONEncodable,
     public var token: String
     /** Conferência cruzada **opcional**. Quando presente tem de ser o convite daquele token; divergir responde `404 INVITATION_NOT_FOUND`. */
     public var invitationId: String?
+    /** Sinal Apple/Google opcional transportado sem interpretação já na leitura do contexto, para o servidor calcular o estado de idade e dizer qual evidência ainda é exigida. A resposta nunca devolve este sinal nem publica limite, data ou idade: quem decide é o servidor. */
+    public var platformSignal: StudentPlatformAgeSignalInput?
 
-    public init(token: String, invitationId: String? = nil) {
+    public init(token: String, invitationId: String? = nil, platformSignal: StudentPlatformAgeSignalInput? = nil) {
         self.token = token
         self.invitationId = invitationId
+        self.platformSignal = platformSignal
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case token
         case invitationId
+        case platformSignal
     }
 
     // Encodable protocol methods
@@ -35,6 +39,7 @@ public struct StudentInvitationAcceptanceContextRequest: Codable, JSONEncodable,
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(token, forKey: .token)
         try container.encodeIfPresent(invitationId, forKey: .invitationId)
+        try container.encodeIfPresent(platformSignal, forKey: .platformSignal)
     }
 }
 

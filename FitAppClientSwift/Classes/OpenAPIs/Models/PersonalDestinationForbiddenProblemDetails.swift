@@ -18,7 +18,9 @@ public struct PersonalDestinationForbiddenProblemDetails: Codable, JSONEncodable
     }
     public enum Code: String, Codable, CaseIterable, CaseIterableDefaultsLast {
         case forbidden = "FORBIDDEN"
-        case relationshipAccessRevoked = "RELATIONSHIP_ACCESS_REVOKED"
+        case relationshipPaused = "RELATIONSHIP_PAUSED"
+        case relationshipInactive = "RELATIONSHIP_INACTIVE"
+        case sharingGrantRequired = "SHARING_GRANT_REQUIRED"
         case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public static let titleRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
@@ -28,7 +30,7 @@ public struct PersonalDestinationForbiddenProblemDetails: Codable, JSONEncodable
     /** Resumo legível e estável para a classe do problema. server_localized; `code` é a autoridade estável para lógica de cliente, `title` nunca deve ser usado como chave de decisão. */
     public var title: String
     public var status: Status
-    /** `FORBIDDEN` é a recusa genérica da superfície; `RELATIONSHIP_ACCESS_REVOKED` é o caso nomeado em que o vínculo que autorizava a leitura deixou de existir. Acesso encerrado não é ausência do objeto, e nenhum dos dois é indisponibilidade. */
+    /** `FORBIDDEN` é a recusa genérica da superfície; `RELATIONSHIP_PAUSED` é o vínculo pausado, `RELATIONSHIP_INACTIVE` é o vínculo encerrado ou sem relação vigente e `SHARING_GRANT_REQUIRED` é o compartilhamento não vigente. Perda de acesso não é ausência do objeto, e nenhum dos códigos é indisponibilidade. */
     public var code: Code
     /** Explicação contextual segura para exibição ou diagnóstico. */
     public var detail: String?

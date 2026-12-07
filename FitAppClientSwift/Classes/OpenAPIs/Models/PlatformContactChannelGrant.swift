@@ -12,18 +12,12 @@ import AnyCodable
 
 public struct PlatformContactChannelGrant: Codable, JSONEncodable, Hashable {
 
-    public enum Channel: String, Codable, CaseIterable, CaseIterableDefaultsLast {
-        case email = "EMAIL"
-        case whatsapp = "WHATSAPP"
-        case voice = "VOICE"
-        case unknownDefaultOpenApi = "unknown_default_open_api"
-    }
     public static let textVersionRule = StringRule(minLength: 1, maxLength: 64, pattern: "^[A-Za-z0-9._:-]{1,64}$")
-    public var channel: Channel
+    public var channel: PlatformContactChannel
     /** Versão aprovada no catálogo público do texto de autorização do canal. */
     public var textVersion: String
 
-    public init(channel: Channel, textVersion: String) {
+    public init(channel: PlatformContactChannel, textVersion: String) {
         self.channel = channel
         self.textVersion = textVersion
     }

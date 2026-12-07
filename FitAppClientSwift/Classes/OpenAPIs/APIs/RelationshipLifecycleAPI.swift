@@ -466,4 +466,65 @@ open class RelationshipLifecycleAPI {
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
     }
+
+    /**
+     Revogar uma categoria de compartilhamento autorizada ao personal
+
+     - parameter relationshipId: (path) Vínculo endereçado, o mesmo &#x60;relationshipId&#x60; da carteira (personal) ou de &#x60;getStudentRelationship&#x60; (aluno). Vínculo inexistente, alheio ou de que a conta só é parte no outro papel responde &#x60;404 RELATIONSHIP_NOT_FOUND&#x60;, indistinguível de inexistente.
+     - parameter category: (path) Categoria cujo grant vigente o aluno revoga.
+     - parameter idempotencyKey: (header) Chave opaca gerada pelo cliente para uma tentativa lógica de mutação.
+     - parameter acceptLanguage: (header) Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q&#x3D;0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func revokeStudentSharingGrant(relationshipId: String, category: StudentSharingCategory, idempotencyKey: String, acceptLanguage: String? = nil, apiResponseQueue: DispatchQueue = FitAppClientSwiftAPI.apiResponseQueue, completion: @escaping ((_ data: StudentSharingGrantRevocationView?, _ error: Error?) -> Void)) -> RequestTask {
+        return revokeStudentSharingGrantWithRequestBuilder(relationshipId: relationshipId, category: category, idempotencyKey: idempotencyKey, acceptLanguage: acceptLanguage).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Revogar uma categoria de compartilhamento autorizada ao personal
+     - POST /student/relationships/{relationshipId}/sharing-grants/{category}/revocation
+     - Revoga, pelo **aluno**, o grant de leitura de uma categoria do vínculo (`DOC-ONBOARDING-ASSESSMENT` §7-A.2). Revogar remove a leitura do personal e **não apaga nem move nada**: o fato permanece do aluno, com autoria e procedência preservadas. A revogação é monotônica e não depende do estado `ACTIVE`, `PAUSED` ou `ENDED` do vínculo — retirar autorização nunca exige que o vínculo continue ativo. O comando não tem corpo: vínculo e categoria estão na rota. Se o grant já está revogado, uma chave nova devolve o mesmo estado vigente em `200`; a mesma `Idempotency-Key` repete o resultado original, e a mesma chave aplicada a outro alvo é `409 IDEMPOTENCY_CONFLICT`. Categoria sem grant gravado, vínculo inexistente, vínculo de outra conta e grant de outra conta respondem o mesmo `404 SHARING_GRANT_NOT_FOUND`, sem confirmar existência. A operação não publica `If-Match` porque não há revisão de grant nesta superfície e o estado final não depende de comparação: revogado permanece revogado.
+     - Bearer Token:
+       - type: http
+       - name: BearerAuth
+     - responseHeaders: [Content-Language(Locale), Vary(String), Cache-Control(String)]
+     - parameter relationshipId: (path) Vínculo endereçado, o mesmo &#x60;relationshipId&#x60; da carteira (personal) ou de &#x60;getStudentRelationship&#x60; (aluno). Vínculo inexistente, alheio ou de que a conta só é parte no outro papel responde &#x60;404 RELATIONSHIP_NOT_FOUND&#x60;, indistinguível de inexistente.
+     - parameter category: (path) Categoria cujo grant vigente o aluno revoga.
+     - parameter idempotencyKey: (header) Chave opaca gerada pelo cliente para uma tentativa lógica de mutação.
+     - parameter acceptLanguage: (header) Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q&#x3D;0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. (optional)
+     - returns: RequestBuilder<StudentSharingGrantRevocationView>
+     */
+    open class func revokeStudentSharingGrantWithRequestBuilder(relationshipId: String, category: StudentSharingCategory, idempotencyKey: String, acceptLanguage: String? = nil) -> RequestBuilder<StudentSharingGrantRevocationView> {
+        var localVariablePath = "/student/relationships/{relationshipId}/sharing-grants/{category}/revocation"
+        let relationshipIdPreEscape = "\(APIHelper.mapValueToPathItem(relationshipId))"
+        let relationshipIdPostEscape = relationshipIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{relationshipId}", with: relationshipIdPostEscape, options: .literal, range: nil)
+        let categoryPreEscape = "\(APIHelper.mapValueToPathItem(category))"
+        let categoryPostEscape = categoryPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{category}", with: categoryPostEscape, options: .literal, range: nil)
+        let localVariableURLString = FitAppClientSwiftAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            "Accept-Language": acceptLanguage?.encodeToJSON(),
+            "Idempotency-Key": idempotencyKey.encodeToJSON(),
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<StudentSharingGrantRevocationView>.Type = FitAppClientSwiftAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
 }

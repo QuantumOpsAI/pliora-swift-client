@@ -10,24 +10,29 @@ import Foundation
 import AnyCodable
 #endif
 
-/** Evidência de idade declarada, exigida somente quando o contexto pediu prova adicional. É **evidência**, nunca veredito: o DOB é calculado e decidido no servidor, e nenhum cliente conclui elegibilidade a partir dela. */
+/** Evidência de idade transportada para a decisão do servidor, exigida somente quando o contexto pediu prova adicional. É **evidência**, nunca veredito: o DOB é calculado e decidido no servidor, o sinal de plataforma é transportado sem interpretação, e nenhum cliente conclui elegibilidade a partir deles. Pelo menos uma das duas evidências tem de estar presente; quando as duas vêm, o servidor compara os fatos e resolve divergência como prova adicional. */
 public struct StudentAgeAssuranceEvidenceInput: Codable, JSONEncodable, Hashable {
 
-    /** Data de nascimento declarada pela pessoa, no calendário civil. */
-    public var dateOfBirth: Date
+    /** Data de nascimento declarada pela pessoa, no calendário civil; opcional quando o sinal da plataforma é a evidência. */
+    public var dateOfBirth: Date?
+    /** Sinal Apple/Google normalizado. Presente quando a plataforma expõe a API de faixa etária; ausente quando ela não existe no ambiente. Nunca é síntese, estimativa ou classificação calculada pelo aplicativo. */
+    public var platformSignal: StudentPlatformAgeSignalInput?
 
-    public init(dateOfBirth: Date) {
+    public init(dateOfBirth: Date? = nil, platformSignal: StudentPlatformAgeSignalInput? = nil) {
         self.dateOfBirth = dateOfBirth
+        self.platformSignal = platformSignal
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case dateOfBirth
+        case platformSignal
     }
 
     // Encodable protocol methods
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
-        try container.encode(dateOfBirth, forKey: .dateOfBirth)
+        try container.encodeIfPresent(dateOfBirth, forKey: .dateOfBirth)
+        try container.encodeIfPresent(platformSignal, forKey: .platformSignal)
     }
 }

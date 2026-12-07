@@ -98,6 +98,9 @@ FitAppClientSwift/Classes/OpenAPIs/Models/AnamnesisAnalysisNextStep.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/AnamnesisAnalysisOrigin.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/AnamnesisAnalysisState.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/AnamnesisAnalysisSupersessionKind.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/AnamnesisProfessionalWaiverAvailability.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/AnamnesisProfessionalWaiverResponsibilityTextPresentation.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/AnamnesisProfessionalWaiverUnavailableReason.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/AnamnesisUpdatedDigestItem.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/AnswerStudentAnamnesisClarificationRequest.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/ApiVersionView.swift
@@ -293,6 +296,9 @@ FitAppClientSwift/Classes/OpenAPIs/Models/InvitationPersonalView.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/InvitationRateLimitProblemDetails.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/InvitationUnavailableProblemDetails.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/InvitationValidationProblemDetails.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/LegalDocumentKey.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/LegalDocumentView.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/LegalDocumentsView.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/LoadBasis.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/Locale.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/MediaManifestSyncView.swift
@@ -502,6 +508,7 @@ FitAppClientSwift/Classes/OpenAPIs/Models/PersonalStudentAnamnesisAnalysisView.s
 FitAppClientSwift/Classes/OpenAPIs/Models/PersonalStudentAnamnesisConflictProblemDetails.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/PersonalStudentAnamnesisControlsView.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/PersonalStudentAnamnesisForbiddenProblemDetails.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/PersonalStudentAnamnesisProfessionalWaiverView.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/PersonalStudentAnamnesisVersionView.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/PersonalStudentAnamnesisView.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/PersonalStudentBodyAuthorizationAction.swift
@@ -601,7 +608,9 @@ FitAppClientSwift/Classes/OpenAPIs/Models/PlanRelationshipState.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/PlanRestRequiredWeekday.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/PlanWeekday.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/PlanWeekdaySlot.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/PlatformContactChannel.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/PlatformContactChannelGrant.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/PlatformContactChannelTextView.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/PlatformContactProblem400.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/PlatformContactProblem409.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/PlatformContactProblem413.swift
@@ -609,6 +618,8 @@ FitAppClientSwift/Classes/OpenAPIs/Models/PlatformContactProblem429.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/PlatformContactProblem503.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/PlatformContactReceipt.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/PlatformContactRequest.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/PlioraDoc.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/PlioraDocBlock.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/PreferredAlternativeItem.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/PreferredAlternativesView.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/PreparePushRegistrationRequest.swift
@@ -693,6 +704,7 @@ FitAppClientSwift/Classes/OpenAPIs/Models/ProfessionalVerificationStatus.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/ProfessionalVerificationTooLargeProblemDetails.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/ProfessionalVerificationUnsupportedFormatProblemDetails.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/ProfessionalVerificationView.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/PublicCapabilityUnavailableProblemDetails.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/PublicProfessionalContactProblem400.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/PublicProfessionalContactProblem404.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/PublicProfessionalContactProblem422.swift
@@ -913,6 +925,10 @@ FitAppClientSwift/Classes/OpenAPIs/Models/StudentOnboardingUnauthenticatedProble
 FitAppClientSwift/Classes/OpenAPIs/Models/StudentOnboardingValidationProblemDetails.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/StudentOnboardingView.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/StudentPersonalContactsView.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/StudentPlatformAgeSignalInput.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/StudentPlatformAgeSignalProvider.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/StudentPlatformAgeSignalSource.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/StudentPlatformAgeSignalStatus.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/StudentPreferredTimeOfDay.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/StudentPrescriptionEligibilityBlockingReason.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/StudentPrescriptionEligibilityView.swift
@@ -957,6 +973,9 @@ FitAppClientSwift/Classes/OpenAPIs/Models/StudentSetExecutionResponse.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/StudentSharingCategory.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/StudentSharingCategoryOfferView.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/StudentSharingGrantInput.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/StudentSharingGrantNotFoundProblemDetails.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/StudentSharingGrantRevocationConflictProblemDetails.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/StudentSharingGrantRevocationView.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/StudentTodayCardCompletedSessionView.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/StudentTodayCardLastSessionView.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/StudentTodayCardNextScheduledWorkoutView.swift
@@ -1261,6 +1280,9 @@ docs/AnamnesisAnalysisNextStep.md
 docs/AnamnesisAnalysisOrigin.md
 docs/AnamnesisAnalysisState.md
 docs/AnamnesisAnalysisSupersessionKind.md
+docs/AnamnesisProfessionalWaiverAvailability.md
+docs/AnamnesisProfessionalWaiverResponsibilityTextPresentation.md
+docs/AnamnesisProfessionalWaiverUnavailableReason.md
 docs/AnamnesisUpdatedDigestItem.md
 docs/AnswerStudentAnamnesisClarificationRequest.md
 docs/ApiVersionView.md
@@ -1459,6 +1481,9 @@ docs/InvitationPersonalView.md
 docs/InvitationRateLimitProblemDetails.md
 docs/InvitationUnavailableProblemDetails.md
 docs/InvitationValidationProblemDetails.md
+docs/LegalDocumentKey.md
+docs/LegalDocumentView.md
+docs/LegalDocumentsView.md
 docs/LoadBasis.md
 docs/Locale.md
 docs/MediaManifestSyncView.md
@@ -1678,6 +1703,7 @@ docs/PersonalStudentAnamnesisAnalysisView.md
 docs/PersonalStudentAnamnesisConflictProblemDetails.md
 docs/PersonalStudentAnamnesisControlsView.md
 docs/PersonalStudentAnamnesisForbiddenProblemDetails.md
+docs/PersonalStudentAnamnesisProfessionalWaiverView.md
 docs/PersonalStudentAnamnesisVersionView.md
 docs/PersonalStudentAnamnesisView.md
 docs/PersonalStudentBodyAuthorizationAction.md
@@ -1778,7 +1804,9 @@ docs/PlanRestRequiredWeekday.md
 docs/PlanWeekday.md
 docs/PlanWeekdaySlot.md
 docs/PlatformAPI.md
+docs/PlatformContactChannel.md
 docs/PlatformContactChannelGrant.md
+docs/PlatformContactChannelTextView.md
 docs/PlatformContactProblem400.md
 docs/PlatformContactProblem409.md
 docs/PlatformContactProblem413.md
@@ -1787,6 +1815,8 @@ docs/PlatformContactProblem503.md
 docs/PlatformContactReceipt.md
 docs/PlatformContactRequest.md
 docs/PlatformLeadsAPI.md
+docs/PlioraDoc.md
+docs/PlioraDocBlock.md
 docs/PreferredAlternativeItem.md
 docs/PreferredAlternativesView.md
 docs/PreparePushRegistrationRequest.md
@@ -1872,6 +1902,7 @@ docs/ProfessionalVerificationStatus.md
 docs/ProfessionalVerificationTooLargeProblemDetails.md
 docs/ProfessionalVerificationUnsupportedFormatProblemDetails.md
 docs/ProfessionalVerificationView.md
+docs/PublicCapabilityUnavailableProblemDetails.md
 docs/PublicProfessionalContactProblem400.md
 docs/PublicProfessionalContactProblem404.md
 docs/PublicProfessionalContactProblem422.md
@@ -2097,6 +2128,10 @@ docs/StudentOnboardingUnauthenticatedProblemDetails.md
 docs/StudentOnboardingValidationProblemDetails.md
 docs/StudentOnboardingView.md
 docs/StudentPersonalContactsView.md
+docs/StudentPlatformAgeSignalInput.md
+docs/StudentPlatformAgeSignalProvider.md
+docs/StudentPlatformAgeSignalSource.md
+docs/StudentPlatformAgeSignalStatus.md
 docs/StudentPreferredTimeOfDay.md
 docs/StudentPrescriptionEligibilityBlockingReason.md
 docs/StudentPrescriptionEligibilityView.md
@@ -2142,6 +2177,9 @@ docs/StudentSetExecutionResponse.md
 docs/StudentSharingCategory.md
 docs/StudentSharingCategoryOfferView.md
 docs/StudentSharingGrantInput.md
+docs/StudentSharingGrantNotFoundProblemDetails.md
+docs/StudentSharingGrantRevocationConflictProblemDetails.md
+docs/StudentSharingGrantRevocationView.md
 docs/StudentTodayCardCompletedSessionView.md
 docs/StudentTodayCardLastSessionView.md
 docs/StudentTodayCardNextScheduledWorkoutView.md

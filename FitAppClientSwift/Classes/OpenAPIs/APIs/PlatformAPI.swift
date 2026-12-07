@@ -143,4 +143,49 @@ open class PlatformAPI {
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: false)
     }
+
+    /**
+     Listar os documentos legais públicos vigentes
+
+     - parameter acceptLanguage: (header) Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q&#x3D;0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listLegalDocuments(acceptLanguage: String? = nil, apiResponseQueue: DispatchQueue = FitAppClientSwiftAPI.apiResponseQueue, completion: @escaping ((_ data: LegalDocumentsView?, _ error: Error?) -> Void)) -> RequestTask {
+        return listLegalDocumentsWithRequestBuilder(acceptLanguage: acceptLanguage).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Listar os documentos legais públicos vigentes
+     - GET /legal-documents
+     - Leitura pública da fonte versionada dos documentos legais (`SITE-04-a`): privacidade, termos e exclusão de conta chegam por chave, versão, vigência, título, corpo `PlioraDoc` v1 e SHA-256 da serialização JCS do corpo. Não há autenticação, corpo, parâmetro de consulta, `Idempotency-Key` nem identificador pessoal. A lista tem de zero a três itens, na ordem `privacidade`, `termos`, `excluir-conta` e sem chave repetida; chave ausente é ausência do documento, nunca erro. O corpo de sucesso não varia por idioma: `Accept-Language` só escolhe o idioma do texto de problema. Parâmetro de consulta ou corpo é `400 INVALID_REQUEST`; limite por origem é `429 RATE_LIMITED` com `Retry-After`; capacidade desligada, artefato ausente ou conferência de carregamento reprovada é `503 CAPABILITY_UNAVAILABLE`, nunca um texto padrão.
+     - responseHeaders: [Content-Language(Locale), Vary(String), Cache-Control(String), Referrer-Policy(String), X-Correlation-Id(String)]
+     - parameter acceptLanguage: (header) Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q&#x3D;0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. (optional)
+     - returns: RequestBuilder<LegalDocumentsView>
+     */
+    open class func listLegalDocumentsWithRequestBuilder(acceptLanguage: String? = nil) -> RequestBuilder<LegalDocumentsView> {
+        let localVariablePath = "/legal-documents"
+        let localVariableURLString = FitAppClientSwiftAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            "Accept-Language": acceptLanguage?.encodeToJSON(),
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<LegalDocumentsView>.Type = FitAppClientSwiftAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: false)
+    }
 }

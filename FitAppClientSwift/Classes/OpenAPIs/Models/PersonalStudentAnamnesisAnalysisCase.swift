@@ -38,8 +38,10 @@ public struct PersonalStudentAnamnesisAnalysisCase: Codable, JSONEncodable, Hash
     public var nextStep: AnamnesisAnalysisNextStep?
     public var clarificationRequests: [PersonalStudentAnamnesisAnalysisClarificationRequest]
     public var decision: PersonalStudentAnamnesisAnalysisDecision?
+    /** Disponibilidade da dispensa profissional para este caso, sempre decidida no servidor na mesma leitura transacional. Quando `UNAVAILABLE`, a operação de dispensa responde `409 ANAMNESIS_PROFESSIONAL_WAIVER_UNAVAILABLE` antes de consumir prova ou gravar ato; a interface usa este fato para esconder ou desabilitar a ação, nunca para calcular a regra jurídica. */
+    public var professionalWaiver: PersonalStudentAnamnesisProfessionalWaiverView
 
-    public init(caseId: String, relationshipId: String, studentId: String, state: AnamnesisAnalysisState, revision: String, origin: AnamnesisAnalysisOrigin, originAnamnesisVersionId: String, targetAnamnesisVersion: PersonalAuthorizedAnamnesisVersionRef, openedAt: Date, closedAt: Date? = nil, nextStep: AnamnesisAnalysisNextStep? = nil, clarificationRequests: [PersonalStudentAnamnesisAnalysisClarificationRequest], decision: PersonalStudentAnamnesisAnalysisDecision? = nil) {
+    public init(caseId: String, relationshipId: String, studentId: String, state: AnamnesisAnalysisState, revision: String, origin: AnamnesisAnalysisOrigin, originAnamnesisVersionId: String, targetAnamnesisVersion: PersonalAuthorizedAnamnesisVersionRef, openedAt: Date, closedAt: Date? = nil, nextStep: AnamnesisAnalysisNextStep? = nil, clarificationRequests: [PersonalStudentAnamnesisAnalysisClarificationRequest], decision: PersonalStudentAnamnesisAnalysisDecision? = nil, professionalWaiver: PersonalStudentAnamnesisProfessionalWaiverView) {
         self.caseId = caseId
         self.relationshipId = relationshipId
         self.studentId = studentId
@@ -53,6 +55,7 @@ public struct PersonalStudentAnamnesisAnalysisCase: Codable, JSONEncodable, Hash
         self.nextStep = nextStep
         self.clarificationRequests = clarificationRequests
         self.decision = decision
+        self.professionalWaiver = professionalWaiver
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -69,6 +72,7 @@ public struct PersonalStudentAnamnesisAnalysisCase: Codable, JSONEncodable, Hash
         case nextStep
         case clarificationRequests
         case decision
+        case professionalWaiver
     }
 
     // Encodable protocol methods
@@ -88,6 +92,7 @@ public struct PersonalStudentAnamnesisAnalysisCase: Codable, JSONEncodable, Hash
         try container.encodeIfPresent(nextStep, forKey: .nextStep)
         try container.encode(clarificationRequests, forKey: .clarificationRequests)
         try container.encodeIfPresent(decision, forKey: .decision)
+        try container.encode(professionalWaiver, forKey: .professionalWaiver)
     }
 }
 

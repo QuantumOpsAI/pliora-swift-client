@@ -13,6 +13,56 @@ import AnyCodable
 open class PlatformLeadsAPI {
 
     /**
+     Ler o texto vigente de permissão de um canal de contato
+
+     - parameter channel: (query) Canal cuja permissão vigente será lida.
+     - parameter acceptLanguage: (header) Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q&#x3D;0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getPlatformContactChannelText(channel: PlatformContactChannel, acceptLanguage: String? = nil, apiResponseQueue: DispatchQueue = FitAppClientSwiftAPI.apiResponseQueue, completion: @escaping ((_ data: PlatformContactChannelTextView?, _ error: Error?) -> Void)) -> RequestTask {
+        return getPlatformContactChannelTextWithRequestBuilder(channel: channel, acceptLanguage: acceptLanguage).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Ler o texto vigente de permissão de um canal de contato
+     - GET /platform-leads/contact-channel-texts
+     - Leitura pública do texto aprovado e vigente da permissão de um canal de contato, exatamente como o backend já serve. Nenhum canal vem pré-marcado e nenhum texto padrão existe: o site só pode oferecer a seleção explícita com o texto e a versão lidos aqui. `channel` é o único parâmetro de consulta aceito, uma única vez; corpo, `Idempotency-Key`, consulta duplicada, canal desconhecido ou origem fora das origens institucionais configuradas são `400 INVALID_REQUEST`. O texto lido não prova posse, não consente por si e não vincula conta; a decisão explícita é enviada depois em `submitPlatformContactRequest` com o mesmo `textVersion`.
+     - responseHeaders: [Content-Language(Locale), Vary(String), Cache-Control(String), Referrer-Policy(String), X-Correlation-Id(String), Access-Control-Allow-Origin(String)]
+     - parameter channel: (query) Canal cuja permissão vigente será lida.
+     - parameter acceptLanguage: (header) Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q&#x3D;0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. (optional)
+     - returns: RequestBuilder<PlatformContactChannelTextView>
+     */
+    open class func getPlatformContactChannelTextWithRequestBuilder(channel: PlatformContactChannel, acceptLanguage: String? = nil) -> RequestBuilder<PlatformContactChannelTextView> {
+        let localVariablePath = "/platform-leads/contact-channel-texts"
+        let localVariableURLString = FitAppClientSwiftAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "channel": (wrappedValue: channel.encodeToJSON(), isExplode: true),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            "Accept-Language": acceptLanguage?.encodeToJSON(),
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<PlatformContactChannelTextView>.Type = FitAppClientSwiftAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: false)
+    }
+
+    /**
      Receber pedido de contato de interessado na plataforma
 
      - parameter idempotencyKey: (header) UUID canônico minúsculo não nil, gerado por tentativa lógica.
