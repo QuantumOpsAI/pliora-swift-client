@@ -10,7 +10,7 @@ import Foundation
 import AnyCodable
 #endif
 
-/** O que a cópia faz com as observações da origem, que podem citar condição do aluno de origem: &#x60;KEEP&#x60; mantém o &#x60;notes&#x60; de cada exercício e &#x60;CLEAR&#x60; o remove de todos. Nenhum outro texto autorado — nome do treino, foco, &#x60;displayName&#x60; — é alterado por nenhuma das duas. A escolha é do personal e é obrigatória onde a operação a pede: o servidor não a presume. */
+/** O que a cópia faz com as observações e com o áudio de orientação da origem, que podem citar condição do aluno de origem, quando o destino é rascunho de outro aluno: &#x60;KEEP&#x60; mantém o &#x60;notes&#x60; de cada exercício e copia o &#x60;instructionAudio&#x60; de cada exercício — cópia feita pelo servidor, com &#x60;assetId&#x60; novo; áudio da origem fora de &#x60;READY&#x60; não é copiado — e &#x60;CLEAR&#x60; remove os dois. &#x60;CLEAR&#x60; remove o &#x60;notes&#x60; de todo exercício — isto é, &#x60;CLEAR&#x60; o remove de todos — e também remove o &#x60;instructionAudio&#x60; de todo exercício. Nenhum outro texto autorado — nome do treino, foco, &#x60;displayName&#x60; — é alterado por nenhuma das duas. Com destino modelo, o áudio nunca é levado, qualquer que seja a política. A escolha é do personal e é obrigatória onde a operação a pede: o servidor não a presume. */
 public enum PrescriptionNotesPolicy: String, Codable, CaseIterable, CaseIterableDefaultsLast {
     case keep = "KEEP"
     case clear = "CLEAR"

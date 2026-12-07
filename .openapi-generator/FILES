@@ -147,6 +147,7 @@ FitAppClientSwift/Classes/OpenAPIs/Models/CompletePersonalAvatarUploadRequest.sw
 FitAppClientSwift/Classes/OpenAPIs/Models/CompletePersonalExerciseVideoUploadRequest.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/CompletePersonalOnboardingRequest.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/CompletePersonalPasskeyRegistrationRequest.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/CompletePrescriptionInstructionAudioUploadRequest.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/CompleteProfessionalVerificationEvidenceUploadRequest.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/CompleteStudentAnamnesisRequest.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/ConfirmAccountEmailRequest.swift
@@ -160,6 +161,7 @@ FitAppClientSwift/Classes/OpenAPIs/Models/CreatePersonalExerciseRequest.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/CreatePersonalExerciseVideoUploadIntentRequest.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/CreatePersonalStudentBodyAssessmentRequest.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/CreatePrescriptionDraftRequest.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/CreatePrescriptionInstructionAudioUploadIntentRequest.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/CreateProfessionalContactRequest.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/CreateProfessionalVerificationEvidenceUploadIntentRequest.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/CreateStudentInvitationRequest.swift
@@ -276,6 +278,22 @@ FitAppClientSwift/Classes/OpenAPIs/Models/InlineObject3.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/InlineObject4.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/InlineObject5.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/InlineObject6.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/InstructionAudioConflictProblemDetails.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/InstructionAudioNotFoundProblemDetails.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/InstructionAudioRecordingNoticeView.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/InstructionAudioRejectionReason.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/InstructionAudioReportReason.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/InstructionAudioReportView.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/InstructionAudioState.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/InstructionAudioTooLargeProblemDetails.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/InstructionAudioUnsupportedFormatProblemDetails.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/InstructionAudioUploadContentType.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/InstructionAudioUploadExpiredProblemDetails.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/InstructionAudioUploadHeader.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/InstructionAudioUploadIntentNotFoundProblemDetails.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/InstructionAudioValidationProblemDetails.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/InstructionAudioVariantView.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/InstructionAudioView.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/InvitationAuthenticatedIdentityView.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/InvitationDeclineConflictProblemDetails.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/InvitationEmailDiscoveryChallengeNotFoundProblemDetails.swift
@@ -661,6 +679,8 @@ FitAppClientSwift/Classes/OpenAPIs/Models/PrescriptionDraftUpdatePayload.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/PrescriptionDraftView.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/PrescriptionDraftWorkout.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/PrescriptionImportSource.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/PrescriptionInstructionAudioRef.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/PrescriptionInstructionAudioUploadIntentView.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/PrescriptionListState.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/PrescriptionLoadPolicy.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/PrescriptionNotesPolicy.swift
@@ -765,6 +785,7 @@ FitAppClientSwift/Classes/OpenAPIs/Models/RemoteNotificationEnvelope.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/RenewPersonalStudentInvitationRequest.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/ReplaceProfessionalContactRequest.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/ReportExerciseVideoRequest.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/ReportInstructionAudioRequest.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/RequestPersonalStudentAnamnesisClarificationRequest.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/RequestPersonalStudentAnamnesisCompletionRequest.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/ResolveExerciseReferencesRequest.swift
@@ -879,6 +900,7 @@ FitAppClientSwift/Classes/OpenAPIs/Models/StudentExerciseSkipResponse.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/StudentExerciseSplitResponse.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/StudentGoalTimeframe.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/StudentHeartRateReferenceView.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/StudentInstructionAudioView.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/StudentInvitationAcceptanceConflictProblemDetails.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/StudentInvitationAcceptanceContextRequest.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/StudentInvitationAcceptanceContextView.swift
@@ -1332,6 +1354,7 @@ docs/CompletePersonalAvatarUploadRequest.md
 docs/CompletePersonalExerciseVideoUploadRequest.md
 docs/CompletePersonalOnboardingRequest.md
 docs/CompletePersonalPasskeyRegistrationRequest.md
+docs/CompletePrescriptionInstructionAudioUploadRequest.md
 docs/CompleteProfessionalVerificationEvidenceUploadRequest.md
 docs/CompleteStudentAnamnesisRequest.md
 docs/ConfirmAccountEmailRequest.md
@@ -1345,6 +1368,7 @@ docs/CreatePersonalExerciseRequest.md
 docs/CreatePersonalExerciseVideoUploadIntentRequest.md
 docs/CreatePersonalStudentBodyAssessmentRequest.md
 docs/CreatePrescriptionDraftRequest.md
+docs/CreatePrescriptionInstructionAudioUploadIntentRequest.md
 docs/CreateProfessionalContactRequest.md
 docs/CreateProfessionalVerificationEvidenceUploadIntentRequest.md
 docs/CreateStudentInvitationRequest.md
@@ -1463,6 +1487,22 @@ docs/InlineObject3.md
 docs/InlineObject4.md
 docs/InlineObject5.md
 docs/InlineObject6.md
+docs/InstructionAudioConflictProblemDetails.md
+docs/InstructionAudioNotFoundProblemDetails.md
+docs/InstructionAudioRecordingNoticeView.md
+docs/InstructionAudioRejectionReason.md
+docs/InstructionAudioReportReason.md
+docs/InstructionAudioReportView.md
+docs/InstructionAudioState.md
+docs/InstructionAudioTooLargeProblemDetails.md
+docs/InstructionAudioUnsupportedFormatProblemDetails.md
+docs/InstructionAudioUploadContentType.md
+docs/InstructionAudioUploadExpiredProblemDetails.md
+docs/InstructionAudioUploadHeader.md
+docs/InstructionAudioUploadIntentNotFoundProblemDetails.md
+docs/InstructionAudioValidationProblemDetails.md
+docs/InstructionAudioVariantView.md
+docs/InstructionAudioView.md
 docs/InvitationAuthenticatedIdentityView.md
 docs/InvitationDeclineConflictProblemDetails.md
 docs/InvitationEmailDiscoveryChallengeNotFoundProblemDetails.md
@@ -1861,6 +1901,8 @@ docs/PrescriptionDraftUpdatePayload.md
 docs/PrescriptionDraftView.md
 docs/PrescriptionDraftWorkout.md
 docs/PrescriptionImportSource.md
+docs/PrescriptionInstructionAudioRef.md
+docs/PrescriptionInstructionAudioUploadIntentView.md
 docs/PrescriptionListState.md
 docs/PrescriptionLoadPolicy.md
 docs/PrescriptionNotesPolicy.md
@@ -1968,6 +2010,7 @@ docs/RemoteNotificationEnvelope.md
 docs/RenewPersonalStudentInvitationRequest.md
 docs/ReplaceProfessionalContactRequest.md
 docs/ReportExerciseVideoRequest.md
+docs/ReportInstructionAudioRequest.md
 docs/RequestPersonalStudentAnamnesisClarificationRequest.md
 docs/RequestPersonalStudentAnamnesisCompletionRequest.md
 docs/ResolveExerciseReferencesRequest.md
@@ -2083,6 +2126,7 @@ docs/StudentExerciseSkipResponse.md
 docs/StudentExerciseSplitResponse.md
 docs/StudentGoalTimeframe.md
 docs/StudentHeartRateReferenceView.md
+docs/StudentInstructionAudioView.md
 docs/StudentInvitationAcceptanceConflictProblemDetails.md
 docs/StudentInvitationAcceptanceContextRequest.md
 docs/StudentInvitationAcceptanceContextView.md

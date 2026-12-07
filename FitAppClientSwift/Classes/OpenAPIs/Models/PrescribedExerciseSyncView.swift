@@ -46,6 +46,8 @@ public struct PrescribedExerciseSyncView: Codable, JSONEncodable, Hashable {
     public var loadBasis: LoadBasis?
     /** Observação do personal para este exercício, preservada verbatim UTF-8, nunca traduzida nem truncada. Ausente quando não há. */
     public var notes: String?
+    /** Referência do áudio de orientação deste exercício, presente só em versão publicada, sempre de áudio `READY` e com `durationSeconds`. Não carrega URL. */
+    public var instructionAudio: PrescriptionInstructionAudioRef?
     /** Equipamento do exercício em texto legível, como a origem o entrega — o mesmo de `ExerciseCatalogDetail.equipment`, do registro do catálogo ou do exercício próprio. Ausente quando a origem não o informa. */
     public var equipment: String?
     /** Músculos principais do exercício em texto legível, como a origem os entrega — os mesmos de `ExerciseCatalogDetail.primaryMuscles`, do registro do catálogo ou do exercício próprio. Ausente quando a origem não os informa. */
@@ -53,7 +55,7 @@ public struct PrescribedExerciseSyncView: Codable, JSONEncodable, Hashable {
     public var sets: [PrescribedSetSyncView]
     public var authorizedAlternativeIds: [String]
 
-    public init(prescribedExerciseId: String, exerciseId: String, prescribedVariantId: String, displayName: String, position: Int, orderPolicy: OrderPolicy, blockKey: String? = nil, cadence: PrescribedCadence? = nil, technique: PrescribedTechnique? = nil, loadBasis: LoadBasis? = nil, notes: String? = nil, equipment: String? = nil, primaryMuscles: [String]? = nil, sets: [PrescribedSetSyncView], authorizedAlternativeIds: [String]) {
+    public init(prescribedExerciseId: String, exerciseId: String, prescribedVariantId: String, displayName: String, position: Int, orderPolicy: OrderPolicy, blockKey: String? = nil, cadence: PrescribedCadence? = nil, technique: PrescribedTechnique? = nil, loadBasis: LoadBasis? = nil, notes: String? = nil, instructionAudio: PrescriptionInstructionAudioRef? = nil, equipment: String? = nil, primaryMuscles: [String]? = nil, sets: [PrescribedSetSyncView], authorizedAlternativeIds: [String]) {
         self.prescribedExerciseId = prescribedExerciseId
         self.exerciseId = exerciseId
         self.prescribedVariantId = prescribedVariantId
@@ -65,6 +67,7 @@ public struct PrescribedExerciseSyncView: Codable, JSONEncodable, Hashable {
         self.technique = technique
         self.loadBasis = loadBasis
         self.notes = notes
+        self.instructionAudio = instructionAudio
         self.equipment = equipment
         self.primaryMuscles = primaryMuscles
         self.sets = sets
@@ -83,6 +86,7 @@ public struct PrescribedExerciseSyncView: Codable, JSONEncodable, Hashable {
         case technique
         case loadBasis
         case notes
+        case instructionAudio
         case equipment
         case primaryMuscles
         case sets
@@ -104,6 +108,7 @@ public struct PrescribedExerciseSyncView: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(technique, forKey: .technique)
         try container.encodeIfPresent(loadBasis, forKey: .loadBasis)
         try container.encodeIfPresent(notes, forKey: .notes)
+        try container.encodeIfPresent(instructionAudio, forKey: .instructionAudio)
         try container.encodeIfPresent(equipment, forKey: .equipment)
         try container.encodeIfPresent(primaryMuscles, forKey: .primaryMuscles)
         try container.encode(sets, forKey: .sets)

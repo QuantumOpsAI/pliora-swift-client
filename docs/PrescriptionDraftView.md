@@ -12,5 +12,6 @@ Name | Type | Description | Notes
 **revision** | **String** | Revisão opaca do servidor; comparada somente por igualdade e nunca inferida pelo cliente. |
 **updatedAt** | **Date** | Instante RFC 3339 / ISO 8601 com offset explícito. |
 **content** | [**PrescriptionDraftContent**](PrescriptionDraftContent.md) |  |
+**instructionAudioOmittedExerciseIds** | **Set<String>** | &#x60;prescribedExerciseId&#x60;, no rascunho de destino, dos exercícios cujo áudio de orientação não foi copiado porque estava fora de &#x60;READY&#x60; na origem. Presente só na resposta da criação por &#x60;CLONE&#x60; com &#x60;notesPolicy: KEEP&#x60; e no &#x60;draft&#x60; devolvido por &#x60;importPersonalPrescriptionDraftContent&#x60; com essa origem, e só quando há ao menos um; a criação não falha por isso. Presente só na resposta que criou o rascunho ou importou os treinos; ausente em toda leitura e gravação posterior. O replay idempotente devolve a mesma lista. | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
