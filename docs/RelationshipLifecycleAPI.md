@@ -12,6 +12,7 @@ Method | HTTP request | Description
 [**pauseStudentRelationship**](RelationshipLifecycleAPI.md#pausestudentrelationship) | **POST** /student/relationships/{relationshipId}/pause | Pausar o vínculo com o personal
 [**resumePersonalStudentRelationship**](RelationshipLifecycleAPI.md#resumepersonalstudentrelationship) | **POST** /personal/relationships/{relationshipId}/resumption | Retomar o vínculo com o aluno
 [**resumeStudentRelationship**](RelationshipLifecycleAPI.md#resumestudentrelationship) | **POST** /student/relationships/{relationshipId}/resumption | Retomar o vínculo com o personal
+[**revokeStudentSharingGrant**](RelationshipLifecycleAPI.md#revokestudentsharinggrant) | **POST** /student/relationships/{relationshipId}/sharing-grants/{category}/revocation | Revogar uma categoria de compartilhamento autorizada ao personal
 
 
 # **endPersonalStudentRelationship**
@@ -440,6 +441,62 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**StudentRelationshipView**](StudentRelationshipView.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **revokeStudentSharingGrant**
+```swift
+    open class func revokeStudentSharingGrant(relationshipId: String, category: StudentSharingCategory, idempotencyKey: String, acceptLanguage: String? = nil, completion: @escaping (_ data: StudentSharingGrantRevocationView?, _ error: Error?) -> Void)
+```
+
+Revogar uma categoria de compartilhamento autorizada ao personal
+
+Revoga, pelo **aluno**, o grant de leitura de uma categoria do vínculo (`DOC-ONBOARDING-ASSESSMENT` §7-A.2). Revogar remove a leitura do personal e **não apaga nem move nada**: o fato permanece do aluno, com autoria e procedência preservadas. A revogação é monotônica e não depende do estado `ACTIVE`, `PAUSED` ou `ENDED` do vínculo — retirar autorização nunca exige que o vínculo continue ativo. O comando não tem corpo: vínculo e categoria estão na rota. Se o grant já está revogado, uma chave nova devolve o mesmo estado vigente em `200`; a mesma `Idempotency-Key` repete o resultado original, e a mesma chave aplicada a outro alvo é `409 IDEMPOTENCY_CONFLICT`. Categoria sem grant gravado, vínculo inexistente, vínculo de outra conta e grant de outra conta respondem o mesmo `404 SHARING_GRANT_NOT_FOUND`, sem confirmar existência. A operação não publica `If-Match` porque não há revisão de grant nesta superfície e o estado final não depende de comparação: revogado permanece revogado.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import FitAppClientSwift
+
+let relationshipId = "relationshipId_example" // String | Vínculo endereçado, o mesmo `relationshipId` da carteira (personal) ou de `getStudentRelationship` (aluno). Vínculo inexistente, alheio ou de que a conta só é parte no outro papel responde `404 RELATIONSHIP_NOT_FOUND`, indistinguível de inexistente.
+let category = StudentSharingCategory() // StudentSharingCategory | Categoria cujo grant vigente o aluno revoga.
+let idempotencyKey = "idempotencyKey_example" // String | Chave opaca gerada pelo cliente para uma tentativa lógica de mutação.
+let acceptLanguage = "acceptLanguage_example" // String | Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q=0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. (optional)
+
+// Revogar uma categoria de compartilhamento autorizada ao personal
+RelationshipLifecycleAPI.revokeStudentSharingGrant(relationshipId: relationshipId, category: category, idempotencyKey: idempotencyKey, acceptLanguage: acceptLanguage) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **relationshipId** | **String** | Vínculo endereçado, o mesmo &#x60;relationshipId&#x60; da carteira (personal) ou de &#x60;getStudentRelationship&#x60; (aluno). Vínculo inexistente, alheio ou de que a conta só é parte no outro papel responde &#x60;404 RELATIONSHIP_NOT_FOUND&#x60;, indistinguível de inexistente. |
+ **category** | [**StudentSharingCategory**](.md) | Categoria cujo grant vigente o aluno revoga. |
+ **idempotencyKey** | **String** | Chave opaca gerada pelo cliente para uma tentativa lógica de mutação. |
+ **acceptLanguage** | **String** | Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q&#x3D;0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. | [optional]
+
+### Return type
+
+[**StudentSharingGrantRevocationView**](StudentSharingGrantRevocationView.md)
 
 ### Authorization
 

@@ -28,6 +28,7 @@ public struct PersonalStudentAnamnesisAnalysisConflictProblemDetails: Codable, J
         case anamnesisCorrectionNotRecorded = "ANAMNESIS_CORRECTION_NOT_RECORDED"
         case anamnesisDecisionNotInForce = "ANAMNESIS_DECISION_NOT_IN_FORCE"
         case anamnesisResponsibilityTextNotAccepted = "ANAMNESIS_RESPONSIBILITY_TEXT_NOT_ACCEPTED"
+        case anamnesisProfessionalWaiverUnavailable = "ANAMNESIS_PROFESSIONAL_WAIVER_UNAVAILABLE"
         case unknownDefaultOpenApi = "unknown_default_open_api"
     }
     public static let titleRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
