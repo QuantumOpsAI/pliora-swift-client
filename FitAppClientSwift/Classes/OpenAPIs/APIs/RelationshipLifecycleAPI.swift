@@ -232,6 +232,59 @@ open class RelationshipLifecycleAPI {
     }
 
     /**
+     Ler as categorias de compartilhamento decididas pelo aluno
+
+     - parameter relationshipId: (path) Vínculo endereçado, o mesmo &#x60;relationshipId&#x60; da carteira (personal) ou de &#x60;getStudentRelationship&#x60; (aluno). Vínculo inexistente, alheio ou de que a conta só é parte no outro papel responde &#x60;404 RELATIONSHIP_NOT_FOUND&#x60;, indistinguível de inexistente.
+     - parameter acceptLanguage: (header) Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q&#x3D;0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listStudentSharingGrants(relationshipId: String, acceptLanguage: String? = nil, apiResponseQueue: DispatchQueue = FitAppClientSwiftAPI.apiResponseQueue, completion: @escaping ((_ data: StudentSharingGrantsView?, _ error: Error?) -> Void)) -> RequestTask {
+        return listStudentSharingGrantsWithRequestBuilder(relationshipId: relationshipId, acceptLanguage: acceptLanguage).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Ler as categorias de compartilhamento decididas pelo aluno
+     - GET /student/relationships/{relationshipId}/sharing-grants
+     - Lê, pelo **aluno**, o estado vigente das categorias de compartilhamento gravadas no aceite que criou este vínculo (`DOC-ONBOARDING-ASSESSMENT` §7-A.2). É a leitura que torna a revogação tão acessível quanto a concessão: o cliente não reconstrói o estado a partir do aceite nem infere ausência de revogação. Cada item é uma categoria que o aluno decidiu no aceite e aparece **uma única vez** — nunca o catálogo inteiro e nunca uma categoria que não foi decidida. `GRANTED` é leitura autorizada; `DECLINED` é recusa registrada; `REVOKED` é autorização que o aluno retirou depois. Revogar remove a leitura e **não apaga nem move nada**. `grantedAt` existe quando a categoria foi autorizada (portanto em `GRANTED` e `REVOKED`), e `revokedAt` só existe em `REVOKED`. A lista é **vazia** quando o vínculo não nasceu de troca de personal. A leitura não depende do estado `ACTIVE`, `PAUSED` ou `ENDED` do vínculo: o estado das decisões continua visível ao aluno depois da pausa ou do encerramento. Vínculo inexistente ou de outra conta responde o mesmo `404 SHARING_GRANTS_NOT_FOUND`, sem confirmar existência. Nenhum nome, título ou texto de interface trafega: `category` e `status` são códigos de máquina e a apresentação é do aplicativo.
+     - Bearer Token:
+       - type: http
+       - name: BearerAuth
+     - responseHeaders: [Content-Language(Locale), Vary(String), Cache-Control(String)]
+     - parameter relationshipId: (path) Vínculo endereçado, o mesmo &#x60;relationshipId&#x60; da carteira (personal) ou de &#x60;getStudentRelationship&#x60; (aluno). Vínculo inexistente, alheio ou de que a conta só é parte no outro papel responde &#x60;404 RELATIONSHIP_NOT_FOUND&#x60;, indistinguível de inexistente.
+     - parameter acceptLanguage: (header) Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q&#x3D;0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. (optional)
+     - returns: RequestBuilder<StudentSharingGrantsView>
+     */
+    open class func listStudentSharingGrantsWithRequestBuilder(relationshipId: String, acceptLanguage: String? = nil) -> RequestBuilder<StudentSharingGrantsView> {
+        var localVariablePath = "/student/relationships/{relationshipId}/sharing-grants"
+        let relationshipIdPreEscape = "\(APIHelper.mapValueToPathItem(relationshipId))"
+        let relationshipIdPostEscape = relationshipIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{relationshipId}", with: relationshipIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = FitAppClientSwiftAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            "Accept-Language": acceptLanguage?.encodeToJSON(),
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<StudentSharingGrantsView>.Type = FitAppClientSwiftAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
+
+    /**
      Pausar o vínculo com o aluno
 
      - parameter relationshipId: (path) Vínculo endereçado, o mesmo &#x60;relationshipId&#x60; da carteira (personal) ou de &#x60;getStudentRelationship&#x60; (aluno). Vínculo inexistente, alheio ou de que a conta só é parte no outro papel responde &#x60;404 RELATIONSHIP_NOT_FOUND&#x60;, indistinguível de inexistente.

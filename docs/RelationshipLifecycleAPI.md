@@ -8,6 +8,7 @@ Method | HTTP request | Description
 [**endStudentRelationship**](RelationshipLifecycleAPI.md#endstudentrelationship) | **POST** /student/relationships/{relationshipId}/end | Encerrar o vínculo com o personal
 [**getPersonalStudentRelationship**](RelationshipLifecycleAPI.md#getpersonalstudentrelationship) | **GET** /personal/relationships/{relationshipId} | Ler o estado do vínculo com o aluno
 [**getStudentRelationship**](RelationshipLifecycleAPI.md#getstudentrelationship) | **GET** /student/relationship | Ler o estado do vínculo atual do aluno
+[**listStudentSharingGrants**](RelationshipLifecycleAPI.md#liststudentsharinggrants) | **GET** /student/relationships/{relationshipId}/sharing-grants | Ler as categorias de compartilhamento decididas pelo aluno
 [**pausePersonalStudentRelationship**](RelationshipLifecycleAPI.md#pausepersonalstudentrelationship) | **POST** /personal/relationships/{relationshipId}/pause | Pausar o vínculo com o aluno
 [**pauseStudentRelationship**](RelationshipLifecycleAPI.md#pausestudentrelationship) | **POST** /student/relationships/{relationshipId}/pause | Pausar o vínculo com o personal
 [**resumePersonalStudentRelationship**](RelationshipLifecycleAPI.md#resumepersonalstudentrelationship) | **POST** /personal/relationships/{relationshipId}/resumption | Retomar o vínculo com o aluno
@@ -217,6 +218,58 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**StudentRelationshipView**](StudentRelationshipView.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **listStudentSharingGrants**
+```swift
+    open class func listStudentSharingGrants(relationshipId: String, acceptLanguage: String? = nil, completion: @escaping (_ data: StudentSharingGrantsView?, _ error: Error?) -> Void)
+```
+
+Ler as categorias de compartilhamento decididas pelo aluno
+
+Lê, pelo **aluno**, o estado vigente das categorias de compartilhamento gravadas no aceite que criou este vínculo (`DOC-ONBOARDING-ASSESSMENT` §7-A.2). É a leitura que torna a revogação tão acessível quanto a concessão: o cliente não reconstrói o estado a partir do aceite nem infere ausência de revogação. Cada item é uma categoria que o aluno decidiu no aceite e aparece **uma única vez** — nunca o catálogo inteiro e nunca uma categoria que não foi decidida. `GRANTED` é leitura autorizada; `DECLINED` é recusa registrada; `REVOKED` é autorização que o aluno retirou depois. Revogar remove a leitura e **não apaga nem move nada**. `grantedAt` existe quando a categoria foi autorizada (portanto em `GRANTED` e `REVOKED`), e `revokedAt` só existe em `REVOKED`. A lista é **vazia** quando o vínculo não nasceu de troca de personal. A leitura não depende do estado `ACTIVE`, `PAUSED` ou `ENDED` do vínculo: o estado das decisões continua visível ao aluno depois da pausa ou do encerramento. Vínculo inexistente ou de outra conta responde o mesmo `404 SHARING_GRANTS_NOT_FOUND`, sem confirmar existência. Nenhum nome, título ou texto de interface trafega: `category` e `status` são códigos de máquina e a apresentação é do aplicativo.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import FitAppClientSwift
+
+let relationshipId = "relationshipId_example" // String | Vínculo endereçado, o mesmo `relationshipId` da carteira (personal) ou de `getStudentRelationship` (aluno). Vínculo inexistente, alheio ou de que a conta só é parte no outro papel responde `404 RELATIONSHIP_NOT_FOUND`, indistinguível de inexistente.
+let acceptLanguage = "acceptLanguage_example" // String | Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q=0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. (optional)
+
+// Ler as categorias de compartilhamento decididas pelo aluno
+RelationshipLifecycleAPI.listStudentSharingGrants(relationshipId: relationshipId, acceptLanguage: acceptLanguage) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **relationshipId** | **String** | Vínculo endereçado, o mesmo &#x60;relationshipId&#x60; da carteira (personal) ou de &#x60;getStudentRelationship&#x60; (aluno). Vínculo inexistente, alheio ou de que a conta só é parte no outro papel responde &#x60;404 RELATIONSHIP_NOT_FOUND&#x60;, indistinguível de inexistente. |
+ **acceptLanguage** | **String** | Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q&#x3D;0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. | [optional]
+
+### Return type
+
+[**StudentSharingGrantsView**](StudentSharingGrantsView.md)
 
 ### Authorization
 
