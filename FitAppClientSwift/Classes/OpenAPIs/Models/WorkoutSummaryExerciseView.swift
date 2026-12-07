@@ -10,7 +10,7 @@ import Foundation
 import AnyCodable
 #endif
 
-/** Um exercício prescrito como o aluno o vê antes de iniciar: identidade, posição, nome, variante prescrita, bloco, observação, cadência, técnica, equipamento e músculos principais em texto legível, as séries prescritas e a última execução comparável. Não transporta alvo operacional, carga calculada, fato desta sessão, alternativa autorizada nem mídia. */
+/** Um exercício prescrito como o aluno o vê antes de iniciar: identidade, posição, nome, variante prescrita, bloco, observação, cadência, técnica, equipamento e músculos principais em texto legível, as séries prescritas e a última execução comparável. Não transporta alvo operacional, carga calculada, fato desta sessão, alternativa autorizada nem mídia — exceto a referência do áudio de orientação do personal (&#x60;instructionAudio&#x60;), que não carrega URL. */
 public struct WorkoutSummaryExerciseView: Codable, JSONEncodable, Hashable {
 
     public static let exerciseIdRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
@@ -40,6 +40,8 @@ public struct WorkoutSummaryExerciseView: Codable, JSONEncodable, Hashable {
     public var blockKey: String?
     /** Observação do personal para este exercício, preservada verbatim UTF-8, nunca traduzida nem truncada. Ausente quando não há. */
     public var notes: String?
+    /** Referência do áudio de orientação deste exercício no resumo antes de iniciar, presente só em versão publicada, sempre de áudio `READY` e com `durationSeconds`. Não carrega URL. */
+    public var instructionAudio: PrescriptionInstructionAudioRef?
     public var cadence: PrescribedCadence?
     public var technique: PrescribedTechnique?
     /** Equipamento do exercício em texto legível, como a origem o entrega — o mesmo de `ExerciseCatalogDetail.equipment`, do registro do catálogo ou do exercício próprio. Ausente quando a origem não o informa. */
@@ -50,7 +52,7 @@ public struct WorkoutSummaryExerciseView: Codable, JSONEncodable, Hashable {
     public var sets: [WorkoutSummarySetView]
     public var lastComparable: WorkoutSummaryLastComparableView?
 
-    public init(exerciseId: String, prescribedExerciseId: String, variantId: String, position: Int, name: String, setCount: Int, blockKey: String? = nil, notes: String? = nil, cadence: PrescribedCadence? = nil, technique: PrescribedTechnique? = nil, equipment: String? = nil, primaryMuscles: [String]? = nil, sets: [WorkoutSummarySetView], lastComparable: WorkoutSummaryLastComparableView? = nil) {
+    public init(exerciseId: String, prescribedExerciseId: String, variantId: String, position: Int, name: String, setCount: Int, blockKey: String? = nil, notes: String? = nil, instructionAudio: PrescriptionInstructionAudioRef? = nil, cadence: PrescribedCadence? = nil, technique: PrescribedTechnique? = nil, equipment: String? = nil, primaryMuscles: [String]? = nil, sets: [WorkoutSummarySetView], lastComparable: WorkoutSummaryLastComparableView? = nil) {
         self.exerciseId = exerciseId
         self.prescribedExerciseId = prescribedExerciseId
         self.variantId = variantId
@@ -59,6 +61,7 @@ public struct WorkoutSummaryExerciseView: Codable, JSONEncodable, Hashable {
         self.setCount = setCount
         self.blockKey = blockKey
         self.notes = notes
+        self.instructionAudio = instructionAudio
         self.cadence = cadence
         self.technique = technique
         self.equipment = equipment
@@ -76,6 +79,7 @@ public struct WorkoutSummaryExerciseView: Codable, JSONEncodable, Hashable {
         case setCount
         case blockKey
         case notes
+        case instructionAudio
         case cadence
         case technique
         case equipment
@@ -96,6 +100,7 @@ public struct WorkoutSummaryExerciseView: Codable, JSONEncodable, Hashable {
         try container.encode(setCount, forKey: .setCount)
         try container.encodeIfPresent(blockKey, forKey: .blockKey)
         try container.encodeIfPresent(notes, forKey: .notes)
+        try container.encodeIfPresent(instructionAudio, forKey: .instructionAudio)
         try container.encodeIfPresent(cadence, forKey: .cadence)
         try container.encodeIfPresent(technique, forKey: .technique)
         try container.encodeIfPresent(equipment, forKey: .equipment)

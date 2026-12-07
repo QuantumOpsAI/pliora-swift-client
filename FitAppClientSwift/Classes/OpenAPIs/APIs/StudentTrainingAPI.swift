@@ -186,6 +186,59 @@ open class StudentTrainingAPI {
     }
 
     /**
+     Obter o áudio de orientação de um exercício prescrito ao aluno
+
+     - parameter assetId: (path) Asset recebido na prescrição publicada do próprio aluno.
+     - parameter acceptLanguage: (header) Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q&#x3D;0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getStudentInstructionAudio(assetId: String, acceptLanguage: String? = nil, apiResponseQueue: DispatchQueue = FitAppClientSwiftAPI.apiResponseQueue, completion: @escaping ((_ data: StudentInstructionAudioView?, _ error: Error?) -> Void)) -> RequestTask {
+        return getStudentInstructionAudioWithRequestBuilder(assetId: assetId, acceptLanguage: acceptLanguage).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Obter o áudio de orientação de um exercício prescrito ao aluno
+     - GET /student/instruction-audios/{assetId}
+     - Leitura sem efeito colateral, pelo aluno, do áudio de orientação referenciado por uma versão **publicada** do próprio plano, com vínculo ativo com o autor. Responde somente áudio `READY`; rascunho, plano de outro aluno, vínculo pausado ou encerrado, áudio ainda em processamento, recusado ou removido por denúncia e identidade inexistente respondem `404` indistinguível, nunca `403`. A identidade é `assetId` + `mediaVersion`, nunca URL. A única variante é uma capacidade efêmera de leitura obtida no toque, com `expiresAt`: o cliente não a persiste, não a registra em log e não a usa como chave de cache; cache em memória usa `assetId` + `mediaVersion`. `503` cobre também o plano de mídia temporariamente indisponível. Online-only. O `403` aqui é o de papel.
+     - Bearer Token:
+       - type: http
+       - name: BearerAuth
+     - responseHeaders: [Content-Language(Locale), Vary(String), Cache-Control(String)]
+     - parameter assetId: (path) Asset recebido na prescrição publicada do próprio aluno.
+     - parameter acceptLanguage: (header) Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q&#x3D;0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. (optional)
+     - returns: RequestBuilder<StudentInstructionAudioView>
+     */
+    open class func getStudentInstructionAudioWithRequestBuilder(assetId: String, acceptLanguage: String? = nil) -> RequestBuilder<StudentInstructionAudioView> {
+        var localVariablePath = "/student/instruction-audios/{assetId}"
+        let assetIdPreEscape = "\(APIHelper.mapValueToPathItem(assetId))"
+        let assetIdPostEscape = assetIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{assetId}", with: assetIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = FitAppClientSwiftAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            "Accept-Language": acceptLanguage?.encodeToJSON(),
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<StudentInstructionAudioView>.Type = FitAppClientSwiftAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
+
+    /**
      Ler o consentimento de notificações vigente do aluno
 
      - parameter acceptLanguage: (header) Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q&#x3D;0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. (optional)
@@ -909,6 +962,65 @@ open class StudentTrainingAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<WorkoutSessionSyncView>.Type = FitAppClientSwiftAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
+
+    /**
+     Denunciar um áudio de orientação recebido na prescrição
+
+     - parameter idempotencyKey: (header) Chave opaca gerada pelo cliente para uma tentativa lógica de mutação.
+     - parameter assetId: (path) Asset de áudio que o aluno recebeu na prescrição publicada.
+     - parameter reportInstructionAudioRequest: (body)
+     - parameter acceptLanguage: (header) Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q&#x3D;0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func reportInstructionAudio(idempotencyKey: String, assetId: String, reportInstructionAudioRequest: ReportInstructionAudioRequest, acceptLanguage: String? = nil, apiResponseQueue: DispatchQueue = FitAppClientSwiftAPI.apiResponseQueue, completion: @escaping ((_ data: InstructionAudioReportView?, _ error: Error?) -> Void)) -> RequestTask {
+        return reportInstructionAudioWithRequestBuilder(idempotencyKey: idempotencyKey, assetId: assetId, reportInstructionAudioRequest: reportInstructionAudioRequest, acceptLanguage: acceptLanguage).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Denunciar um áudio de orientação recebido na prescrição
+     - POST /student/instruction-audios/{assetId}/reports
+     - Canal de denúncia do áudio de orientação recebido pelo aluno. A denúncia nomeia a versão que o aluno recebeu por `assetId` no path e `mediaVersion` no corpo, nunca por URL. **Só denuncia quem pode ver o áudio**: aluno com vínculo ativo e versão publicada do próprio plano que o referencia; qualquer outro caso responde `404` indistinguível. Receber a denúncia não remove o áudio por si: a resposta confirma apenas o recebimento. A mesma tupla aluno + `assetId` + `mediaVersion` devolve o mesmo `reportId` e o mesmo `receivedAt`, ainda que com outra chave, motivo ou nota; a primeira denúncia prevalece e nenhuma nova é registrada. Repetir a mesma `Idempotency-Key` com o mesmo corpo devolve a mesma denúncia; a mesma chave com corpo diferente é `409 IDEMPOTENCY_CONFLICT`. A operação tem limite de tentativas por identidade: excedê-lo é `429 ATTEMPT_LIMIT_EXCEEDED`, com `Retry-After`. Online-only. `mediaVersion` diferente da que o servidor tem para o áudio responde `404`, como na denúncia de vídeo. O `403` aqui é o de papel.
+     - Bearer Token:
+       - type: http
+       - name: BearerAuth
+     - responseHeaders: [Content-Language(Locale), Vary(String), Cache-Control(String)]
+     - parameter idempotencyKey: (header) Chave opaca gerada pelo cliente para uma tentativa lógica de mutação.
+     - parameter assetId: (path) Asset de áudio que o aluno recebeu na prescrição publicada.
+     - parameter reportInstructionAudioRequest: (body)
+     - parameter acceptLanguage: (header) Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q&#x3D;0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. (optional)
+     - returns: RequestBuilder<InstructionAudioReportView>
+     */
+    open class func reportInstructionAudioWithRequestBuilder(idempotencyKey: String, assetId: String, reportInstructionAudioRequest: ReportInstructionAudioRequest, acceptLanguage: String? = nil) -> RequestBuilder<InstructionAudioReportView> {
+        var localVariablePath = "/student/instruction-audios/{assetId}/reports"
+        let assetIdPreEscape = "\(APIHelper.mapValueToPathItem(assetId))"
+        let assetIdPostEscape = assetIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{assetId}", with: assetIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = FitAppClientSwiftAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: reportInstructionAudioRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            "Content-Type": "application/json",
+            "Accept-Language": acceptLanguage?.encodeToJSON(),
+            "Idempotency-Key": idempotencyKey.encodeToJSON(),
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<InstructionAudioReportView>.Type = FitAppClientSwiftAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
     }

@@ -53,12 +53,14 @@ public struct PrescriptionDraftExercise: Codable, JSONEncodable, Hashable {
     public var dependsOnPrescribedExerciseId: String?
     /** Nota do personal para o exercício. Conteúdo autorado, preservado verbatim UTF-8, nunca traduzido, normalizado, reescrito ou truncado em silêncio. */
     public var notes: String?
+    /** Áudio de orientação deste exercício neste rascunho. O servidor valida no salvamento que o asset existe, é do personal autenticado e pertence à linhagem — o plano daquele aluno — do rascunho; áudio `REJECTED` pode ficar referenciado no rascunho. Em conteúdo de modelo o campo é proibido (`422`). */
+    public var instructionAudio: PrescriptionInstructionAudioRef?
     public var restRange: PrescribedRestRange?
     /** Séries prescritas; um rascunho ainda incompleto pode ter a lista vazia, e a publicação é que exige ao menos uma. A **primeira** série, a de menor `setIndex`, nunca é `DROP_SET`: a publicação recusa o contrário com `422 DRAFT_INCOMPLETE` e `fieldErrors` de código `DROP_SET_FIRST` apontando o `setType` dela. */
     public var sets: [PrescriptionDraftSet]
     public var alternatives: [PrescriptionDraftAlternative]?
 
-    public init(prescribedExerciseId: String, exerciseId: String, prescribedVariantId: String, displayName: String, derivedFromPrescribedExerciseId: String? = nil, position: Int, orderPolicy: PrescribedOrderPolicy, blockKey: String? = nil, cadence: PrescribedCadence? = nil, technique: PrescribedTechnique? = nil, loadBasis: LoadBasis? = nil, repsPerSide: Bool? = nil, preferredAlternativesRevision: String? = nil, dependsOnPrescribedExerciseId: String? = nil, notes: String? = nil, restRange: PrescribedRestRange? = nil, sets: [PrescriptionDraftSet], alternatives: [PrescriptionDraftAlternative]? = nil) {
+    public init(prescribedExerciseId: String, exerciseId: String, prescribedVariantId: String, displayName: String, derivedFromPrescribedExerciseId: String? = nil, position: Int, orderPolicy: PrescribedOrderPolicy, blockKey: String? = nil, cadence: PrescribedCadence? = nil, technique: PrescribedTechnique? = nil, loadBasis: LoadBasis? = nil, repsPerSide: Bool? = nil, preferredAlternativesRevision: String? = nil, dependsOnPrescribedExerciseId: String? = nil, notes: String? = nil, instructionAudio: PrescriptionInstructionAudioRef? = nil, restRange: PrescribedRestRange? = nil, sets: [PrescriptionDraftSet], alternatives: [PrescriptionDraftAlternative]? = nil) {
         self.prescribedExerciseId = prescribedExerciseId
         self.exerciseId = exerciseId
         self.prescribedVariantId = prescribedVariantId
@@ -74,6 +76,7 @@ public struct PrescriptionDraftExercise: Codable, JSONEncodable, Hashable {
         self.preferredAlternativesRevision = preferredAlternativesRevision
         self.dependsOnPrescribedExerciseId = dependsOnPrescribedExerciseId
         self.notes = notes
+        self.instructionAudio = instructionAudio
         self.restRange = restRange
         self.sets = sets
         self.alternatives = alternatives
@@ -95,6 +98,7 @@ public struct PrescriptionDraftExercise: Codable, JSONEncodable, Hashable {
         case preferredAlternativesRevision
         case dependsOnPrescribedExerciseId
         case notes
+        case instructionAudio
         case restRange
         case sets
         case alternatives
@@ -119,6 +123,7 @@ public struct PrescriptionDraftExercise: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(preferredAlternativesRevision, forKey: .preferredAlternativesRevision)
         try container.encodeIfPresent(dependsOnPrescribedExerciseId, forKey: .dependsOnPrescribedExerciseId)
         try container.encodeIfPresent(notes, forKey: .notes)
+        try container.encodeIfPresent(instructionAudio, forKey: .instructionAudio)
         try container.encodeIfPresent(restRange, forKey: .restRange)
         try container.encode(sets, forKey: .sets)
         try container.encodeIfPresent(alternatives, forKey: .alternatives)

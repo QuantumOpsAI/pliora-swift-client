@@ -7,6 +7,7 @@ Method | HTTP request | Description
 [**getStudentConsistency**](StudentTrainingAPI.md#getstudentconsistency) | **GET** /student/progress/consistency | Ler a consistência semanal do aluno
 [**getStudentExerciseDemonstration**](StudentTrainingAPI.md#getstudentexercisedemonstration) | **GET** /student/exercises/{exerciseId}/demonstration | Obter a demonstração de um exercício do catálogo prescrito ao aluno
 [**getStudentExerciseProgress**](StudentTrainingAPI.md#getstudentexerciseprogress) | **GET** /student/exercise-progress/{exerciseId} | Ler a evolução de um exercício numa variante
+[**getStudentInstructionAudio**](StudentTrainingAPI.md#getstudentinstructionaudio) | **GET** /student/instruction-audios/{assetId} | Obter o áudio de orientação de um exercício prescrito ao aluno
 [**getStudentNotificationConsent**](StudentTrainingAPI.md#getstudentnotificationconsent) | **GET** /student/notification-consent | Ler o consentimento de notificações vigente do aluno
 [**getStudentOfflineWorkoutBundle**](StudentTrainingAPI.md#getstudentofflineworkoutbundle) | **GET** /student/workout-sessions/{sessionId}/bundle | Obter o bundle tipado da sessão, com o progresso já aceito pelo servidor
 [**getStudentSchedule**](StudentTrainingAPI.md#getstudentschedule) | **GET** /student/schedule | Obter a programação de treino do aluno num intervalo de datas
@@ -21,6 +22,7 @@ Method | HTTP request | Description
 [**listStudentExerciseProgress**](StudentTrainingAPI.md#liststudentexerciseprogress) | **GET** /student/exercise-progress | Listar os exercícios que o aluno já executou
 [**listStudentWorkoutSessions**](StudentTrainingAPI.md#liststudentworkoutsessions) | **GET** /student/workout-sessions | Ler o histórico de treinos feitos do aluno
 [**recordStudentWorkoutSessionRetroactively**](StudentTrainingAPI.md#recordstudentworkoutsessionretroactively) | **POST** /student/workout-sessions/retroactive | Marcar treino como feito depois
+[**reportInstructionAudio**](StudentTrainingAPI.md#reportinstructionaudio) | **POST** /student/instruction-audios/{assetId}/reports | Denunciar um áudio de orientação recebido na prescrição
 [**resetStudentWeekArrangement**](StudentTrainingAPI.md#resetstudentweekarrangement) | **DELETE** /student/week-arrangement | Voltar à sugestão do personal
 [**saveStudentWeekArrangement**](StudentTrainingAPI.md#savestudentweekarrangement) | **PUT** /student/week-arrangement | Mover treinos da semana do aluno
 [**startStudentWorkoutSession**](StudentTrainingAPI.md#startstudentworkoutsession) | **POST** /student/workout-sessions | Iniciar a sessão de treino do aluno
@@ -178,6 +180,58 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**StudentExerciseProgressView**](StudentExerciseProgressView.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getStudentInstructionAudio**
+```swift
+    open class func getStudentInstructionAudio(assetId: String, acceptLanguage: String? = nil, completion: @escaping (_ data: StudentInstructionAudioView?, _ error: Error?) -> Void)
+```
+
+Obter o áudio de orientação de um exercício prescrito ao aluno
+
+Leitura sem efeito colateral, pelo aluno, do áudio de orientação referenciado por uma versão **publicada** do próprio plano, com vínculo ativo com o autor. Responde somente áudio `READY`; rascunho, plano de outro aluno, vínculo pausado ou encerrado, áudio ainda em processamento, recusado ou removido por denúncia e identidade inexistente respondem `404` indistinguível, nunca `403`. A identidade é `assetId` + `mediaVersion`, nunca URL. A única variante é uma capacidade efêmera de leitura obtida no toque, com `expiresAt`: o cliente não a persiste, não a registra em log e não a usa como chave de cache; cache em memória usa `assetId` + `mediaVersion`. `503` cobre também o plano de mídia temporariamente indisponível. Online-only. O `403` aqui é o de papel.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import FitAppClientSwift
+
+let assetId = "assetId_example" // String | Asset recebido na prescrição publicada do próprio aluno.
+let acceptLanguage = "acceptLanguage_example" // String | Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q=0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. (optional)
+
+// Obter o áudio de orientação de um exercício prescrito ao aluno
+StudentTrainingAPI.getStudentInstructionAudio(assetId: assetId, acceptLanguage: acceptLanguage) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **assetId** | **String** | Asset recebido na prescrição publicada do próprio aluno. |
+ **acceptLanguage** | **String** | Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q&#x3D;0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. | [optional]
+
+### Return type
+
+[**StudentInstructionAudioView**](StudentInstructionAudioView.md)
 
 ### Authorization
 
@@ -906,6 +960,62 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**WorkoutSessionSyncView**](WorkoutSessionSyncView.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **reportInstructionAudio**
+```swift
+    open class func reportInstructionAudio(idempotencyKey: String, assetId: String, reportInstructionAudioRequest: ReportInstructionAudioRequest, acceptLanguage: String? = nil, completion: @escaping (_ data: InstructionAudioReportView?, _ error: Error?) -> Void)
+```
+
+Denunciar um áudio de orientação recebido na prescrição
+
+Canal de denúncia do áudio de orientação recebido pelo aluno. A denúncia nomeia a versão que o aluno recebeu por `assetId` no path e `mediaVersion` no corpo, nunca por URL. **Só denuncia quem pode ver o áudio**: aluno com vínculo ativo e versão publicada do próprio plano que o referencia; qualquer outro caso responde `404` indistinguível. Receber a denúncia não remove o áudio por si: a resposta confirma apenas o recebimento. A mesma tupla aluno + `assetId` + `mediaVersion` devolve o mesmo `reportId` e o mesmo `receivedAt`, ainda que com outra chave, motivo ou nota; a primeira denúncia prevalece e nenhuma nova é registrada. Repetir a mesma `Idempotency-Key` com o mesmo corpo devolve a mesma denúncia; a mesma chave com corpo diferente é `409 IDEMPOTENCY_CONFLICT`. A operação tem limite de tentativas por identidade: excedê-lo é `429 ATTEMPT_LIMIT_EXCEEDED`, com `Retry-After`. Online-only. `mediaVersion` diferente da que o servidor tem para o áudio responde `404`, como na denúncia de vídeo. O `403` aqui é o de papel.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import FitAppClientSwift
+
+let idempotencyKey = "idempotencyKey_example" // String | Chave opaca gerada pelo cliente para uma tentativa lógica de mutação.
+let assetId = "assetId_example" // String | Asset de áudio que o aluno recebeu na prescrição publicada.
+let reportInstructionAudioRequest = ReportInstructionAudioRequest(mediaVersion: "mediaVersion_example", reason: InstructionAudioReportReason(), note: "note_example") // ReportInstructionAudioRequest |
+let acceptLanguage = "acceptLanguage_example" // String | Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q=0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. (optional)
+
+// Denunciar um áudio de orientação recebido na prescrição
+StudentTrainingAPI.reportInstructionAudio(idempotencyKey: idempotencyKey, assetId: assetId, reportInstructionAudioRequest: reportInstructionAudioRequest, acceptLanguage: acceptLanguage) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **idempotencyKey** | **String** | Chave opaca gerada pelo cliente para uma tentativa lógica de mutação. |
+ **assetId** | **String** | Asset de áudio que o aluno recebeu na prescrição publicada. |
+ **reportInstructionAudioRequest** | [**ReportInstructionAudioRequest**](ReportInstructionAudioRequest.md) |  |
+ **acceptLanguage** | **String** | Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q&#x3D;0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. | [optional]
+
+### Return type
+
+[**InstructionAudioReportView**](InstructionAudioReportView.md)
 
 ### Authorization
 

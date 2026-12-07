@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **setCount** | **Int** | Quantidade de séries prescritas para este exercício; igual ao tamanho de &#x60;sets&#x60;. |
 **blockKey** | **String** | Bloco combinado do exercício, quando ele consta num bloco de &#x60;blocks[]&#x60; do treino; ausente fora de bloco. Identificador de máquina. | [optional]
 **notes** | **String** | Observação do personal para este exercício, preservada verbatim UTF-8, nunca traduzida nem truncada. Ausente quando não há. | [optional]
+**instructionAudio** | [**PrescriptionInstructionAudioRef**](PrescriptionInstructionAudioRef.md) | Referência do áudio de orientação deste exercício no resumo antes de iniciar, presente só em versão publicada, sempre de áudio &#x60;READY&#x60; e com &#x60;durationSeconds&#x60;. Não carrega URL. | [optional]
 **cadence** | [**PrescribedCadence**](PrescribedCadence.md) |  | [optional]
 **technique** | [**PrescribedTechnique**](PrescribedTechnique.md) |  | [optional]
 **equipment** | **String** | Equipamento do exercício em texto legível, como a origem o entrega — o mesmo de &#x60;ExerciseCatalogDetail.equipment&#x60;, do registro do catálogo ou do exercício próprio. Ausente quando a origem não o informa. | [optional]
