@@ -5,8 +5,11 @@ All URIs are relative to */api/v1*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**getPersonalStudentDiscomfortReport**](PersonalDestinationAPI.md#getpersonalstudentdiscomfortreport) | **GET** /personal/student-discomfort-reports/{discomfortReportId} | Ler um relato estruturado de desconforto, no contexto protegido do vínculo
+[**getPersonalStudentWorkoutSessionIntensity**](PersonalDestinationAPI.md#getpersonalstudentworkoutsessionintensity) | **GET** /personal/students/{studentId}/workout-sessions/{sessionId}/intensity | Ler a intensidade de uma sessão do aluno
+[**getPersonalStudentWorkoutSessionIntensityBreakdown**](PersonalDestinationAPI.md#getpersonalstudentworkoutsessionintensitybreakdown) | **GET** /personal/students/{studentId}/workout-sessions/{sessionId}/intensity/exercises | Ler o detalhe de intensidade por exercício e série de uma sessão do aluno
 [**listPersonalStudentExerciseReportReferences**](PersonalDestinationAPI.md#listpersonalstudentexercisereportreferences) | **GET** /personal/students/{studentId}/exercise-report-references | Escolher um exercício comparável para o relatório pela Orientação
 [**listPersonalStudentExerciseSessionHistory**](PersonalDestinationAPI.md#listpersonalstudentexercisesessionhistory) | **GET** /personal/students/{studentId}/exercise-session-history | Ler o histórico sessão a sessão de um exercício comparável do aluno
+[**listPersonalStudentWorkoutIntensities**](PersonalDestinationAPI.md#listpersonalstudentworkoutintensities) | **GET** /personal/students/{studentId}/workout-intensities | Listar as intensidades compartilhadas de um aluno
 
 
 # **getPersonalStudentDiscomfortReport**
@@ -49,6 +52,114 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**PersonalStudentDiscomfortReportView**](PersonalStudentDiscomfortReportView.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getPersonalStudentWorkoutSessionIntensity**
+```swift
+    open class func getPersonalStudentWorkoutSessionIntensity(studentId: String, sessionId: String, acceptLanguage: String? = nil, completion: @escaping (_ data: PersonalWorkoutSessionIntensityView?, _ error: Error?) -> Void)
+```
+
+Ler a intensidade de uma sessão do aluno
+
+Resumo minimizado de intensidade de uma sessão do aluno (`DOC-WEARABLE-HEALTH-RUNTIME-SERVER` §6). As portas são reavaliadas nesta chamada: capacidade de personal, vínculo ativo, consentimento de saúde efetivo e compartilhamento vigente. Aluno inexistente, de outro personal ou com vínculo pausado/encerrado é `404 STUDENT_NOT_FOUND`; consentimento fechado ou compartilhamento ausente é o mesmo `403 INTENSITY_SHARING_REQUIRED`, sem revelar qual porta fechou. Só então a sessão é endereçada: inexistente ou de outro vínculo é `404 SESSION_NOT_FOUND`; sem resumo, excluída ou começada antes do `sharedSince` vigente é `404 INTENSITY_NOT_FOUND`. A view nunca publica FC mínima, instantes nativos, `recordedAt`, fonte, modelo de zona, referência de FC máxima nem limites de zona em bpm.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import FitAppClientSwift
+
+let studentId = "studentId_example" // String | Aluno do vínculo ativo do personal autenticado.
+let sessionId = "sessionId_example" // String | Sessão do aluno autenticado, com a mesma identidade adotada em `POST /student/workout-sessions`. Existência fora do escopo do ator nunca é revelada: ausência e falta de autorização respondem de forma indistinguível.
+let acceptLanguage = "acceptLanguage_example" // String | Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q=0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. (optional)
+
+// Ler a intensidade de uma sessão do aluno
+PersonalDestinationAPI.getPersonalStudentWorkoutSessionIntensity(studentId: studentId, sessionId: sessionId, acceptLanguage: acceptLanguage) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **studentId** | **String** | Aluno do vínculo ativo do personal autenticado. |
+ **sessionId** | **String** | Sessão do aluno autenticado, com a mesma identidade adotada em &#x60;POST /student/workout-sessions&#x60;. Existência fora do escopo do ator nunca é revelada: ausência e falta de autorização respondem de forma indistinguível. |
+ **acceptLanguage** | **String** | Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q&#x3D;0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. | [optional]
+
+### Return type
+
+[**PersonalWorkoutSessionIntensityView**](PersonalWorkoutSessionIntensityView.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getPersonalStudentWorkoutSessionIntensityBreakdown**
+```swift
+    open class func getPersonalStudentWorkoutSessionIntensityBreakdown(studentId: String, sessionId: String, acceptLanguage: String? = nil, completion: @escaping (_ data: StudentWorkoutSessionIntensityBreakdownView?, _ error: Error?) -> Void)
+```
+
+Ler o detalhe de intensidade por exercício e série de uma sessão do aluno
+
+Detalhe de intensidade por exercício e série lido pelo personal (`DOC-WEARABLE-HEALTH-RUNTIME-SERVER` §6.1 e §7.4), com as mesmas portas, ordem de negação e recorte `sharedSince` da leitura do resumo. A view é a mesma do aluno porque ela já não contém nenhum campo excluído da view do personal. Aluno inalcançável é `404 STUDENT_NOT_FOUND`; consentimento fechado ou compartilhamento ausente é `403 INTENSITY_SHARING_REQUIRED`; sessão inexistente ou de outro vínculo é `404 SESSION_NOT_FOUND`; sem detalhe, excluída ou anterior ao compartilhamento vigente é `404 INTENSITY_NOT_FOUND`.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import FitAppClientSwift
+
+let studentId = "studentId_example" // String | Aluno do vínculo ativo do personal autenticado.
+let sessionId = "sessionId_example" // String | Sessão do aluno autenticado, com a mesma identidade adotada em `POST /student/workout-sessions`. Existência fora do escopo do ator nunca é revelada: ausência e falta de autorização respondem de forma indistinguível.
+let acceptLanguage = "acceptLanguage_example" // String | Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q=0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. (optional)
+
+// Ler o detalhe de intensidade por exercício e série de uma sessão do aluno
+PersonalDestinationAPI.getPersonalStudentWorkoutSessionIntensityBreakdown(studentId: studentId, sessionId: sessionId, acceptLanguage: acceptLanguage) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **studentId** | **String** | Aluno do vínculo ativo do personal autenticado. |
+ **sessionId** | **String** | Sessão do aluno autenticado, com a mesma identidade adotada em &#x60;POST /student/workout-sessions&#x60;. Existência fora do escopo do ator nunca é revelada: ausência e falta de autorização respondem de forma indistinguível. |
+ **acceptLanguage** | **String** | Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q&#x3D;0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. | [optional]
+
+### Return type
+
+[**StudentWorkoutSessionIntensityBreakdownView**](StudentWorkoutSessionIntensityBreakdownView.md)
 
 ### Authorization
 
@@ -167,6 +278,62 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**PersonalStudentExerciseSessionHistoryPage**](PersonalStudentExerciseSessionHistoryPage.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **listPersonalStudentWorkoutIntensities**
+```swift
+    open class func listPersonalStudentWorkoutIntensities(studentId: String, acceptLanguage: String? = nil, cursor: String? = nil, limit: Int? = nil, completion: @escaping (_ data: PersonalStudentWorkoutIntensityPage?, _ error: Error?) -> Void)
+```
+
+Listar as intensidades compartilhadas de um aluno
+
+Histórico de intensidade compartilhado neste vínculo (`DOC-WEARABLE-HEALTH-RUNTIME-SERVER` §6): um item por sessão com resumo gravado, do mais recente ao mais antigo, somente sessões deste vínculo e começadas a partir do `sharedSince` vigente. As portas são reavaliadas em cada página: vínculo inalcançável é `404 STUDENT_NOT_FOUND`; consentimento fechado ou compartilhamento ausente é `403 INTENSITY_SHARING_REQUIRED`, sem revelar qual porta fechou. O cursor opaco é selado com o `asOf` da primeira página, o vínculo e o `sharedSince`; cursor malformado, de outra rota, personal, vínculo ou `sharedSince` é `422` com `field = cursor`. `nextCursor` é nulo na última página; nenhuma página publica `total` nem contagem.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import FitAppClientSwift
+
+let studentId = "studentId_example" // String | Aluno do vínculo ativo do personal autenticado.
+let acceptLanguage = "acceptLanguage_example" // String | Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q=0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. (optional)
+let cursor = "cursor_example" // String | Cursor opaco devolvido por uma página anterior desta rota; nunca é offset ou dado interpretável. (optional)
+let limit = 987 // Int | Tamanho de página solicitado; o padrão é 20 e o máximo é 50. (optional) (default to 20)
+
+// Listar as intensidades compartilhadas de um aluno
+PersonalDestinationAPI.listPersonalStudentWorkoutIntensities(studentId: studentId, acceptLanguage: acceptLanguage, cursor: cursor, limit: limit) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **studentId** | **String** | Aluno do vínculo ativo do personal autenticado. |
+ **acceptLanguage** | **String** | Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q&#x3D;0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. | [optional]
+ **cursor** | **String** | Cursor opaco devolvido por uma página anterior desta rota; nunca é offset ou dado interpretável. | [optional]
+ **limit** | **Int** | Tamanho de página solicitado; o padrão é 20 e o máximo é 50. | [optional] [default to 20]
+
+### Return type
+
+[**PersonalStudentWorkoutIntensityPage**](PersonalStudentWorkoutIntensityPage.md)
 
 ### Authorization
 

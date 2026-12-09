@@ -10,7 +10,7 @@ import Foundation
 import AnyCodable
 #endif
 
-/** Um exercício prescrito como o aluno o vê antes de iniciar: identidade, posição, nome, variante prescrita, bloco, observação, cadência, técnica, equipamento e músculos principais em texto legível, as séries prescritas e a última execução comparável. Não transporta alvo operacional, carga calculada, fato desta sessão, alternativa autorizada nem mídia — exceto a referência do áudio de orientação do personal (&#x60;instructionAudio&#x60;), que não carrega URL. */
+/** Um exercício prescrito como o aluno o vê antes de iniciar: identidade, posição, nome, variante prescrita, bloco, observação, cadência, técnica, equipamento e músculos principais em texto legível, as séries prescritas e a última execução comparável. Não transporta alvo operacional, carga calculada, fato desta sessão, alternativa autorizada nem mídia — exceto as referências do áudio de orientação do personal (&#x60;instructionAudio&#x60;) e das fotos do aparelho (&#x60;instructionPhotos&#x60;), que não carregam URL. */
 public struct WorkoutSummaryExerciseView: Codable, JSONEncodable, Hashable {
 
     public static let exerciseIdRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
@@ -21,6 +21,7 @@ public struct WorkoutSummaryExerciseView: Codable, JSONEncodable, Hashable {
     public static let setCountRule = NumericRule<Int>(minimum: 1, exclusiveMinimum: false, maximum: nil, exclusiveMaximum: false, multipleOf: nil)
     public static let blockKeyRule = StringRule(minLength: 1, maxLength: 64, pattern: nil)
     public static let notesRule = StringRule(minLength: 1, maxLength: 2000, pattern: nil)
+    public static let instructionPhotosRule = ArrayRule(minItems: 1, maxItems: 3, uniqueItems: false)
     public static let equipmentRule = StringRule(minLength: 1, maxLength: 120, pattern: nil)
     public static let primaryMusclesRule = ArrayRule(minItems: 1, maxItems: 20, uniqueItems: false)
     public static let setsRule = ArrayRule(minItems: 1, maxItems: 50, uniqueItems: false)
@@ -42,6 +43,8 @@ public struct WorkoutSummaryExerciseView: Codable, JSONEncodable, Hashable {
     public var notes: String?
     /** Referência do áudio de orientação deste exercício no resumo antes de iniciar, presente só em versão publicada, sempre de áudio `READY` e com `durationSeconds`. Não carrega URL. */
     public var instructionAudio: PrescriptionInstructionAudioRef?
+    /** Fotos do aparelho deste exercício no resumo antes de iniciar, na ordem de exibição escolhida pelo personal. Ausência do campo é ausência de foto: nunca lista vazia, nunca `null`. Só fotos `READY` aparecem, com as dimensões da variante `FULL`; nenhuma URL trafega aqui. */
+    public var instructionPhotos: [PrescriptionInstructionPhotoRef]?
     public var cadence: PrescribedCadence?
     public var technique: PrescribedTechnique?
     /** Equipamento do exercício em texto legível, como a origem o entrega — o mesmo de `ExerciseCatalogDetail.equipment`, do registro do catálogo ou do exercício próprio. Ausente quando a origem não o informa. */
@@ -52,7 +55,7 @@ public struct WorkoutSummaryExerciseView: Codable, JSONEncodable, Hashable {
     public var sets: [WorkoutSummarySetView]
     public var lastComparable: WorkoutSummaryLastComparableView?
 
-    public init(exerciseId: String, prescribedExerciseId: String, variantId: String, position: Int, name: String, setCount: Int, blockKey: String? = nil, notes: String? = nil, instructionAudio: PrescriptionInstructionAudioRef? = nil, cadence: PrescribedCadence? = nil, technique: PrescribedTechnique? = nil, equipment: String? = nil, primaryMuscles: [String]? = nil, sets: [WorkoutSummarySetView], lastComparable: WorkoutSummaryLastComparableView? = nil) {
+    public init(exerciseId: String, prescribedExerciseId: String, variantId: String, position: Int, name: String, setCount: Int, blockKey: String? = nil, notes: String? = nil, instructionAudio: PrescriptionInstructionAudioRef? = nil, instructionPhotos: [PrescriptionInstructionPhotoRef]? = nil, cadence: PrescribedCadence? = nil, technique: PrescribedTechnique? = nil, equipment: String? = nil, primaryMuscles: [String]? = nil, sets: [WorkoutSummarySetView], lastComparable: WorkoutSummaryLastComparableView? = nil) {
         self.exerciseId = exerciseId
         self.prescribedExerciseId = prescribedExerciseId
         self.variantId = variantId
@@ -62,6 +65,7 @@ public struct WorkoutSummaryExerciseView: Codable, JSONEncodable, Hashable {
         self.blockKey = blockKey
         self.notes = notes
         self.instructionAudio = instructionAudio
+        self.instructionPhotos = instructionPhotos
         self.cadence = cadence
         self.technique = technique
         self.equipment = equipment
@@ -80,6 +84,7 @@ public struct WorkoutSummaryExerciseView: Codable, JSONEncodable, Hashable {
         case blockKey
         case notes
         case instructionAudio
+        case instructionPhotos
         case cadence
         case technique
         case equipment
@@ -101,6 +106,7 @@ public struct WorkoutSummaryExerciseView: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(blockKey, forKey: .blockKey)
         try container.encodeIfPresent(notes, forKey: .notes)
         try container.encodeIfPresent(instructionAudio, forKey: .instructionAudio)
+        try container.encodeIfPresent(instructionPhotos, forKey: .instructionPhotos)
         try container.encodeIfPresent(cadence, forKey: .cadence)
         try container.encodeIfPresent(technique, forKey: .technique)
         try container.encodeIfPresent(equipment, forKey: .equipment)

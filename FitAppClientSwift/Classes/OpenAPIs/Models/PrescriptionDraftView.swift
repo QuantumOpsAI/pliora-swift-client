@@ -23,6 +23,7 @@ public struct PrescriptionDraftView: Codable, JSONEncodable, Hashable {
     public static let sourcePrescriptionVersionIdRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
     public static let revisionRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
     public static let instructionAudioOmittedExerciseIdsRule = ArrayRule(minItems: 1, maxItems: nil, uniqueItems: true)
+    public static let instructionPhotoOmittedExerciseIdsRule = ArrayRule(minItems: 1, maxItems: nil, uniqueItems: true)
     /** Identidade do rascunho, criada pelo personal no device. É também a identidade da versão publicada depois (`prescriptionVersionId`). */
     public var draftId: String
     /** Container lógico estável da prescrição dentro do vínculo; um vínculo tem uma só. */
@@ -40,8 +41,10 @@ public struct PrescriptionDraftView: Codable, JSONEncodable, Hashable {
     public var content: PrescriptionDraftContent
     /** `prescribedExerciseId`, no rascunho de destino, dos exercícios cujo áudio de orientação não foi copiado porque estava fora de `READY` na origem. Presente só na resposta da criação por `CLONE` com `notesPolicy: KEEP` e no `draft` devolvido por `importPersonalPrescriptionDraftContent` com essa origem, e só quando há ao menos um; a criação não falha por isso. Presente só na resposta que criou o rascunho ou importou os treinos; ausente em toda leitura e gravação posterior. O replay idempotente devolve a mesma lista. */
     public var instructionAudioOmittedExerciseIds: Set<String>?
+    /** `prescribedExerciseId`, no rascunho de destino, dos exercícios que tiveram ao menos uma foto do aparelho omitida porque ela estava fora de `READY` na origem. Presente só na resposta da criação por `CLONE` com `notesPolicy: KEEP` e no `draft` devolvido por `importPersonalPrescriptionDraftContent` com essa origem, e só quando há ao menos um; a criação não falha por isso. Presente só na resposta que criou o rascunho ou importou os treinos; ausente em toda leitura e gravação posterior. O replay idempotente devolve a mesma lista. */
+    public var instructionPhotoOmittedExerciseIds: Set<String>?
 
-    public init(draftId: String, prescriptionId: String, studentId: String, originKind: PrescriptionOriginKind, sourcePrescriptionVersionId: String? = nil, state: State, revision: String, updatedAt: Date, content: PrescriptionDraftContent, instructionAudioOmittedExerciseIds: Set<String>? = nil) {
+    public init(draftId: String, prescriptionId: String, studentId: String, originKind: PrescriptionOriginKind, sourcePrescriptionVersionId: String? = nil, state: State, revision: String, updatedAt: Date, content: PrescriptionDraftContent, instructionAudioOmittedExerciseIds: Set<String>? = nil, instructionPhotoOmittedExerciseIds: Set<String>? = nil) {
         self.draftId = draftId
         self.prescriptionId = prescriptionId
         self.studentId = studentId
@@ -52,6 +55,7 @@ public struct PrescriptionDraftView: Codable, JSONEncodable, Hashable {
         self.updatedAt = updatedAt
         self.content = content
         self.instructionAudioOmittedExerciseIds = instructionAudioOmittedExerciseIds
+        self.instructionPhotoOmittedExerciseIds = instructionPhotoOmittedExerciseIds
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -65,6 +69,7 @@ public struct PrescriptionDraftView: Codable, JSONEncodable, Hashable {
         case updatedAt
         case content
         case instructionAudioOmittedExerciseIds
+        case instructionPhotoOmittedExerciseIds
     }
 
     // Encodable protocol methods
@@ -81,6 +86,7 @@ public struct PrescriptionDraftView: Codable, JSONEncodable, Hashable {
         try container.encode(updatedAt, forKey: .updatedAt)
         try container.encode(content, forKey: .content)
         try container.encodeIfPresent(instructionAudioOmittedExerciseIds, forKey: .instructionAudioOmittedExerciseIds)
+        try container.encodeIfPresent(instructionPhotoOmittedExerciseIds, forKey: .instructionPhotoOmittedExerciseIds)
     }
 }
 
