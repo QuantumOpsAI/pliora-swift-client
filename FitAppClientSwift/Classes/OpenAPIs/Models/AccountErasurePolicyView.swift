@@ -18,9 +18,9 @@ public struct AccountErasurePolicyView: Codable, JSONEncodable, Hashable {
     public static let regretWindowSecondsRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: nil, exclusiveMaximum: false, multipleOf: nil)
     /** Revisão opaca da política de exclusão aplicada pelo servidor. No pedido é a revisão congelada na admissão; na leitura sem pedido é a revisão vigente. O cliente não infere valor, data nem regra a partir dela. */
     public var policyRevision: String
-    /** Duração máxima de execução lida da política (`executionDeadline`), em segundos. `dueAt` do pedido é `receivedAt` mais esta duração e não muda quando a política muda nem quando existe hold legal. Nenhum valor é fixado pelo contrato. */
+    /** Duração máxima de execução lida da política (`executionDeadline`), em segundos. `dueAt` do pedido é `receivedAt` mais esta duração e não muda quando a política muda nem quando existe hold legal. Quando `regretWindowSeconds` é maior que zero, este valor é estritamente maior que `regretWindowSeconds`: o prazo conta do recebimento e inclui a janela, de modo que `dueAt` é sempre posterior a `reversal.windowEndsAt`. Nenhum valor é fixado pelo contrato. */
     public var executionDeadlineSeconds: Int
-    /** Duração da janela de arrependimento lida da política (`regretWindow`), em segundos. Zero significa sem janela; um valor positivo significa conta indisponível e dados congelados, sem purga destrutiva antes do fim da janela. O contrato admite ambos sem mudar de forma e não decide `D-DEL-2`. */
+    /** Duração da janela de arrependimento lida da política (`regretWindow`), em segundos. Zero significa sem janela; um valor positivo significa conta indisponível e dados congelados, sem purga destrutiva antes do fim da janela, e é sempre estritamente menor que `executionDeadlineSeconds`. O contrato admite ambos sem mudar de forma e não decide `D-DEL-2`. */
     public var regretWindowSeconds: Int
     public var professionalCopyMode: AccountErasureProfessionalCopyMode
 

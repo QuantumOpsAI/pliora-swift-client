@@ -23,6 +23,7 @@ public struct PrescriptionDraftExercise: Codable, JSONEncodable, Hashable {
     public static let preferredAlternativesRevisionRule = StringRule(minLength: 1, maxLength: 64, pattern: "^[A-Za-z0-9._-]+$")
     public static let dependsOnPrescribedExerciseIdRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
     public static let notesRule = StringRule(minLength: 1, maxLength: 2000, pattern: nil)
+    public static let instructionPhotosRule = ArrayRule(minItems: 1, maxItems: 3, uniqueItems: false)
     public static let setsRule = ArrayRule(minItems: nil, maxItems: 50, uniqueItems: false)
     public static let alternativesRule = ArrayRule(minItems: nil, maxItems: 20, uniqueItems: false)
     /** Identificador público opaco. O cliente não deve inferir semântica, ordem ou tipo interno. */
@@ -55,12 +56,14 @@ public struct PrescriptionDraftExercise: Codable, JSONEncodable, Hashable {
     public var notes: String?
     /** Áudio de orientação deste exercício neste rascunho. O servidor valida no salvamento que o asset existe, é do personal autenticado e pertence à linhagem — o plano daquele aluno — do rascunho; áudio `REJECTED` pode ficar referenciado no rascunho. Em conteúdo de modelo o campo é proibido (`422`). */
     public var instructionAudio: PrescriptionInstructionAudioRef?
+    /** Fotos do aparelho deste exercício neste rascunho, na ordem em que devem ser exibidas. Ausência do campo é ausência de foto: nunca lista vazia, nunca `null`. O servidor valida no salvamento que cada asset existe, é do personal autenticado e pertence à linhagem — o plano daquele aluno — do rascunho; `assetId` repetido é recusado (`422`); foto `REJECTED` pode ficar referenciada no rascunho. Em conteúdo de modelo o campo é proibido (`422`). Nenhuma URL trafega aqui. */
+    public var instructionPhotos: [PrescriptionInstructionPhotoRef]?
     public var restRange: PrescribedRestRange?
     /** Séries prescritas; um rascunho ainda incompleto pode ter a lista vazia, e a publicação é que exige ao menos uma. A **primeira** série, a de menor `setIndex`, nunca é `DROP_SET`: a publicação recusa o contrário com `422 DRAFT_INCOMPLETE` e `fieldErrors` de código `DROP_SET_FIRST` apontando o `setType` dela. */
     public var sets: [PrescriptionDraftSet]
     public var alternatives: [PrescriptionDraftAlternative]?
 
-    public init(prescribedExerciseId: String, exerciseId: String, prescribedVariantId: String, displayName: String, derivedFromPrescribedExerciseId: String? = nil, position: Int, orderPolicy: PrescribedOrderPolicy, blockKey: String? = nil, cadence: PrescribedCadence? = nil, technique: PrescribedTechnique? = nil, loadBasis: LoadBasis? = nil, repsPerSide: Bool? = nil, preferredAlternativesRevision: String? = nil, dependsOnPrescribedExerciseId: String? = nil, notes: String? = nil, instructionAudio: PrescriptionInstructionAudioRef? = nil, restRange: PrescribedRestRange? = nil, sets: [PrescriptionDraftSet], alternatives: [PrescriptionDraftAlternative]? = nil) {
+    public init(prescribedExerciseId: String, exerciseId: String, prescribedVariantId: String, displayName: String, derivedFromPrescribedExerciseId: String? = nil, position: Int, orderPolicy: PrescribedOrderPolicy, blockKey: String? = nil, cadence: PrescribedCadence? = nil, technique: PrescribedTechnique? = nil, loadBasis: LoadBasis? = nil, repsPerSide: Bool? = nil, preferredAlternativesRevision: String? = nil, dependsOnPrescribedExerciseId: String? = nil, notes: String? = nil, instructionAudio: PrescriptionInstructionAudioRef? = nil, instructionPhotos: [PrescriptionInstructionPhotoRef]? = nil, restRange: PrescribedRestRange? = nil, sets: [PrescriptionDraftSet], alternatives: [PrescriptionDraftAlternative]? = nil) {
         self.prescribedExerciseId = prescribedExerciseId
         self.exerciseId = exerciseId
         self.prescribedVariantId = prescribedVariantId
@@ -77,6 +80,7 @@ public struct PrescriptionDraftExercise: Codable, JSONEncodable, Hashable {
         self.dependsOnPrescribedExerciseId = dependsOnPrescribedExerciseId
         self.notes = notes
         self.instructionAudio = instructionAudio
+        self.instructionPhotos = instructionPhotos
         self.restRange = restRange
         self.sets = sets
         self.alternatives = alternatives
@@ -99,6 +103,7 @@ public struct PrescriptionDraftExercise: Codable, JSONEncodable, Hashable {
         case dependsOnPrescribedExerciseId
         case notes
         case instructionAudio
+        case instructionPhotos
         case restRange
         case sets
         case alternatives
@@ -124,6 +129,7 @@ public struct PrescriptionDraftExercise: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(dependsOnPrescribedExerciseId, forKey: .dependsOnPrescribedExerciseId)
         try container.encodeIfPresent(notes, forKey: .notes)
         try container.encodeIfPresent(instructionAudio, forKey: .instructionAudio)
+        try container.encodeIfPresent(instructionPhotos, forKey: .instructionPhotos)
         try container.encodeIfPresent(restRange, forKey: .restRange)
         try container.encode(sets, forKey: .sets)
         try container.encodeIfPresent(alternatives, forKey: .alternatives)

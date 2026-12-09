@@ -12,25 +12,25 @@ import AnyCodable
 
 /** Forma fechada e nomeada da indisponibilidade da superfície de exclusão: ou a máquina/política/leitura de exclusão falhou com &#x60;ACCOUNT_ERASURE_UNAVAILABLE&#x60;, ou a falha transversal do session store antecedeu o caso de uso com &#x60;SERVICE_UNAVAILABLE&#x60;. */
 public enum AccountErasureUnavailableProblem: Codable, JSONEncodable, Hashable {
+    case typeAccountErasureServiceUnavailableProblemDetails(AccountErasureServiceUnavailableProblemDetails)
     case typeAccountErasureUnavailableProblemDetails(AccountErasureUnavailableProblemDetails)
-    case typeServiceUnavailableProblemDetails(ServiceUnavailableProblemDetails)
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
         switch self {
-        case .typeAccountErasureUnavailableProblemDetails(let value):
+        case .typeAccountErasureServiceUnavailableProblemDetails(let value):
             try container.encode(value)
-        case .typeServiceUnavailableProblemDetails(let value):
+        case .typeAccountErasureUnavailableProblemDetails(let value):
             try container.encode(value)
         }
     }
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let value = try? container.decode(AccountErasureUnavailableProblemDetails.self), (value as? UnknownCaseCheckable)?.containsUnknownDefaultOpenApiCase != true {
+        if let value = try? container.decode(AccountErasureServiceUnavailableProblemDetails.self), (value as? UnknownCaseCheckable)?.containsUnknownDefaultOpenApiCase != true {
+            self = .typeAccountErasureServiceUnavailableProblemDetails(value)
+        } else if let value = try? container.decode(AccountErasureUnavailableProblemDetails.self), (value as? UnknownCaseCheckable)?.containsUnknownDefaultOpenApiCase != true {
             self = .typeAccountErasureUnavailableProblemDetails(value)
-        } else if let value = try? container.decode(ServiceUnavailableProblemDetails.self), (value as? UnknownCaseCheckable)?.containsUnknownDefaultOpenApiCase != true {
-            self = .typeServiceUnavailableProblemDetails(value)
         } else {
             throw DecodingError.typeMismatch(Self.Type.self, .init(codingPath: decoder.codingPath, debugDescription: "Unable to decode instance of AccountErasureUnavailableProblem"))
         }

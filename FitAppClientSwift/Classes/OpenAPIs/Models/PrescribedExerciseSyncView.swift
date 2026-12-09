@@ -24,6 +24,7 @@ public struct PrescribedExerciseSyncView: Codable, JSONEncodable, Hashable {
     public static let positionRule = NumericRule<Int>(minimum: 1, exclusiveMinimum: false, maximum: nil, exclusiveMaximum: false, multipleOf: nil)
     public static let blockKeyRule = StringRule(minLength: 1, maxLength: 64, pattern: nil)
     public static let notesRule = StringRule(minLength: 1, maxLength: 2000, pattern: nil)
+    public static let instructionPhotosRule = ArrayRule(minItems: 1, maxItems: 3, uniqueItems: false)
     public static let equipmentRule = StringRule(minLength: 1, maxLength: 120, pattern: nil)
     public static let primaryMusclesRule = ArrayRule(minItems: 1, maxItems: 20, uniqueItems: false)
     public static let setsRule = ArrayRule(minItems: 1, maxItems: nil, uniqueItems: false)
@@ -48,6 +49,8 @@ public struct PrescribedExerciseSyncView: Codable, JSONEncodable, Hashable {
     public var notes: String?
     /** Referência do áudio de orientação deste exercício, presente só em versão publicada, sempre de áudio `READY` e com `durationSeconds`. Não carrega URL. */
     public var instructionAudio: PrescriptionInstructionAudioRef?
+    /** Fotos do aparelho deste exercício na versão publicada, na ordem de exibição escolhida pelo personal. Ausência do campo é ausência de foto: nunca lista vazia, nunca `null`. Só fotos `READY` aparecem, com as dimensões da variante `FULL`; nenhuma URL trafega aqui. */
+    public var instructionPhotos: [PrescriptionInstructionPhotoRef]?
     /** Equipamento do exercício em texto legível, como a origem o entrega — o mesmo de `ExerciseCatalogDetail.equipment`, do registro do catálogo ou do exercício próprio. Ausente quando a origem não o informa. */
     public var equipment: String?
     /** Músculos principais do exercício em texto legível, como a origem os entrega — os mesmos de `ExerciseCatalogDetail.primaryMuscles`, do registro do catálogo ou do exercício próprio. Ausente quando a origem não os informa. */
@@ -55,7 +58,7 @@ public struct PrescribedExerciseSyncView: Codable, JSONEncodable, Hashable {
     public var sets: [PrescribedSetSyncView]
     public var authorizedAlternativeIds: [String]
 
-    public init(prescribedExerciseId: String, exerciseId: String, prescribedVariantId: String, displayName: String, position: Int, orderPolicy: OrderPolicy, blockKey: String? = nil, cadence: PrescribedCadence? = nil, technique: PrescribedTechnique? = nil, loadBasis: LoadBasis? = nil, notes: String? = nil, instructionAudio: PrescriptionInstructionAudioRef? = nil, equipment: String? = nil, primaryMuscles: [String]? = nil, sets: [PrescribedSetSyncView], authorizedAlternativeIds: [String]) {
+    public init(prescribedExerciseId: String, exerciseId: String, prescribedVariantId: String, displayName: String, position: Int, orderPolicy: OrderPolicy, blockKey: String? = nil, cadence: PrescribedCadence? = nil, technique: PrescribedTechnique? = nil, loadBasis: LoadBasis? = nil, notes: String? = nil, instructionAudio: PrescriptionInstructionAudioRef? = nil, instructionPhotos: [PrescriptionInstructionPhotoRef]? = nil, equipment: String? = nil, primaryMuscles: [String]? = nil, sets: [PrescribedSetSyncView], authorizedAlternativeIds: [String]) {
         self.prescribedExerciseId = prescribedExerciseId
         self.exerciseId = exerciseId
         self.prescribedVariantId = prescribedVariantId
@@ -68,6 +71,7 @@ public struct PrescribedExerciseSyncView: Codable, JSONEncodable, Hashable {
         self.loadBasis = loadBasis
         self.notes = notes
         self.instructionAudio = instructionAudio
+        self.instructionPhotos = instructionPhotos
         self.equipment = equipment
         self.primaryMuscles = primaryMuscles
         self.sets = sets
@@ -87,6 +91,7 @@ public struct PrescribedExerciseSyncView: Codable, JSONEncodable, Hashable {
         case loadBasis
         case notes
         case instructionAudio
+        case instructionPhotos
         case equipment
         case primaryMuscles
         case sets
@@ -109,6 +114,7 @@ public struct PrescribedExerciseSyncView: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(loadBasis, forKey: .loadBasis)
         try container.encodeIfPresent(notes, forKey: .notes)
         try container.encodeIfPresent(instructionAudio, forKey: .instructionAudio)
+        try container.encodeIfPresent(instructionPhotos, forKey: .instructionPhotos)
         try container.encodeIfPresent(equipment, forKey: .equipment)
         try container.encodeIfPresent(primaryMuscles, forKey: .primaryMuscles)
         try container.encode(sets, forKey: .sets)

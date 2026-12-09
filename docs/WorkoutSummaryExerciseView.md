@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **blockKey** | **String** | Bloco combinado do exercício, quando ele consta num bloco de &#x60;blocks[]&#x60; do treino; ausente fora de bloco. Identificador de máquina. | [optional]
 **notes** | **String** | Observação do personal para este exercício, preservada verbatim UTF-8, nunca traduzida nem truncada. Ausente quando não há. | [optional]
 **instructionAudio** | [**PrescriptionInstructionAudioRef**](PrescriptionInstructionAudioRef.md) | Referência do áudio de orientação deste exercício no resumo antes de iniciar, presente só em versão publicada, sempre de áudio &#x60;READY&#x60; e com &#x60;durationSeconds&#x60;. Não carrega URL. | [optional]
+**instructionPhotos** | [PrescriptionInstructionPhotoRef] | Fotos do aparelho deste exercício no resumo antes de iniciar, na ordem de exibição escolhida pelo personal. Ausência do campo é ausência de foto: nunca lista vazia, nunca &#x60;null&#x60;. Só fotos &#x60;READY&#x60; aparecem, com as dimensões da variante &#x60;FULL&#x60;; nenhuma URL trafega aqui. | [optional]
 **cadence** | [**PrescribedCadence**](PrescribedCadence.md) |  | [optional]
 **technique** | [**PrescribedTechnique**](PrescribedTechnique.md) |  | [optional]
 **equipment** | **String** | Equipamento do exercício em texto legível, como a origem o entrega — o mesmo de &#x60;ExerciseCatalogDetail.equipment&#x60;, do registro do catálogo ou do exercício próprio. Ausente quando a origem não o informa. | [optional]
