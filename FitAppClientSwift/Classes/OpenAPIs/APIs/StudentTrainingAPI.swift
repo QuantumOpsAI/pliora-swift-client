@@ -239,6 +239,59 @@ open class StudentTrainingAPI {
     }
 
     /**
+     Obter a foto do aparelho de um exercício prescrito ao aluno
+
+     - parameter assetId: (path) Asset recebido na prescrição publicada do próprio aluno.
+     - parameter acceptLanguage: (header) Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q&#x3D;0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getStudentInstructionPhoto(assetId: String, acceptLanguage: String? = nil, apiResponseQueue: DispatchQueue = FitAppClientSwiftAPI.apiResponseQueue, completion: @escaping ((_ data: StudentInstructionPhotoView?, _ error: Error?) -> Void)) -> RequestTask {
+        return getStudentInstructionPhotoWithRequestBuilder(assetId: assetId, acceptLanguage: acceptLanguage).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Obter a foto do aparelho de um exercício prescrito ao aluno
+     - GET /student/instruction-photos/{assetId}
+     - Leitura sem efeito colateral, pelo aluno, da foto do aparelho referenciada por uma versão **publicada** do próprio plano, com vínculo ativo com o autor. Responde somente foto `READY`; rascunho, plano de outro aluno, vínculo pausado ou encerrado, foto ainda em processamento, recusada ou removida por denúncia e identidade inexistente respondem `404` indistinguível, nunca `403`. A identidade é `assetId` + `mediaVersion`, nunca URL. As variantes `THUMBNAIL` e `FULL` são capacidades efêmeras de leitura obtidas ao mostrar a foto, com `expiresAt`: o cliente não as persiste, não as registra em log e não as usa como chave de cache; cache em memória usa `assetId` + `mediaVersion`. `503` cobre também o plano de mídia temporariamente indisponível. Online-only. O `403` aqui é o de papel.
+     - Bearer Token:
+       - type: http
+       - name: BearerAuth
+     - responseHeaders: [Content-Language(Locale), Vary(String), Cache-Control(String)]
+     - parameter assetId: (path) Asset recebido na prescrição publicada do próprio aluno.
+     - parameter acceptLanguage: (header) Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q&#x3D;0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. (optional)
+     - returns: RequestBuilder<StudentInstructionPhotoView>
+     */
+    open class func getStudentInstructionPhotoWithRequestBuilder(assetId: String, acceptLanguage: String? = nil) -> RequestBuilder<StudentInstructionPhotoView> {
+        var localVariablePath = "/student/instruction-photos/{assetId}"
+        let assetIdPreEscape = "\(APIHelper.mapValueToPathItem(assetId))"
+        let assetIdPostEscape = assetIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{assetId}", with: assetIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = FitAppClientSwiftAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            "Accept-Language": acceptLanguage?.encodeToJSON(),
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<StudentInstructionPhotoView>.Type = FitAppClientSwiftAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
+
+    /**
      Ler o consentimento de notificações vigente do aluno
 
      - parameter acceptLanguage: (header) Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q&#x3D;0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. (optional)
@@ -1021,6 +1074,65 @@ open class StudentTrainingAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<InstructionAudioReportView>.Type = FitAppClientSwiftAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
+
+    /**
+     Denunciar uma foto do aparelho recebida na prescrição
+
+     - parameter idempotencyKey: (header) Chave opaca gerada pelo cliente para uma tentativa lógica de mutação.
+     - parameter assetId: (path) Asset de foto que o aluno recebeu na prescrição publicada.
+     - parameter reportInstructionPhotoRequest: (body)
+     - parameter acceptLanguage: (header) Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q&#x3D;0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func reportInstructionPhoto(idempotencyKey: String, assetId: String, reportInstructionPhotoRequest: ReportInstructionPhotoRequest, acceptLanguage: String? = nil, apiResponseQueue: DispatchQueue = FitAppClientSwiftAPI.apiResponseQueue, completion: @escaping ((_ data: InstructionPhotoReportView?, _ error: Error?) -> Void)) -> RequestTask {
+        return reportInstructionPhotoWithRequestBuilder(idempotencyKey: idempotencyKey, assetId: assetId, reportInstructionPhotoRequest: reportInstructionPhotoRequest, acceptLanguage: acceptLanguage).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Denunciar uma foto do aparelho recebida na prescrição
+     - POST /student/instruction-photos/{assetId}/reports
+     - Canal de denúncia da foto do aparelho recebida pelo aluno. A denúncia nomeia a versão que o aluno recebeu por `assetId` no path e `mediaVersion` no corpo, nunca por URL. **Só denuncia quem pode ver a foto**: aluno com vínculo ativo e versão publicada do próprio plano que a referencia; qualquer outro caso responde `404` indistinguível. Receber a denúncia não remove a foto por si: a resposta confirma apenas o recebimento. A mesma tupla aluno + `assetId` + `mediaVersion` devolve o mesmo `reportId` e o mesmo `receivedAt`, ainda que com outra chave, motivo ou nota; a primeira denúncia prevalece e nenhuma nova é registrada. Repetir a mesma `Idempotency-Key` com o mesmo corpo devolve a mesma denúncia; a mesma chave com corpo diferente é `409 IDEMPOTENCY_CONFLICT`. A operação tem limite de tentativas por identidade: excedê-lo é `429 ATTEMPT_LIMIT_EXCEEDED`, com `Retry-After`. Online-only. `mediaVersion` diferente da que o servidor tem para a foto responde `404`, como na denúncia de vídeo. O `403` aqui é o de papel.
+     - Bearer Token:
+       - type: http
+       - name: BearerAuth
+     - responseHeaders: [Content-Language(Locale), Vary(String), Cache-Control(String)]
+     - parameter idempotencyKey: (header) Chave opaca gerada pelo cliente para uma tentativa lógica de mutação.
+     - parameter assetId: (path) Asset de foto que o aluno recebeu na prescrição publicada.
+     - parameter reportInstructionPhotoRequest: (body)
+     - parameter acceptLanguage: (header) Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q&#x3D;0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. (optional)
+     - returns: RequestBuilder<InstructionPhotoReportView>
+     */
+    open class func reportInstructionPhotoWithRequestBuilder(idempotencyKey: String, assetId: String, reportInstructionPhotoRequest: ReportInstructionPhotoRequest, acceptLanguage: String? = nil) -> RequestBuilder<InstructionPhotoReportView> {
+        var localVariablePath = "/student/instruction-photos/{assetId}/reports"
+        let assetIdPreEscape = "\(APIHelper.mapValueToPathItem(assetId))"
+        let assetIdPostEscape = assetIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{assetId}", with: assetIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = FitAppClientSwiftAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: reportInstructionPhotoRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            "Content-Type": "application/json",
+            "Accept-Language": acceptLanguage?.encodeToJSON(),
+            "Idempotency-Key": idempotencyKey.encodeToJSON(),
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<InstructionPhotoReportView>.Type = FitAppClientSwiftAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
     }
