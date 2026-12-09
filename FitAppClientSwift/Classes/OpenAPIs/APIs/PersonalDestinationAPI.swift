@@ -66,6 +66,122 @@ open class PersonalDestinationAPI {
     }
 
     /**
+     Ler a intensidade de uma sessão do aluno
+
+     - parameter studentId: (path) Aluno do vínculo ativo do personal autenticado.
+     - parameter sessionId: (path) Sessão do aluno autenticado, com a mesma identidade adotada em &#x60;POST /student/workout-sessions&#x60;. Existência fora do escopo do ator nunca é revelada: ausência e falta de autorização respondem de forma indistinguível.
+     - parameter acceptLanguage: (header) Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q&#x3D;0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getPersonalStudentWorkoutSessionIntensity(studentId: String, sessionId: String, acceptLanguage: String? = nil, apiResponseQueue: DispatchQueue = FitAppClientSwiftAPI.apiResponseQueue, completion: @escaping ((_ data: PersonalWorkoutSessionIntensityView?, _ error: Error?) -> Void)) -> RequestTask {
+        return getPersonalStudentWorkoutSessionIntensityWithRequestBuilder(studentId: studentId, sessionId: sessionId, acceptLanguage: acceptLanguage).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Ler a intensidade de uma sessão do aluno
+     - GET /personal/students/{studentId}/workout-sessions/{sessionId}/intensity
+     - Resumo minimizado de intensidade de uma sessão do aluno (`DOC-WEARABLE-HEALTH-RUNTIME-SERVER` §6). As portas são reavaliadas nesta chamada: capacidade de personal, vínculo ativo, consentimento de saúde efetivo e compartilhamento vigente. Aluno inexistente, de outro personal ou com vínculo pausado/encerrado é `404 STUDENT_NOT_FOUND`; consentimento fechado ou compartilhamento ausente é o mesmo `403 INTENSITY_SHARING_REQUIRED`, sem revelar qual porta fechou. Só então a sessão é endereçada: inexistente ou de outro vínculo é `404 SESSION_NOT_FOUND`; sem resumo, excluída ou começada antes do `sharedSince` vigente é `404 INTENSITY_NOT_FOUND`. A view nunca publica FC mínima, instantes nativos, `recordedAt`, fonte, modelo de zona, referência de FC máxima nem limites de zona em bpm.
+     - Bearer Token:
+       - type: http
+       - name: BearerAuth
+     - responseHeaders: [Content-Language(Locale), Vary(String), Cache-Control(String)]
+     - parameter studentId: (path) Aluno do vínculo ativo do personal autenticado.
+     - parameter sessionId: (path) Sessão do aluno autenticado, com a mesma identidade adotada em &#x60;POST /student/workout-sessions&#x60;. Existência fora do escopo do ator nunca é revelada: ausência e falta de autorização respondem de forma indistinguível.
+     - parameter acceptLanguage: (header) Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q&#x3D;0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. (optional)
+     - returns: RequestBuilder<PersonalWorkoutSessionIntensityView>
+     */
+    open class func getPersonalStudentWorkoutSessionIntensityWithRequestBuilder(studentId: String, sessionId: String, acceptLanguage: String? = nil) -> RequestBuilder<PersonalWorkoutSessionIntensityView> {
+        var localVariablePath = "/personal/students/{studentId}/workout-sessions/{sessionId}/intensity"
+        let studentIdPreEscape = "\(APIHelper.mapValueToPathItem(studentId))"
+        let studentIdPostEscape = studentIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{studentId}", with: studentIdPostEscape, options: .literal, range: nil)
+        let sessionIdPreEscape = "\(APIHelper.mapValueToPathItem(sessionId))"
+        let sessionIdPostEscape = sessionIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{sessionId}", with: sessionIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = FitAppClientSwiftAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            "Accept-Language": acceptLanguage?.encodeToJSON(),
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<PersonalWorkoutSessionIntensityView>.Type = FitAppClientSwiftAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
+
+    /**
+     Ler o detalhe de intensidade por exercício e série de uma sessão do aluno
+
+     - parameter studentId: (path) Aluno do vínculo ativo do personal autenticado.
+     - parameter sessionId: (path) Sessão do aluno autenticado, com a mesma identidade adotada em &#x60;POST /student/workout-sessions&#x60;. Existência fora do escopo do ator nunca é revelada: ausência e falta de autorização respondem de forma indistinguível.
+     - parameter acceptLanguage: (header) Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q&#x3D;0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getPersonalStudentWorkoutSessionIntensityBreakdown(studentId: String, sessionId: String, acceptLanguage: String? = nil, apiResponseQueue: DispatchQueue = FitAppClientSwiftAPI.apiResponseQueue, completion: @escaping ((_ data: StudentWorkoutSessionIntensityBreakdownView?, _ error: Error?) -> Void)) -> RequestTask {
+        return getPersonalStudentWorkoutSessionIntensityBreakdownWithRequestBuilder(studentId: studentId, sessionId: sessionId, acceptLanguage: acceptLanguage).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Ler o detalhe de intensidade por exercício e série de uma sessão do aluno
+     - GET /personal/students/{studentId}/workout-sessions/{sessionId}/intensity/exercises
+     - Detalhe de intensidade por exercício e série lido pelo personal (`DOC-WEARABLE-HEALTH-RUNTIME-SERVER` §6.1 e §7.4), com as mesmas portas, ordem de negação e recorte `sharedSince` da leitura do resumo. A view é a mesma do aluno porque ela já não contém nenhum campo excluído da view do personal. Aluno inalcançável é `404 STUDENT_NOT_FOUND`; consentimento fechado ou compartilhamento ausente é `403 INTENSITY_SHARING_REQUIRED`; sessão inexistente ou de outro vínculo é `404 SESSION_NOT_FOUND`; sem detalhe, excluída ou anterior ao compartilhamento vigente é `404 INTENSITY_NOT_FOUND`.
+     - Bearer Token:
+       - type: http
+       - name: BearerAuth
+     - responseHeaders: [Content-Language(Locale), Vary(String), Cache-Control(String)]
+     - parameter studentId: (path) Aluno do vínculo ativo do personal autenticado.
+     - parameter sessionId: (path) Sessão do aluno autenticado, com a mesma identidade adotada em &#x60;POST /student/workout-sessions&#x60;. Existência fora do escopo do ator nunca é revelada: ausência e falta de autorização respondem de forma indistinguível.
+     - parameter acceptLanguage: (header) Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q&#x3D;0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. (optional)
+     - returns: RequestBuilder<StudentWorkoutSessionIntensityBreakdownView>
+     */
+    open class func getPersonalStudentWorkoutSessionIntensityBreakdownWithRequestBuilder(studentId: String, sessionId: String, acceptLanguage: String? = nil) -> RequestBuilder<StudentWorkoutSessionIntensityBreakdownView> {
+        var localVariablePath = "/personal/students/{studentId}/workout-sessions/{sessionId}/intensity/exercises"
+        let studentIdPreEscape = "\(APIHelper.mapValueToPathItem(studentId))"
+        let studentIdPostEscape = studentIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{studentId}", with: studentIdPostEscape, options: .literal, range: nil)
+        let sessionIdPreEscape = "\(APIHelper.mapValueToPathItem(sessionId))"
+        let sessionIdPostEscape = sessionIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{sessionId}", with: sessionIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = FitAppClientSwiftAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            "Accept-Language": acceptLanguage?.encodeToJSON(),
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<StudentWorkoutSessionIntensityBreakdownView>.Type = FitAppClientSwiftAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
+
+    /**
      Escolher um exercício comparável para o relatório pela Orientação
 
      - parameter studentId: (path) Identificador recebido na leitura individual da Orientação.
@@ -192,6 +308,67 @@ open class PersonalDestinationAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<PersonalStudentExerciseSessionHistoryPage>.Type = FitAppClientSwiftAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
+
+    /**
+     Listar as intensidades compartilhadas de um aluno
+
+     - parameter studentId: (path) Aluno do vínculo ativo do personal autenticado.
+     - parameter acceptLanguage: (header) Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q&#x3D;0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. (optional)
+     - parameter cursor: (query) Cursor opaco devolvido por uma página anterior desta rota; nunca é offset ou dado interpretável. (optional)
+     - parameter limit: (query) Tamanho de página solicitado; o padrão é 20 e o máximo é 50. (optional, default to 20)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func listPersonalStudentWorkoutIntensities(studentId: String, acceptLanguage: String? = nil, cursor: String? = nil, limit: Int? = nil, apiResponseQueue: DispatchQueue = FitAppClientSwiftAPI.apiResponseQueue, completion: @escaping ((_ data: PersonalStudentWorkoutIntensityPage?, _ error: Error?) -> Void)) -> RequestTask {
+        return listPersonalStudentWorkoutIntensitiesWithRequestBuilder(studentId: studentId, acceptLanguage: acceptLanguage, cursor: cursor, limit: limit).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Listar as intensidades compartilhadas de um aluno
+     - GET /personal/students/{studentId}/workout-intensities
+     - Histórico de intensidade compartilhado neste vínculo (`DOC-WEARABLE-HEALTH-RUNTIME-SERVER` §6): um item por sessão com resumo gravado, do mais recente ao mais antigo, somente sessões deste vínculo e começadas a partir do `sharedSince` vigente. As portas são reavaliadas em cada página: vínculo inalcançável é `404 STUDENT_NOT_FOUND`; consentimento fechado ou compartilhamento ausente é `403 INTENSITY_SHARING_REQUIRED`, sem revelar qual porta fechou. O cursor opaco é selado com o `asOf` da primeira página, o vínculo e o `sharedSince`; cursor malformado, de outra rota, personal, vínculo ou `sharedSince` é `422` com `field = cursor`. `nextCursor` é nulo na última página; nenhuma página publica `total` nem contagem.
+     - Bearer Token:
+       - type: http
+       - name: BearerAuth
+     - responseHeaders: [Content-Language(Locale), Vary(String), Cache-Control(String)]
+     - parameter studentId: (path) Aluno do vínculo ativo do personal autenticado.
+     - parameter acceptLanguage: (header) Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q&#x3D;0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. (optional)
+     - parameter cursor: (query) Cursor opaco devolvido por uma página anterior desta rota; nunca é offset ou dado interpretável. (optional)
+     - parameter limit: (query) Tamanho de página solicitado; o padrão é 20 e o máximo é 50. (optional, default to 20)
+     - returns: RequestBuilder<PersonalStudentWorkoutIntensityPage>
+     */
+    open class func listPersonalStudentWorkoutIntensitiesWithRequestBuilder(studentId: String, acceptLanguage: String? = nil, cursor: String? = nil, limit: Int? = nil) -> RequestBuilder<PersonalStudentWorkoutIntensityPage> {
+        var localVariablePath = "/personal/students/{studentId}/workout-intensities"
+        let studentIdPreEscape = "\(APIHelper.mapValueToPathItem(studentId))"
+        let studentIdPostEscape = studentIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{studentId}", with: studentIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = FitAppClientSwiftAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "cursor": (wrappedValue: cursor?.encodeToJSON(), isExplode: true),
+            "limit": (wrappedValue: limit?.encodeToJSON(), isExplode: true),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            "Accept-Language": acceptLanguage?.encodeToJSON(),
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<PersonalStudentWorkoutIntensityPage>.Type = FitAppClientSwiftAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
     }

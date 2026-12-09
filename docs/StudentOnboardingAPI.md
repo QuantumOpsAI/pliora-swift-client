@@ -22,6 +22,7 @@ Method | HTTP request | Description
 [**getStudentBodyAssessment**](StudentOnboardingAPI.md#getstudentbodyassessment) | **GET** /student/relationships/{relationshipId}/body-assessments/{assessmentId} | Ler, como aluno do vínculo, o registro profissional completo de uma avaliação
 [**getStudentBodyAuthorization**](StudentOnboardingAPI.md#getstudentbodyauthorization) | **GET** /student/relationships/{relationshipId}/body-authorization | Ler a autorização corporal específica do aluno neste vínculo
 [**getStudentOnboarding**](StudentOnboardingAPI.md#getstudentonboarding) | **GET** /student/onboarding | Ler a entrada do aluno — onboarding, anamnese funcional, prontidão e elegibilidade
+[**getStudentWorkoutIntensitySharing**](StudentOnboardingAPI.md#getstudentworkoutintensitysharing) | **GET** /student/relationships/{relationshipId}/workout-intensity-sharing | Ler o compartilhamento da intensidade do treino neste vínculo
 [**grantPersonalStudentAnamnesisExemption**](StudentOnboardingAPI.md#grantpersonalstudentanamnesisexemption) | **POST** /personal/students/{studentId}/anamnesis/analysis/decisions/professional-exemption | Assumir a responsabilidade profissional e liberar, com prova de step-up
 [**listPersonalStudentAnamnesisAnalysisActs**](StudentOnboardingAPI.md#listpersonalstudentanamnesisanalysisacts) | **GET** /personal/students/{studentId}/anamnesis/analysis/history | Histórico protegido dos atos de análise da ficha deste vínculo
 [**listPersonalStudentBodyAssessments**](StudentOnboardingAPI.md#listpersonalstudentbodyassessments) | **GET** /personal/students/{studentId}/body-assessments | Ler, como personal do vínculo, o histórico de avaliações corporais registradas
@@ -37,6 +38,7 @@ Method | HTTP request | Description
 [**saveStudentAnamnesisSection**](StudentOnboardingAPI.md#savestudentanamnesissection) | **PUT** /student/onboarding/anamnesis/{sectionKey} | Salvar uma seção tipada da anamnese no rascunho privado do aluno
 [**setPersonalStudentAnamnesisRequirement**](StudentOnboardingAPI.md#setpersonalstudentanamnesisrequirement) | **PUT** /personal/students/{studentId}/anamnesis/controls/requirement | Exigir, ou deixar de exigir, a conclusão da ficha deste vínculo para novas liberações
 [**setStudentBodyAuthorization**](StudentOnboardingAPI.md#setstudentbodyauthorization) | **PUT** /student/relationships/{relationshipId}/body-authorization | Registrar a escolha explícita do aluno sobre dados corporais manuais
+[**setStudentWorkoutIntensitySharing**](StudentOnboardingAPI.md#setstudentworkoutintensitysharing) | **PUT** /student/relationships/{relationshipId}/workout-intensity-sharing | Registrar a decisão do aluno sobre compartilhar a intensidade do treino
 [**supersedePersonalStudentAnamnesisDecision**](StudentOnboardingAPI.md#supersedepersonalstudentanamnesisdecision) | **POST** /personal/students/{studentId}/anamnesis/analysis/decisions/{decisionId}/supersession | Revogar, reconsiderar ou corrigir a decisão em vigor do caso
 [**withdrawPersonalStudentAnamnesisClarification**](StudentOnboardingAPI.md#withdrawpersonalstudentanamnesisclarification) | **POST** /personal/students/{studentId}/anamnesis/analysis/clarification-requests/{clarificationRequestId}/withdrawal | Retirar a pergunta pendente e encerrar o caso sem decisão de mérito
 
@@ -1015,6 +1017,58 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **getStudentWorkoutIntensitySharing**
+```swift
+    open class func getStudentWorkoutIntensitySharing(relationshipId: String, acceptLanguage: String? = nil, completion: @escaping (_ data: StudentWorkoutIntensitySharingView?, _ error: Error?) -> Void)
+```
+
+Ler o compartilhamento da intensidade do treino neste vínculo
+
+Estado do compartilhamento de intensidade **deste vínculo** (`DOC-WEARABLE-HEALTH-RUNTIME-SERVER` §5): `decision` gravada, `effectiveAccess` reavaliada pelo servidor e, quando uma escolha pode ser oferecida, `presentation` emitida a esta conta, vínculo e locale. A apresentação vale 15 minutos da emissão e nenhuma consulta a prorroga. `ALLOWED` exige vínculo `ACTIVE` e decisão `GRANTED`; `UNAVAILABLE` significa documento não configurado, nunca recusa nem compartilhamento presumido. `revision` e `ETag` são o mesmo valor, inclusive `0` no estado inicial, e são a precondição do PUT. A leitura não grava decisão. Vínculo de outra conta é `404` indistinguível de inexistente.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import FitAppClientSwift
+
+let relationshipId = "relationshipId_example" // String | Vínculo endereçado, o mesmo `relationshipId` da carteira (personal) ou de `getStudentRelationship` (aluno). Vínculo inexistente, alheio ou de que a conta só é parte no outro papel responde `404 RELATIONSHIP_NOT_FOUND`, indistinguível de inexistente.
+let acceptLanguage = "acceptLanguage_example" // String | Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q=0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. (optional)
+
+// Ler o compartilhamento da intensidade do treino neste vínculo
+StudentOnboardingAPI.getStudentWorkoutIntensitySharing(relationshipId: relationshipId, acceptLanguage: acceptLanguage) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **relationshipId** | **String** | Vínculo endereçado, o mesmo &#x60;relationshipId&#x60; da carteira (personal) ou de &#x60;getStudentRelationship&#x60; (aluno). Vínculo inexistente, alheio ou de que a conta só é parte no outro papel responde &#x60;404 RELATIONSHIP_NOT_FOUND&#x60;, indistinguível de inexistente. |
+ **acceptLanguage** | **String** | Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q&#x3D;0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. | [optional]
+
+### Return type
+
+[**StudentWorkoutIntensitySharingView**](StudentWorkoutIntensitySharingView.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **grantPersonalStudentAnamnesisExemption**
 ```swift
     open class func grantPersonalStudentAnamnesisExemption(studentId: String, idempotencyKey: String, ifMatch: String, grantPersonalStudentAnamnesisExemptionRequest: GrantPersonalStudentAnamnesisExemptionRequest, acceptLanguage: String? = nil, completion: @escaping (_ data: PersonalStudentAnamnesisAnalysisOutcome?, _ error: Error?) -> Void)
@@ -1851,6 +1905,62 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**StudentBodyAuthorizationView**](StudentBodyAuthorizationView.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **setStudentWorkoutIntensitySharing**
+```swift
+    open class func setStudentWorkoutIntensitySharing(relationshipId: String, ifMatch: String, setStudentWorkoutIntensitySharingRequest: SetStudentWorkoutIntensitySharingRequest, acceptLanguage: String? = nil, completion: @escaping (_ data: StudentWorkoutIntensitySharingView?, _ error: Error?) -> Void)
+```
+
+Registrar a decisão do aluno sobre compartilhar a intensidade do treino
+
+Grava `GRANTED` ou `DECLINED` para o escopo `WORKOUT_INTENSITY` deste vínculo (`DOC-WEARABLE-HEALTH-RUNTIME-SERVER` §5). `NOT_DECIDED` nunca se escreve. `GRANTED` exige vínculo `ACTIVE` e `presentationId` emitido pela leitura à mesma conta, vínculo e locale; apresentação desconhecida é `WORKOUT_INTENSITY_SHARING_DOCUMENT_UNAVAILABLE`, e apresentação de outra conta ou vínculo, expirada ou de versão/locale diverso é `WORKOUT_INTENSITY_SHARING_PRESENTATION_CHANGED`. `DECLINED` não exige documento e continua possível em vínculo `PAUSED`; nenhum ato entra em vínculo `ENDED`. Não há `Idempotency-Key`: repetir `DECLINED`, ou repetir `GRANTED` com a mesma apresentação do último ato, devolve `200` sem novo efeito. Um novo `GRANTED` depois de `DECLINED` reinicia o recorte temporal; renovar `GRANTED` com outra apresentação válida preserva o recorte. `If-Match` carrega o `ETag` deste recurso: ausente, vazio ou `*` é `428`; divergente é `412` com `currentRevision`. O corpo não recebe autor, instante, texto nem digest; campo forjado é `422`. O compartilhamento mora em `relationship`, fora do limitador de treino, e não publica `429`.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import FitAppClientSwift
+
+let relationshipId = "relationshipId_example" // String | Vínculo endereçado, o mesmo `relationshipId` da carteira (personal) ou de `getStudentRelationship` (aluno). Vínculo inexistente, alheio ou de que a conta só é parte no outro papel responde `404 RELATIONSHIP_NOT_FOUND`, indistinguível de inexistente.
+let ifMatch = "ifMatch_example" // String | `ETag` exato do compartilhamento da intensidade deste vínculo — o mesmo valor de `revision` emitido pela leitura ou pela última escrita, enviado verbatim. Não é o `ETag` do vínculo nem o do consentimento de saúde. Ausente, vazio ou `*` é `428 PRECONDITION_REQUIRED`; divergente é `412 PRECONDITION_FAILED` com `currentRevision`, sem ato gravado.
+let setStudentWorkoutIntensitySharingRequest = SetStudentWorkoutIntensitySharingRequest(decision: "decision_example", presentationId: "presentationId_example") // SetStudentWorkoutIntensitySharingRequest |
+let acceptLanguage = "acceptLanguage_example" // String | Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q=0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. (optional)
+
+// Registrar a decisão do aluno sobre compartilhar a intensidade do treino
+StudentOnboardingAPI.setStudentWorkoutIntensitySharing(relationshipId: relationshipId, ifMatch: ifMatch, setStudentWorkoutIntensitySharingRequest: setStudentWorkoutIntensitySharingRequest, acceptLanguage: acceptLanguage) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **relationshipId** | **String** | Vínculo endereçado, o mesmo &#x60;relationshipId&#x60; da carteira (personal) ou de &#x60;getStudentRelationship&#x60; (aluno). Vínculo inexistente, alheio ou de que a conta só é parte no outro papel responde &#x60;404 RELATIONSHIP_NOT_FOUND&#x60;, indistinguível de inexistente. |
+ **ifMatch** | **String** | &#x60;ETag&#x60; exato do compartilhamento da intensidade deste vínculo — o mesmo valor de &#x60;revision&#x60; emitido pela leitura ou pela última escrita, enviado verbatim. Não é o &#x60;ETag&#x60; do vínculo nem o do consentimento de saúde. Ausente, vazio ou &#x60;*&#x60; é &#x60;428 PRECONDITION_REQUIRED&#x60;; divergente é &#x60;412 PRECONDITION_FAILED&#x60; com &#x60;currentRevision&#x60;, sem ato gravado. |
+ **setStudentWorkoutIntensitySharingRequest** | [**SetStudentWorkoutIntensitySharingRequest**](SetStudentWorkoutIntensitySharingRequest.md) |  |
+ **acceptLanguage** | **String** | Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q&#x3D;0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. | [optional]
+
+### Return type
+
+[**StudentWorkoutIntensitySharingView**](StudentWorkoutIntensitySharingView.md)
 
 ### Authorization
 

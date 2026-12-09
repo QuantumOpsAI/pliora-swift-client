@@ -1028,6 +1028,59 @@ open class StudentOnboardingAPI {
     }
 
     /**
+     Ler o compartilhamento da intensidade do treino neste vínculo
+
+     - parameter relationshipId: (path) Vínculo endereçado, o mesmo &#x60;relationshipId&#x60; da carteira (personal) ou de &#x60;getStudentRelationship&#x60; (aluno). Vínculo inexistente, alheio ou de que a conta só é parte no outro papel responde &#x60;404 RELATIONSHIP_NOT_FOUND&#x60;, indistinguível de inexistente.
+     - parameter acceptLanguage: (header) Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q&#x3D;0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func getStudentWorkoutIntensitySharing(relationshipId: String, acceptLanguage: String? = nil, apiResponseQueue: DispatchQueue = FitAppClientSwiftAPI.apiResponseQueue, completion: @escaping ((_ data: StudentWorkoutIntensitySharingView?, _ error: Error?) -> Void)) -> RequestTask {
+        return getStudentWorkoutIntensitySharingWithRequestBuilder(relationshipId: relationshipId, acceptLanguage: acceptLanguage).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Ler o compartilhamento da intensidade do treino neste vínculo
+     - GET /student/relationships/{relationshipId}/workout-intensity-sharing
+     - Estado do compartilhamento de intensidade **deste vínculo** (`DOC-WEARABLE-HEALTH-RUNTIME-SERVER` §5): `decision` gravada, `effectiveAccess` reavaliada pelo servidor e, quando uma escolha pode ser oferecida, `presentation` emitida a esta conta, vínculo e locale. A apresentação vale 15 minutos da emissão e nenhuma consulta a prorroga. `ALLOWED` exige vínculo `ACTIVE` e decisão `GRANTED`; `UNAVAILABLE` significa documento não configurado, nunca recusa nem compartilhamento presumido. `revision` e `ETag` são o mesmo valor, inclusive `0` no estado inicial, e são a precondição do PUT. A leitura não grava decisão. Vínculo de outra conta é `404` indistinguível de inexistente.
+     - Bearer Token:
+       - type: http
+       - name: BearerAuth
+     - responseHeaders: [ETag(String), Content-Language(Locale), Vary(String), Cache-Control(String)]
+     - parameter relationshipId: (path) Vínculo endereçado, o mesmo &#x60;relationshipId&#x60; da carteira (personal) ou de &#x60;getStudentRelationship&#x60; (aluno). Vínculo inexistente, alheio ou de que a conta só é parte no outro papel responde &#x60;404 RELATIONSHIP_NOT_FOUND&#x60;, indistinguível de inexistente.
+     - parameter acceptLanguage: (header) Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q&#x3D;0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. (optional)
+     - returns: RequestBuilder<StudentWorkoutIntensitySharingView>
+     */
+    open class func getStudentWorkoutIntensitySharingWithRequestBuilder(relationshipId: String, acceptLanguage: String? = nil) -> RequestBuilder<StudentWorkoutIntensitySharingView> {
+        var localVariablePath = "/student/relationships/{relationshipId}/workout-intensity-sharing"
+        let relationshipIdPreEscape = "\(APIHelper.mapValueToPathItem(relationshipId))"
+        let relationshipIdPostEscape = relationshipIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{relationshipId}", with: relationshipIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = FitAppClientSwiftAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            "Accept-Language": acceptLanguage?.encodeToJSON(),
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<StudentWorkoutIntensitySharingView>.Type = FitAppClientSwiftAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
+
+    /**
      Assumir a responsabilidade profissional e liberar, com prova de step-up
 
      - parameter studentId: (path) Aluno do vínculo ativo do personal autenticado.
@@ -1926,6 +1979,65 @@ open class StudentOnboardingAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<StudentBodyAuthorizationView>.Type = FitAppClientSwiftAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
+
+    /**
+     Registrar a decisão do aluno sobre compartilhar a intensidade do treino
+
+     - parameter relationshipId: (path) Vínculo endereçado, o mesmo &#x60;relationshipId&#x60; da carteira (personal) ou de &#x60;getStudentRelationship&#x60; (aluno). Vínculo inexistente, alheio ou de que a conta só é parte no outro papel responde &#x60;404 RELATIONSHIP_NOT_FOUND&#x60;, indistinguível de inexistente.
+     - parameter ifMatch: (header) &#x60;ETag&#x60; exato do compartilhamento da intensidade deste vínculo — o mesmo valor de &#x60;revision&#x60; emitido pela leitura ou pela última escrita, enviado verbatim. Não é o &#x60;ETag&#x60; do vínculo nem o do consentimento de saúde. Ausente, vazio ou &#x60;*&#x60; é &#x60;428 PRECONDITION_REQUIRED&#x60;; divergente é &#x60;412 PRECONDITION_FAILED&#x60; com &#x60;currentRevision&#x60;, sem ato gravado.
+     - parameter setStudentWorkoutIntensitySharingRequest: (body)
+     - parameter acceptLanguage: (header) Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q&#x3D;0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func setStudentWorkoutIntensitySharing(relationshipId: String, ifMatch: String, setStudentWorkoutIntensitySharingRequest: SetStudentWorkoutIntensitySharingRequest, acceptLanguage: String? = nil, apiResponseQueue: DispatchQueue = FitAppClientSwiftAPI.apiResponseQueue, completion: @escaping ((_ data: StudentWorkoutIntensitySharingView?, _ error: Error?) -> Void)) -> RequestTask {
+        return setStudentWorkoutIntensitySharingWithRequestBuilder(relationshipId: relationshipId, ifMatch: ifMatch, setStudentWorkoutIntensitySharingRequest: setStudentWorkoutIntensitySharingRequest, acceptLanguage: acceptLanguage).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     Registrar a decisão do aluno sobre compartilhar a intensidade do treino
+     - PUT /student/relationships/{relationshipId}/workout-intensity-sharing
+     - Grava `GRANTED` ou `DECLINED` para o escopo `WORKOUT_INTENSITY` deste vínculo (`DOC-WEARABLE-HEALTH-RUNTIME-SERVER` §5). `NOT_DECIDED` nunca se escreve. `GRANTED` exige vínculo `ACTIVE` e `presentationId` emitido pela leitura à mesma conta, vínculo e locale; apresentação desconhecida é `WORKOUT_INTENSITY_SHARING_DOCUMENT_UNAVAILABLE`, e apresentação de outra conta ou vínculo, expirada ou de versão/locale diverso é `WORKOUT_INTENSITY_SHARING_PRESENTATION_CHANGED`. `DECLINED` não exige documento e continua possível em vínculo `PAUSED`; nenhum ato entra em vínculo `ENDED`. Não há `Idempotency-Key`: repetir `DECLINED`, ou repetir `GRANTED` com a mesma apresentação do último ato, devolve `200` sem novo efeito. Um novo `GRANTED` depois de `DECLINED` reinicia o recorte temporal; renovar `GRANTED` com outra apresentação válida preserva o recorte. `If-Match` carrega o `ETag` deste recurso: ausente, vazio ou `*` é `428`; divergente é `412` com `currentRevision`. O corpo não recebe autor, instante, texto nem digest; campo forjado é `422`. O compartilhamento mora em `relationship`, fora do limitador de treino, e não publica `429`.
+     - Bearer Token:
+       - type: http
+       - name: BearerAuth
+     - responseHeaders: [ETag(String), Content-Language(Locale), Vary(String), Cache-Control(String)]
+     - parameter relationshipId: (path) Vínculo endereçado, o mesmo &#x60;relationshipId&#x60; da carteira (personal) ou de &#x60;getStudentRelationship&#x60; (aluno). Vínculo inexistente, alheio ou de que a conta só é parte no outro papel responde &#x60;404 RELATIONSHIP_NOT_FOUND&#x60;, indistinguível de inexistente.
+     - parameter ifMatch: (header) &#x60;ETag&#x60; exato do compartilhamento da intensidade deste vínculo — o mesmo valor de &#x60;revision&#x60; emitido pela leitura ou pela última escrita, enviado verbatim. Não é o &#x60;ETag&#x60; do vínculo nem o do consentimento de saúde. Ausente, vazio ou &#x60;*&#x60; é &#x60;428 PRECONDITION_REQUIRED&#x60;; divergente é &#x60;412 PRECONDITION_FAILED&#x60; com &#x60;currentRevision&#x60;, sem ato gravado.
+     - parameter setStudentWorkoutIntensitySharingRequest: (body)
+     - parameter acceptLanguage: (header) Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q&#x3D;0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. (optional)
+     - returns: RequestBuilder<StudentWorkoutIntensitySharingView>
+     */
+    open class func setStudentWorkoutIntensitySharingWithRequestBuilder(relationshipId: String, ifMatch: String, setStudentWorkoutIntensitySharingRequest: SetStudentWorkoutIntensitySharingRequest, acceptLanguage: String? = nil) -> RequestBuilder<StudentWorkoutIntensitySharingView> {
+        var localVariablePath = "/student/relationships/{relationshipId}/workout-intensity-sharing"
+        let relationshipIdPreEscape = "\(APIHelper.mapValueToPathItem(relationshipId))"
+        let relationshipIdPostEscape = relationshipIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{relationshipId}", with: relationshipIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = FitAppClientSwiftAPI.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: setStudentWorkoutIntensitySharingRequest)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            "Content-Type": "application/json",
+            "Accept-Language": acceptLanguage?.encodeToJSON(),
+            "If-Match": ifMatch.encodeToJSON(),
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<StudentWorkoutIntensitySharingView>.Type = FitAppClientSwiftAPI.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "PUT", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
     }
