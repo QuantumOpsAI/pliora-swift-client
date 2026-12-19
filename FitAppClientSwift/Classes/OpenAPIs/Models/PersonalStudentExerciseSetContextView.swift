@@ -14,11 +14,14 @@ import AnyCodable
 public struct PersonalStudentExerciseSetContextView: Codable, JSONEncodable, Hashable {
 
     public static let setIndexRule = NumericRule<Int>(minimum: 1, exclusiveMinimum: false, maximum: nil, exclusiveMaximum: false, multipleOf: nil)
+    public static let setExecutionIdRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
     public static let loadPercentRule = NumericRule<Double>(minimum: 1, exclusiveMinimum: false, maximum: 150, exclusiveMaximum: false, multipleOf: nil)
     public static let measuredDurationSecondsRule = NumericRule<Int>(minimum: 1, exclusiveMinimum: false, maximum: nil, exclusiveMaximum: false, multipleOf: nil)
     public static let adjustedDurationSecondsRule = NumericRule<Int>(minimum: 1, exclusiveMinimum: false, maximum: nil, exclusiveMaximum: false, multipleOf: nil)
     public static let adaptationBadgesRule = ArrayRule(minItems: nil, maxItems: 10, uniqueItems: true)
     public var setIndex: Int
+    /** Execução desta série, a mesma identidade de `SetIntensity.setExecutionId` em `getPersonalStudentWorkoutSessionIntensityBreakdown`. Presente em toda série do relatório do exercício, inclusive a pulada e a que voltou a sem registro. Ausente no contexto do relato de desconforto. Identidade opaca: não diz que existe intensidade, e nunca é exibida. */
+    public var setExecutionId: String?
     /** O estado em vigor da série. Nulo **se e somente se** a linha é a série prescrita que voltou a sem registro porque o único fato dela foi anulado como registrado por engano; então `adaptationBadges` traz `NO_RECORD` e `AMENDED`. */
     public var status: RecordedSetStatus?
     /** Tipo da série prescrita (`LE-16`): a comparação entre séries considera só as do mesmo tipo, e a de aquecimento não entra em maior carga nem em volume. Ausente quando não houve prescrição registrada. */
@@ -48,8 +51,9 @@ public struct PersonalStudentExerciseSetContextView: Codable, JSONEncodable, Has
     /** Instante do servidor da última correção da série, presente **se e somente se** `adaptationBadges` traz `AMENDED`. O valor em vigor está em `actual`; o valor anterior não trafega nesta leitura. */
     public var amendedAt: Date?
 
-    public init(setIndex: Int, status: RecordedSetStatus?, setType: PrescribedSetType? = nil, loadPercent: Double? = nil, prescribed: WorkoutSetValues?, target: ExecutionTargetValues?, actual: WorkoutSetValues?, measuredDurationSeconds: Int? = nil, adjustedDurationSeconds: Int? = nil, loadBasis: LoadBasis? = nil, repsPerSide: Bool? = nil, isAdditional: Bool? = nil, recordedLaterAt: Date? = nil, adaptationBadges: Set<StudentWorkoutSessionSetBadge>? = nil, amendedAt: Date? = nil) {
+    public init(setIndex: Int, setExecutionId: String? = nil, status: RecordedSetStatus?, setType: PrescribedSetType? = nil, loadPercent: Double? = nil, prescribed: WorkoutSetValues?, target: ExecutionTargetValues?, actual: WorkoutSetValues?, measuredDurationSeconds: Int? = nil, adjustedDurationSeconds: Int? = nil, loadBasis: LoadBasis? = nil, repsPerSide: Bool? = nil, isAdditional: Bool? = nil, recordedLaterAt: Date? = nil, adaptationBadges: Set<StudentWorkoutSessionSetBadge>? = nil, amendedAt: Date? = nil) {
         self.setIndex = setIndex
+        self.setExecutionId = setExecutionId
         self.status = status
         self.setType = setType
         self.loadPercent = loadPercent
@@ -68,6 +72,7 @@ public struct PersonalStudentExerciseSetContextView: Codable, JSONEncodable, Has
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case setIndex
+        case setExecutionId
         case status
         case setType
         case loadPercent
@@ -89,6 +94,7 @@ public struct PersonalStudentExerciseSetContextView: Codable, JSONEncodable, Has
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(setIndex, forKey: .setIndex)
+        try container.encodeIfPresent(setExecutionId, forKey: .setExecutionId)
         try container.encode(status, forKey: .status)
         try container.encodeIfPresent(setType, forKey: .setType)
         try container.encodeIfPresent(loadPercent, forKey: .loadPercent)

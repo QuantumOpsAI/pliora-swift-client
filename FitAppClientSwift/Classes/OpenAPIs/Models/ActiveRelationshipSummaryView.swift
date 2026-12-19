@@ -10,12 +10,12 @@ import Foundation
 import AnyCodable
 #endif
 
-/** O vínculo ativo que a troca encerraria. Ele **continua ativo** durante toda a sequência e só termina dentro do commit atômico que cria o novo. */
+/** O vínculo atual, &#x60;ACTIVE&#x60; ou &#x60;PAUSED&#x60;, que a troca encerraria. Ele mantém seu estado durante a sequência e só termina dentro do commit atômico que cria o novo. */
 public struct ActiveRelationshipSummaryView: Codable, JSONEncodable, Hashable {
 
     public static let relationshipIdRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
     public static let personalDisplayNameRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
-    /** Identidade do vínculo ativo. É o valor que `replacement.relationshipId` do aceite tem de ecoar; divergir é `409 ACTIVE_RELATIONSHIP_CHANGED`. */
+    /** Identidade do vínculo atual. É o valor que `replacement.relationshipId` do aceite tem de ecoar; divergir é `409 ACTIVE_RELATIONSHIP_CHANGED`. */
     public var relationshipId: String
     /** Nome do profissional do vínculo atual, preservado byte a byte. */
     public var personalDisplayName: String

@@ -10,21 +10,25 @@ import Foundation
 import AnyCodable
 #endif
 
-/** Leitura da política vigente e do pedido da própria conta, sem dado pessoal. */
+/** Leitura da política vigente, dos textos legais apresentáveis e do pedido da própria conta, sem dado pessoal. A ausência de &#x60;presentation&#x60; bloqueia a confirmação no aplicativo, porque a explicação legal é servida e versionada pelo backend. */
 public struct AccountErasureSurfaceView: Codable, JSONEncodable, Hashable {
 
     /** Política vigente nesta leitura, usada antes de criar um pedido. */
     public var currentPolicy: AccountErasurePolicyView
+    /** Textos legais do fluxo já resolvidos pelo servidor. Ausente ou nula quando não há documento configurado ou quando o servidor não consegue resolver todos os parâmetros; nesse caso o app NÃO apresenta a confirmação. Quando `request` existe, os blocos de recibo e estado que dependem de `requestedAt`, protocolo, `executionDeadlineDate` ou `regretWindowEndsAt` já vêm resolvidos neste mesmo `presentation`; não existe segundo mecanismo. */
+    public var presentation: AccountErasurePresentationView?
     /** Pedido mais recente da conta autenticada, quando existe. */
     public var request: AccountErasureRequestView?
 
-    public init(currentPolicy: AccountErasurePolicyView, request: AccountErasureRequestView? = nil) {
+    public init(currentPolicy: AccountErasurePolicyView, presentation: AccountErasurePresentationView? = nil, request: AccountErasureRequestView? = nil) {
         self.currentPolicy = currentPolicy
+        self.presentation = presentation
         self.request = request
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case currentPolicy
+        case presentation
         case request
     }
 
@@ -33,6 +37,7 @@ public struct AccountErasureSurfaceView: Codable, JSONEncodable, Hashable {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(currentPolicy, forKey: .currentPolicy)
+        try container.encodeIfPresent(presentation, forKey: .presentation)
         try container.encodeIfPresent(request, forKey: .request)
     }
 }

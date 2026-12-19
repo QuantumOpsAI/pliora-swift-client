@@ -65,6 +65,7 @@ FitAppClientSwift/Classes/OpenAPIs/Models/AccountErasureCreateConflictProblemDet
 FitAppClientSwift/Classes/OpenAPIs/Models/AccountErasureInternalProblemDetails.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/AccountErasureNotFoundProblemDetails.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/AccountErasurePolicyView.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/AccountErasurePresentationView.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/AccountErasureProfessionalCopyMode.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/AccountErasureRateLimitProblemDetails.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/AccountErasureRequestStatus.swift
@@ -75,6 +76,8 @@ FitAppClientSwift/Classes/OpenAPIs/Models/AccountErasureReversalUnavailableReaso
 FitAppClientSwift/Classes/OpenAPIs/Models/AccountErasureReversalView.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/AccountErasureServiceUnavailableProblemDetails.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/AccountErasureSurfaceView.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/AccountErasureTextBlockKey.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/AccountErasureTextBlockView.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/AccountErasureUnavailableProblem.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/AccountErasureUnavailableProblemDetails.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/AccountErasureValidationProblemDetails.swift
@@ -1253,6 +1256,9 @@ FitAppClientSwift/Classes/OpenAPIs/Models/VerifyInvitationEmailDiscoveryChalleng
 FitAppClientSwift/Classes/OpenAPIs/Models/VerifyInvitationEmailOwnershipChallengeRequest.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/VerifyOtpChallengeRequest.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/VerifyPersonalStepUpChallengeRequest.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/WebAccountErasureChallenge.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/WebAccountErasureCodeRequest.swift
+FitAppClientSwift/Classes/OpenAPIs/Models/WebAccountErasureConfirmation.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/WebAuthnAssertionResponse.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/WebAuthnAssertionResponseResponse.swift
 FitAppClientSwift/Classes/OpenAPIs/Models/WebAuthnAttestationResponse.swift
@@ -1381,6 +1387,7 @@ docs/AccountErasureCreateConflictProblemDetails.md
 docs/AccountErasureInternalProblemDetails.md
 docs/AccountErasureNotFoundProblemDetails.md
 docs/AccountErasurePolicyView.md
+docs/AccountErasurePresentationView.md
 docs/AccountErasureProfessionalCopyMode.md
 docs/AccountErasureRateLimitProblemDetails.md
 docs/AccountErasureRequestStatus.md
@@ -1391,6 +1398,8 @@ docs/AccountErasureReversalUnavailableReason.md
 docs/AccountErasureReversalView.md
 docs/AccountErasureServiceUnavailableProblemDetails.md
 docs/AccountErasureSurfaceView.md
+docs/AccountErasureTextBlockKey.md
+docs/AccountErasureTextBlockView.md
 docs/AccountErasureUnavailableProblem.md
 docs/AccountErasureUnavailableProblemDetails.md
 docs/AccountErasureValidationProblemDetails.md
@@ -2594,6 +2603,9 @@ docs/VerifyInvitationEmailDiscoveryChallengeRequest.md
 docs/VerifyInvitationEmailOwnershipChallengeRequest.md
 docs/VerifyOtpChallengeRequest.md
 docs/VerifyPersonalStepUpChallengeRequest.md
+docs/WebAccountErasureChallenge.md
+docs/WebAccountErasureCodeRequest.md
+docs/WebAccountErasureConfirmation.md
 docs/WebAuthnAssertionResponse.md
 docs/WebAuthnAssertionResponseResponse.md
 docs/WebAuthnAttestationResponse.md

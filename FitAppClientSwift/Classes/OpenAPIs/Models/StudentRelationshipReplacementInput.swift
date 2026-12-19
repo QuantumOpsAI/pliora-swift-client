@@ -10,14 +10,14 @@ import Foundation
 import AnyCodable
 #endif
 
-/** Confirmação explícita da troca. Obrigatória quando o contexto publicou &#x60;replacement.confirmationRequired: true&#x60;; ausente quando não há vínculo ativo. */
+/** Confirmação explícita da troca. Obrigatória quando o contexto publicou &#x60;replacement.confirmationRequired: true&#x60; (vínculo &#x60;ACTIVE&#x60; ou &#x60;PAUSED&#x60; com outro personal); ausente quando não há troca. */
 public struct StudentRelationshipReplacementInput: Codable, JSONEncodable, Hashable {
 
     public typealias Confirmed = Bool
     public static let relationshipIdRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
     /** Somente `true` é representável: uma troca recusada não vira `false`, vira ausência do aceite. **É só isso que este `const` faz** — ele impede que uma recusa vire um `false` silencioso, e **não** é o que impede a troca acidental. Quem impede a troca acidental é o par `403 ACTIVE_RELATIONSHIP_CONFIRMATION_REQUIRED` e `409 ACTIVE_RELATIONSHIP_CHANGED`, com o compare-and-set de `relationshipId`. O vínculo anterior só termina dentro do commit do novo. */
     public var confirmed: Confirmed
-    /** O vínculo ativo que o contexto publicou. Se o vínculo ativo deixou de ser este, a resposta é `409 ACTIVE_RELATIONSHIP_CHANGED` e nada é alterado. */
+    /** O vínculo atual que o contexto publicou. Se o vínculo atual deixou de ser este, a resposta é `409 ACTIVE_RELATIONSHIP_CHANGED` e nada é alterado. */
     public var relationshipId: String
 
     public init(confirmed: Confirmed, relationshipId: String) {

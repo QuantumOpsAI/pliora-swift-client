@@ -10,7 +10,7 @@ import Foundation
 import AnyCodable
 #endif
 
-/** Encerra a sessão. Pendências de orquestração **não podem ser encerradas em silêncio**: todo exercício adiado e ainda não resolvido é declarado em &#x60;pendingDeferralIds&#x60; com a decisão que o aluno tomou na tela de pendências. Um encerramento que omita um adiamento aberto é &#x60;FINAL_FAILURE/SESSION_HAS_PENDING_DEFERRALS&#x60;, e o fato de adiamento permanece recuperável; nenhuma pendência é descartada pelo servidor por conta própria. */
+/** Encerra a sessão. Terminar nunca é bloqueado por exercício deixado para depois (lote-3 §9.5; &#x60;DOC-STUDENT-WORKOUT-TECH&#x60; §4): &#x60;pendingDeferralResolutions&#x60; pode ser enviado vazio (&#x60;[]&#x60;) mesmo com adiamento aberto, e as séries sem fato permanecem **sem registro** (&#x60;REAL-04&#x60;), nunca convertidas automaticamente em &#x60;SKIPPED&#x60;. Quando o cliente declara uma resolução em &#x60;pendingDeferralResolutions&#x60;, o servidor aplica a decisão explícita; nenhum desfecho é inferido pelo relógio. */
 public struct ExecutionSessionCompletePayload: Codable, JSONEncodable, Hashable {
 
     public enum EndedAtBasis: String, Codable, CaseIterable, CaseIterableDefaultsLast {
@@ -25,7 +25,7 @@ public struct ExecutionSessionCompletePayload: Codable, JSONEncodable, Hashable 
     public var completedAt: Date
     /** A base do instante de término, enviada **só** pela tela de decisão do treino quando a sessão ainda está `IN_PROGRESS` — aberta pelo aviso de treino parado, antes das 12 horas — e o aluno escolhe terminar com o que foi feito. Com ela, o término é o instante do último registro (`lastRecordedAt`), e não o do pedido. O **Terminar treino** de dentro da sessão não envia o campo e usa o instante do pedido. Em sessão `INTERRUPTED` a regra do último registro vale sempre, com ou sem o campo. */
     public var endedAtBasis: EndedAtBasis?
-    /** Uma entrada por adiamento ainda aberto no instante do encerramento; lista vazia significa que não havia pendência, nunca que ela foi ignorada. */
+    /** Resoluções explícitas de adiamentos ainda abertos no instante do encerramento; lista vazia (`[]`) é aceita inclusive com adiamento aberto — terminar nunca é bloqueado (lote-3 §9.5) e as séries sem fato ficam sem registro. */
     public var pendingDeferralResolutions: [DeferralResolutionAtCompletion]
 
     public init(sessionId: String, completedAt: Date, endedAtBasis: EndedAtBasis? = nil, pendingDeferralResolutions: [DeferralResolutionAtCompletion]) {
