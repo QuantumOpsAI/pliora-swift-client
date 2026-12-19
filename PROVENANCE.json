@@ -1,11 +1,11 @@
 {
-  "bundleSha256": "966ffe69cf8861b9d18d12b97fb7a284cb0aea8b773435db150d6ee0a6b444df",
-  "contractVersion": "0.149.0",
+  "bundleSha256": "02b51781a57edd2829b3c3cc509c287ba91a6f767b5ffac6ac648b501779c5d2",
+  "contractVersion": "0.153.0",
   "generator": {
-    "kotlin": "library=jvm-okhttp4,artifactId=fitapp-client-kotlin,groupId=com.fitapp.client,packageName=com.fitapp.client,artifactVersion=0.149.0.1,enumUnknownDefaultCase=true",
-    "swift": "projectName=FitAppClientSwift,library=alamofire,podVersion=0.149.0,useSPM=true,enumUnknownDefaultCase=true",
+    "kotlin": "library=jvm-okhttp4,artifactId=fitapp-client-kotlin,groupId=com.fitapp.client,packageName=com.fitapp.client,artifactVersion=0.153.0.1,enumUnknownDefaultCase=true",
+    "swift": "projectName=FitAppClientSwift,library=alamofire,podVersion=0.153.0,useSPM=true,enumUnknownDefaultCase=true",
     "tool": "openapi-generator-cli",
-    "typescript": "npmName=@pliora/experience-api-client,npmVersion=0.149.0,supportsES6=true,typescriptThreePlus=true,useSingleRequestParameter=true,prefixParameterInterfaces=true,enumUnknownDefaultCase=true,gitHost=github.com,gitUserId=QuantumOpsAI,gitRepoId=pliora-contracts",
+    "typescript": "npmName=@pliora/experience-api-client,npmVersion=0.153.0,supportsES6=true,typescriptThreePlus=true,useSingleRequestParameter=true,prefixParameterInterfaces=true,enumUnknownDefaultCase=true,gitHost=github.com,gitUserId=QuantumOpsAI,gitRepoId=pliora-contracts",
     "typescriptCliOptions": [
       "--git-host",
       "github.com",
@@ -16,10 +16,10 @@
     ],
     "version": "7.24.0"
   },
-  "releaseVersion": "0.149.0",
-  "sourceCommit": "0d50ba87a017e40fd230ff9e738c158981e985a9",
+  "releaseVersion": "0.153.0",
+  "sourceCommit": "49ca3264ff527687c4ae95e5fce0b337533e1f86",
   "sourceRepository": "https://github.com/QuantumOpsAI/pliora-contracts",
   "specPath": "openapi/fitapp-experience-api-v1.yaml",
-  "specSha256": "793f4a0dcc6019852a893b9c363cf5148845615dc69003971436cbacd4cec094",
-  "swiftClientSha256": "7e159fc3339a2f51a3d1f12d9f993674ffbc36e5f56855e809904f2c181c4538"
+  "specSha256": "79988333f4c3edc0afe7acbce8f92f161cbe795a64ba6ae57d9fec6435e2100b",
+  "swiftClientSha256": "524000f96b8e06ef184f1ce4bbc7f4dad05f8bf0e3bdc914e590b46098166626"
 }

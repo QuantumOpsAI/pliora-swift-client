@@ -7,12 +7,14 @@ Method | HTTP request | Description
 [**authorizeAccountEmailConfirmationOrigin**](IdentityAPI.md#authorizeaccountemailconfirmationorigin) | **POST** /identity/account/email-confirmation/attempts/{attemptId}/origin-proof | Validar prova exclusiva de origem da mesma conta
 [**cancelAccountEmailConfirmationAttempt**](IdentityAPI.md#cancelaccountemailconfirmationattempt) | **POST** /identity/account/email-confirmation/attempts/{attemptId}/cancellation | Cancelar tentativa pendente sem alegar desfazer commit conhecido
 [**confirmAccountEmail**](IdentityAPI.md#confirmaccountemail) | **POST** /identity/account/email-confirmation/attempts/{attemptId}/verification | Confirmar endereço na mesma conta em commit atômico
+[**confirmWebAccountErasureCode**](IdentityAPI.md#confirmwebaccounterasurecode) | **POST** /public/account-erasure/confirm-code | Confirmar titularidade para iniciar a exclusão de conta pela web
 [**getAccountEmailConfirmationAttempt**](IdentityAPI.md#getaccountemailconfirmationattempt) | **GET** /identity/account/email-confirmation/attempts/{attemptId} | Reler tentativa e entrega para retomar ou resolver resposta perdida
 [**getAccountEmailConfirmationAvailability**](IdentityAPI.md#getaccountemailconfirmationavailability) | **GET** /identity/account/email-confirmation | Consultar oferta opcional autenticada
 [**getAuthenticatedIdentityProfile**](IdentityAPI.md#getauthenticatedidentityprofile) | **GET** /identity/me | Obter a identidade de apresentação da sessão autenticada
 [**getEntryContext**](IdentityAPI.md#getentrycontext) | **GET** /identity/entry-context | Ler os contextos atuais da conta autenticada, fora de /sync
 [**proveSocialIdentity**](IdentityAPI.md#provesocialidentity) | **POST** /identity/social-proof | Trocar prova externa por um contexto de identidade FitApp
 [**proveSocialIdentityJourney**](IdentityAPI.md#provesocialidentityjourney) | **POST** /identity/journeys/social-proof | Trocar prova social pela próxima etapa segura da jornada
+[**requestWebAccountErasureCode**](IdentityAPI.md#requestwebaccounterasurecode) | **POST** /public/account-erasure/request-code | Solicitar código para exclusão de conta pela web
 [**startAccountEmailConfirmationAttempt**](IdentityAPI.md#startaccountemailconfirmationattempt) | **POST** /identity/account/email-confirmation/attempts | Abrir tentativa da própria conta sem alterar endereço
 [**startAccountEmailConfirmationDestinationChallenge**](IdentityAPI.md#startaccountemailconfirmationdestinationchallenge) | **POST** /identity/account/email-confirmation/attempts/{attemptId}/destination-challenges | Pedir posse do destino após origem autorizada
 [**startAccountEmailConfirmationOriginIntent**](IdentityAPI.md#startaccountemailconfirmationoriginintent) | **POST** /identity/account/email-confirmation/attempts/{attemptId}/origin-intents | Abrir autorização contemporânea da origem
@@ -190,6 +192,58 @@ Name | Type | Description  | Notes
 
  - **Content-Type**: application/json
  - **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **confirmWebAccountErasureCode**
+```swift
+    open class func confirmWebAccountErasureCode(webAccountErasureConfirmation: WebAccountErasureConfirmation, acceptLanguage: String? = nil, completion: @escaping (_ data: Void?, _ error: Error?) -> Void)
+```
+
+Confirmar titularidade para iniciar a exclusão de conta pela web
+
+Um código válido e de uso único admite automaticamente a exclusão de uma conta associada ao endereço verificado. A resposta não confirma a existência da conta nem a conclusão da exclusão. O prazo padrão do fluxo web é de sete dias.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import FitAppClientSwift
+
+let webAccountErasureConfirmation = WebAccountErasureConfirmation(challengeId: 123, code: "code_example") // WebAccountErasureConfirmation |
+let acceptLanguage = "acceptLanguage_example" // String | Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q=0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. (optional)
+
+// Confirmar titularidade para iniciar a exclusão de conta pela web
+IdentityAPI.confirmWebAccountErasureCode(webAccountErasureConfirmation: webAccountErasureConfirmation, acceptLanguage: acceptLanguage) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **webAccountErasureConfirmation** | [**WebAccountErasureConfirmation**](WebAccountErasureConfirmation.md) |  |
+ **acceptLanguage** | **String** | Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q&#x3D;0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. | [optional]
+
+### Return type
+
+Void (empty response body)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -491,6 +545,58 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**IdentityJourneyResponse**](IdentityJourneyResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **requestWebAccountErasureCode**
+```swift
+    open class func requestWebAccountErasureCode(webAccountErasureCodeRequest: WebAccountErasureCodeRequest, acceptLanguage: String? = nil, completion: @escaping (_ data: WebAccountErasureChallenge?, _ error: Error?) -> Void)
+```
+
+Solicitar código para exclusão de conta pela web
+
+O status e o formato da resposta não revelam se o endereço está associado a uma conta. Limites por endereço e IP são aplicados antes de iniciar o desafio.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import FitAppClientSwift
+
+let webAccountErasureCodeRequest = WebAccountErasureCodeRequest(email: "email_example") // WebAccountErasureCodeRequest |
+let acceptLanguage = "acceptLanguage_example" // String | Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q=0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. (optional)
+
+// Solicitar código para exclusão de conta pela web
+IdentityAPI.requestWebAccountErasureCode(webAccountErasureCodeRequest: webAccountErasureCodeRequest, acceptLanguage: acceptLanguage) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **webAccountErasureCodeRequest** | [**WebAccountErasureCodeRequest**](WebAccountErasureCodeRequest.md) |  |
+ **acceptLanguage** | **String** | Preferência conforme RFC 9110. Canonicalizar tags BCP 47; descartar item inválido ou q&#x3D;0; ordenar por q decrescente e primeira posição no empate; consolidar duplicatas pela maior preferência e primeira posição associada a ela; selecionar somente match exato em {pt-BR, en-US}. pt, en, pt-PT e en-GB não implicam região. Wildcard elegível, ausência, valor integralmente inválido ou falta de match resolvem para pt-BR. Influencia somente server_localized e formatação autorizada; nunca altera client_owned, editorial, authored_preserved ou machine_code. | [optional]
+
+### Return type
+
+[**WebAccountErasureChallenge**](WebAccountErasureChallenge.md)
 
 ### Authorization
 

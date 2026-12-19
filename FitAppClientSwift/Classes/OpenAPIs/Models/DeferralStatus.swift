@@ -10,7 +10,7 @@ import Foundation
 import AnyCodable
 #endif
 
-/** Estado do adiamento. &#x60;DEFERRED&#x60; é pendência aberta e bloqueia o encerramento da sessão enquanto não for resolvida; &#x60;RESUMED&#x60; e &#x60;SKIPPED&#x60; são terminais. O cliente lista as pendências abertas na tela de encerramento e o servidor recusa encerrar com pendência não declarada. */
+/** Estado do adiamento. &#x60;DEFERRED&#x60; é pendência aberta, visível e recuperável durante a sessão; &#x60;RESUMED&#x60; e &#x60;SKIPPED&#x60; são terminais. Encerrar a sessão nunca é bloqueado por um adiamento &#x60;DEFERRED&#x60; (lote-3 §9.5): as séries sem fato ficam sem registro e o servidor nunca as converte automaticamente em &#x60;SKIPPED&#x60;. */
 public enum DeferralStatus: String, Codable, CaseIterable, CaseIterableDefaultsLast {
     case deferred = "DEFERRED"
     case resumed = "RESUMED"

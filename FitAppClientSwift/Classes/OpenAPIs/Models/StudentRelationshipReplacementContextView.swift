@@ -10,11 +10,11 @@ import Foundation
 import AnyCodable
 #endif
 
-/** Se há troca, e o que ela exige. Sem vínculo ativo, &#x60;confirmationRequired&#x60; é falso, &#x60;activeRelationship&#x60; é estruturalmente ausente e &#x60;sharingCategories&#x60; é a lista vazia — compartilhamento só existe quando há passado a compartilhar. */
+/** Se há troca, e o que ela exige. Sem vínculo &#x60;ACTIVE&#x60; ou &#x60;PAUSED&#x60; com outro personal, &#x60;confirmationRequired&#x60; é falso, &#x60;activeRelationship&#x60; é estruturalmente ausente e &#x60;sharingCategories&#x60; é a lista vazia. */
 public struct StudentRelationshipReplacementContextView: Codable, JSONEncodable, Hashable {
 
     public static let sharingCategoriesRule = ArrayRule(minItems: nil, maxItems: nil, uniqueItems: true)
-    /** Verdadeiro quando existe vínculo ativo e o aceite exige `replacement.confirmed`. */
+    /** Verdadeiro quando existe vínculo `ACTIVE` ou `PAUSED` com outro personal e o aceite exige `replacement.confirmed`. */
     public var confirmationRequired: Bool
     public var activeRelationship: ActiveRelationshipSummaryView?
     /** Categorias realmente disponíveis, **todas desmarcadas**: esta lista é oferta, nunca decisão. Inação não é consentimento. */

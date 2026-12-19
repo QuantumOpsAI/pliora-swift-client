@@ -10,11 +10,12 @@ import Foundation
 import AnyCodable
 #endif
 
-/** A evolução de um exercício **numa variante**: as execuções por data, do mais recente ao mais antigo, e os recordes da variante. Nenhuma leitura soma, compara ou ordena variantes diferentes; o servidor entrega cada série com o valor e a unidade em que foi gravada, e a tela converte só para exibir. Não há total, média, tendência nem veredicto de melhor execução. Os recordes valem para a variante inteira e vêm em toda página. Período ausente é ausente, nunca zero. */
+/** A evolução de um exercício **numa variante**: as execuções por data, do mais recente ao mais antigo, e os recordes da variante. Nenhuma leitura soma, compara ou ordena variantes diferentes; o servidor entrega cada série com o valor e a unidade em que foi gravada, e a tela converte só para exibir. Não há total, média, tendência nem veredicto de melhor execução. A variante lida, os recordes dela e a lista de variantes executadas para o seletor vêm inteiros em toda página. Período ausente é ausente, nunca zero. */
 public struct StudentExerciseProgressView: Codable, JSONEncodable, Hashable {
 
     public static let exerciseIdRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
     public static let displayNameRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
+    public static let variantsRule = ArrayRule(minItems: 1, maxItems: 50, uniqueItems: false)
     public static let sessionsRule = ArrayRule(minItems: nil, maxItems: 20, uniqueItems: false)
     public static let recordsRule = ArrayRule(minItems: nil, maxItems: 200, uniqueItems: false)
     public static let nextCursorRule = StringRule(minLength: 1, maxLength: 512, pattern: "^[A-Za-z0-9_-]+$")
@@ -24,6 +25,8 @@ public struct StudentExerciseProgressView: Codable, JSONEncodable, Hashable {
     public var displayName: String
     /** A variante lida — a pedida, ou a de execução mais recente quando `variantId` não veio —, com a data da última execução e a contagem de sessões. */
     public var variant: StudentExerciseProgressVariant
+    /** Todas as variantes executadas pelo aluno para este exercício, uma por par de variante e contexto de equipamento, incluindo o par lido. A ordem é do servidor e não expressa desempenho. A lista vem inteira em toda página. */
+    public var variants: [StudentExerciseProgressVariant]
     /** As execuções da variante nesta página, do dia mais recente ao mais antigo. Vazia só quando a página está além da última. */
     public var sessions: [StudentExerciseProgressSession]
     /** Os recordes da variante, projeção sobre as séries elegíveis dela: o melhor de cada critério e de cada unidade gravada — um `MAX_LOAD` por unidade, um `MAX_REPS_AT_LOAD` por carga e unidade, um `MAX_DURATION` por carga e unidade. Vazia quando a variante ainda não tem recorde — a primeira vez não é recorde. */
@@ -31,10 +34,11 @@ public struct StudentExerciseProgressView: Codable, JSONEncodable, Hashable {
     /** Cursor opaco da próxima página de sessões, **nulo na última**. Nunca é offset, índice ou dado a ser interpretado pelo cliente; é base64url, sem espaço nem pontuação. */
     public var nextCursor: String?
 
-    public init(exerciseId: String, displayName: String, variant: StudentExerciseProgressVariant, sessions: [StudentExerciseProgressSession], records: [StudentProgressRecord], nextCursor: String?) {
+    public init(exerciseId: String, displayName: String, variant: StudentExerciseProgressVariant, variants: [StudentExerciseProgressVariant], sessions: [StudentExerciseProgressSession], records: [StudentProgressRecord], nextCursor: String?) {
         self.exerciseId = exerciseId
         self.displayName = displayName
         self.variant = variant
+        self.variants = variants
         self.sessions = sessions
         self.records = records
         self.nextCursor = nextCursor
@@ -44,6 +48,7 @@ public struct StudentExerciseProgressView: Codable, JSONEncodable, Hashable {
         case exerciseId
         case displayName
         case variant
+        case variants
         case sessions
         case records
         case nextCursor
@@ -56,6 +61,7 @@ public struct StudentExerciseProgressView: Codable, JSONEncodable, Hashable {
         try container.encode(exerciseId, forKey: .exerciseId)
         try container.encode(displayName, forKey: .displayName)
         try container.encode(variant, forKey: .variant)
+        try container.encode(variants, forKey: .variants)
         try container.encode(sessions, forKey: .sessions)
         try container.encode(records, forKey: .records)
         try container.encode(nextCursor, forKey: .nextCursor)
