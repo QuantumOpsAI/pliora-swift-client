@@ -1,0 +1,9 @@
+# WorkoutAuthoringProposalList
+
+## Properties
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**items** | [WorkoutAuthoringProposalSummary] |  |
+**nextCursor** | **String** | Continuação opaca desta leitura; &#x60;null&#x60; na última página. | [optional]
+
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
