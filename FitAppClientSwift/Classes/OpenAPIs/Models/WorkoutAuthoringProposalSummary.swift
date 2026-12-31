@@ -15,6 +15,7 @@ public struct WorkoutAuthoringProposalSummary: Codable, JSONEncodable, Hashable 
     public static let proposalIdRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
     public static let requestIdRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
     public static let revisionRule = NumericRule<Int>(minimum: 1, exclusiveMinimum: false, maximum: 5, exclusiveMaximum: false, multipleOf: nil)
+    public static let studentNameRule = StringRule(minLength: 1, maxLength: 120, pattern: nil)
     public static let warningsCountRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 14, exclusiveMaximum: false, multipleOf: nil)
     public static let unresolvedCountRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 84, exclusiveMaximum: false, multipleOf: nil)
     /** Identificador público opaco. O cliente não deve inferir semântica, ordem ou tipo interno. */
@@ -32,12 +33,14 @@ public struct WorkoutAuthoringProposalSummary: Codable, JSONEncodable, Hashable 
     public var origin: WorkoutAuthoringProposalOrigin
     /** Rótulo do aluno já visível na sessão do personal; só em `INDIVIDUAL`. */
     public var studentLabel: String?
+    /** Nome de exibição do perfil do aluno; só em `INDIVIDUAL` com vínculo ativo ou pausado. Ausente em `TEMPLATE`, vínculo encerrado, perfil sem nome ou falha de leitura. */
+    public var studentName: String?
     /** Total de avisos por treino somados (até 2 por treino × 7). */
     public var warningsCount: Int
     /** Movimentos ainda sem exercício confirmado — os itens \"Escolher exercício\" da revisão. */
     public var unresolvedCount: Int
 
-    public init(proposalId: String, requestId: String, mode: WorkoutAuthoringMode, state: WorkoutAuthoringProposalState, revision: Int, submittedAt: Date, expiresAt: Date, origin: WorkoutAuthoringProposalOrigin, studentLabel: String? = nil, warningsCount: Int, unresolvedCount: Int) {
+    public init(proposalId: String, requestId: String, mode: WorkoutAuthoringMode, state: WorkoutAuthoringProposalState, revision: Int, submittedAt: Date, expiresAt: Date, origin: WorkoutAuthoringProposalOrigin, studentLabel: String? = nil, studentName: String? = nil, warningsCount: Int, unresolvedCount: Int) {
         self.proposalId = proposalId
         self.requestId = requestId
         self.mode = mode
@@ -47,6 +50,7 @@ public struct WorkoutAuthoringProposalSummary: Codable, JSONEncodable, Hashable 
         self.expiresAt = expiresAt
         self.origin = origin
         self.studentLabel = studentLabel
+        self.studentName = studentName
         self.warningsCount = warningsCount
         self.unresolvedCount = unresolvedCount
     }
@@ -61,6 +65,7 @@ public struct WorkoutAuthoringProposalSummary: Codable, JSONEncodable, Hashable 
         case expiresAt
         case origin
         case studentLabel
+        case studentName
         case warningsCount
         case unresolvedCount
     }
@@ -78,6 +83,7 @@ public struct WorkoutAuthoringProposalSummary: Codable, JSONEncodable, Hashable 
         try container.encode(expiresAt, forKey: .expiresAt)
         try container.encode(origin, forKey: .origin)
         try container.encodeIfPresent(studentLabel, forKey: .studentLabel)
+        try container.encodeIfPresent(studentName, forKey: .studentName)
         try container.encode(warningsCount, forKey: .warningsCount)
         try container.encode(unresolvedCount, forKey: .unresolvedCount)
     }

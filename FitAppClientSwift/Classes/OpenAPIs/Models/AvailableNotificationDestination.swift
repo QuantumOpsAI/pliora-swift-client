@@ -13,6 +13,7 @@ import AnyCodable
 public enum AvailableNotificationDestination: Codable, JSONEncodable, Hashable {
     case typePersonalActionsDigestDestination(PersonalActionsDigestDestination)
     case typePersonalActivityDigestDestination(PersonalActivityDigestDestination)
+    case typePersonalAiAuthoringDestination(PersonalAiAuthoringDestination)
     case typePersonalAnalysisDestination(PersonalAnalysisDestination)
     case typePersonalAnamnesisReviewDestination(PersonalAnamnesisReviewDestination)
     case typePersonalObservationReviewDestination(PersonalObservationReviewDestination)
@@ -37,6 +38,8 @@ public enum AvailableNotificationDestination: Codable, JSONEncodable, Hashable {
         case .typePersonalActionsDigestDestination(let value):
             try container.encode(value)
         case .typePersonalActivityDigestDestination(let value):
+            try container.encode(value)
+        case .typePersonalAiAuthoringDestination(let value):
             try container.encode(value)
         case .typePersonalAnalysisDestination(let value):
             try container.encode(value)
@@ -82,6 +85,8 @@ public enum AvailableNotificationDestination: Codable, JSONEncodable, Hashable {
             self = .typePersonalActionsDigestDestination(try PersonalActionsDigestDestination(from: decoder))
         case "PERSONAL_ACTIVITY_DIGEST":
             self = .typePersonalActivityDigestDestination(try PersonalActivityDigestDestination(from: decoder))
+        case "PERSONAL_AI_AUTHORING":
+            self = .typePersonalAiAuthoringDestination(try PersonalAiAuthoringDestination(from: decoder))
         case "PERSONAL_ANALYSIS":
             self = .typePersonalAnalysisDestination(try PersonalAnalysisDestination(from: decoder))
         case "PERSONAL_ANAMNESIS_REVIEW":

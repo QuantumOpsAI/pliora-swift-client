@@ -14,18 +14,23 @@ public struct WorkoutAuthoringConnectionList: Codable, JSONEncodable, Hashable {
 
     public static let itemsRule = ArrayRule(minItems: nil, maxItems: 20, uniqueItems: false)
     public static let nextCursorRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
+    public static let serverUrlRule = StringRule(minLength: 1, maxLength: 200, pattern: nil)
     public var items: [WorkoutAuthoringConnectionView]
     /** Continuação opaca desta leitura; `null` na última página. */
     public var nextCursor: String?
+    /** Endereço do servidor MCP deste ambiente, para o personal copiar. */
+    public var serverUrl: String?
 
-    public init(items: [WorkoutAuthoringConnectionView], nextCursor: String? = nil) {
+    public init(items: [WorkoutAuthoringConnectionView], nextCursor: String? = nil, serverUrl: String? = nil) {
         self.items = items
         self.nextCursor = nextCursor
+        self.serverUrl = serverUrl
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case items
         case nextCursor
+        case serverUrl
     }
 
     // Encodable protocol methods
@@ -34,5 +39,6 @@ public struct WorkoutAuthoringConnectionList: Codable, JSONEncodable, Hashable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(items, forKey: .items)
         try container.encodeIfPresent(nextCursor, forKey: .nextCursor)
+        try container.encodeIfPresent(serverUrl, forKey: .serverUrl)
     }
 }

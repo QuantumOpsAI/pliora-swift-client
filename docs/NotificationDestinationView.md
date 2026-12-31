@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 **state** | **String** |  |
 **requiredContext** | **String** |  |
 **kind** | **String** |  |
-**destinationData** | [**PersonalStudentHistoryDestinationData**](PersonalStudentHistoryDestinationData.md) |  |
+**destinationData** | **AnyCodable** |  |
 **asOf** | **Date** | Instante RFC 3339 / ISO 8601 com offset explícito. |
 **expiresAt** | **Date** | Instante RFC 3339 / ISO 8601 com offset explícito. |
 

@@ -15,6 +15,7 @@ public struct WorkoutAuthoringRequestView: Codable, JSONEncodable, Hashable {
     public static let requestIdRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
     public static let revisionRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 5, exclusiveMaximum: false, multipleOf: nil)
     public static let relationshipIdRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
+    public static let studentNameRule = StringRule(minLength: 1, maxLength: 120, pattern: nil)
     public static let proposalIdRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
     /** Identificador público opaco. O cliente não deve inferir semântica, ordem ou tipo interno. */
     public var requestId: String
@@ -28,11 +29,15 @@ public struct WorkoutAuthoringRequestView: Codable, JSONEncodable, Hashable {
     public var relationshipId: String?
     /** Rótulo do aluno já visível na sessão do personal; só em `INDIVIDUAL`. */
     public var studentLabel: String?
+    /** Nome de exibição do perfil do aluno; só em `INDIVIDUAL` com vínculo ativo ou pausado. Ausente em `TEMPLATE`, vínculo encerrado, perfil sem nome ou falha de leitura. */
+    public var studentName: String?
+    /** Até quando a IA pode enviar (criação + 30 min). */
+    public var expiresAt: Date?
     public var parameters: WorkoutAuthoringParameters
     /** Proposta atual quando existe; `null` sem proposta. */
     public var proposalId: String?
 
-    public init(requestId: String, mode: WorkoutAuthoringMode, state: WorkoutAuthoringRequestState, revision: Int, createdAt: Date, relationshipId: String? = nil, studentLabel: String? = nil, parameters: WorkoutAuthoringParameters, proposalId: String?) {
+    public init(requestId: String, mode: WorkoutAuthoringMode, state: WorkoutAuthoringRequestState, revision: Int, createdAt: Date, relationshipId: String? = nil, studentLabel: String? = nil, studentName: String? = nil, expiresAt: Date? = nil, parameters: WorkoutAuthoringParameters, proposalId: String?) {
         self.requestId = requestId
         self.mode = mode
         self.state = state
@@ -40,6 +45,8 @@ public struct WorkoutAuthoringRequestView: Codable, JSONEncodable, Hashable {
         self.createdAt = createdAt
         self.relationshipId = relationshipId
         self.studentLabel = studentLabel
+        self.studentName = studentName
+        self.expiresAt = expiresAt
         self.parameters = parameters
         self.proposalId = proposalId
     }
@@ -52,6 +59,8 @@ public struct WorkoutAuthoringRequestView: Codable, JSONEncodable, Hashable {
         case createdAt
         case relationshipId
         case studentLabel
+        case studentName
+        case expiresAt
         case parameters
         case proposalId
     }
@@ -67,6 +76,8 @@ public struct WorkoutAuthoringRequestView: Codable, JSONEncodable, Hashable {
         try container.encode(createdAt, forKey: .createdAt)
         try container.encodeIfPresent(relationshipId, forKey: .relationshipId)
         try container.encodeIfPresent(studentLabel, forKey: .studentLabel)
+        try container.encodeIfPresent(studentName, forKey: .studentName)
+        try container.encodeIfPresent(expiresAt, forKey: .expiresAt)
         try container.encode(parameters, forKey: .parameters)
         try container.encode(proposalId, forKey: .proposalId)
     }
