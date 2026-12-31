@@ -17,6 +17,8 @@ public struct WorkoutAuthoringMovementResolution: Codable, JSONEncodable, Hashab
     public static let exerciseRefRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
     public static let prescribedVariantIdRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
     public static let displayNameRule = StringRule(minLength: 1, maxLength: 120, pattern: nil)
+    public static let suggestedVariantIdRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
+    public static let suggestedDisplayNameRule = StringRule(minLength: 1, maxLength: 120, pattern: nil)
     public var status: WorkoutAuthoringResolutionStatus
     /** Exercício sugerido pelo servidor para o movimento; o personal confirma ou troca. */
     public var suggestedExerciseRef: String?
@@ -26,13 +28,22 @@ public struct WorkoutAuthoringMovementResolution: Codable, JSONEncodable, Hashab
     public var prescribedVariantId: String?
     /** Nome do exercício na prescrição, preenchido pelo app com o nome exibido na busca no momento da escolha e ajustável pelo personal; preservado verbatim UTF-8 e copiado para `PrescriptionDraftExercise.displayName` no aceite — obrigatório com `CONFIRMED` e proibido com `SUGGESTED` ou `PENDING`. */
     public var displayName: String?
+    /** Origem da sugestão. Presente com `SUGGESTED`; permanece em `CONFIRMED` quando a confirmação aceitou a sugestão sem troca. Só em resposta. */
+    public var suggestionSource: WorkoutAuthoringSuggestionSource?
+    /** Variante sugerida; presente com `SUGGESTED`. Só em resposta. */
+    public var suggestedVariantId: String?
+    /** Nome do exercício sugerido; presente com `SUGGESTED`. Só em resposta. */
+    public var suggestedDisplayName: String?
 
-    public init(status: WorkoutAuthoringResolutionStatus, suggestedExerciseRef: String? = nil, exerciseRef: String? = nil, prescribedVariantId: String? = nil, displayName: String? = nil) {
+    public init(status: WorkoutAuthoringResolutionStatus, suggestedExerciseRef: String? = nil, exerciseRef: String? = nil, prescribedVariantId: String? = nil, displayName: String? = nil, suggestionSource: WorkoutAuthoringSuggestionSource? = nil, suggestedVariantId: String? = nil, suggestedDisplayName: String? = nil) {
         self.status = status
         self.suggestedExerciseRef = suggestedExerciseRef
         self.exerciseRef = exerciseRef
         self.prescribedVariantId = prescribedVariantId
         self.displayName = displayName
+        self.suggestionSource = suggestionSource
+        self.suggestedVariantId = suggestedVariantId
+        self.suggestedDisplayName = suggestedDisplayName
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -41,6 +52,9 @@ public struct WorkoutAuthoringMovementResolution: Codable, JSONEncodable, Hashab
         case exerciseRef
         case prescribedVariantId
         case displayName
+        case suggestionSource
+        case suggestedVariantId
+        case suggestedDisplayName
     }
 
     // Encodable protocol methods
@@ -52,6 +66,9 @@ public struct WorkoutAuthoringMovementResolution: Codable, JSONEncodable, Hashab
         try container.encodeIfPresent(exerciseRef, forKey: .exerciseRef)
         try container.encodeIfPresent(prescribedVariantId, forKey: .prescribedVariantId)
         try container.encodeIfPresent(displayName, forKey: .displayName)
+        try container.encodeIfPresent(suggestionSource, forKey: .suggestionSource)
+        try container.encodeIfPresent(suggestedVariantId, forKey: .suggestedVariantId)
+        try container.encodeIfPresent(suggestedDisplayName, forKey: .suggestedDisplayName)
     }
 }
 
@@ -59,6 +76,7 @@ public struct WorkoutAuthoringMovementResolution: Codable, JSONEncodable, Hashab
 extension WorkoutAuthoringMovementResolution: UnknownCaseCheckable {
     public var containsUnknownDefaultOpenApiCase: Bool {
         if status == .unknownDefaultOpenApi { return true }
+        if suggestionSource == .unknownDefaultOpenApi { return true }
         return false
     }
 }

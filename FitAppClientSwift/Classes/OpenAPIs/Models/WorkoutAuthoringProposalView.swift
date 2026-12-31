@@ -16,6 +16,7 @@ public struct WorkoutAuthoringProposalView: Codable, JSONEncodable, Hashable {
     public static let requestIdRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
     public static let revisionRule = NumericRule<Int>(minimum: 1, exclusiveMinimum: false, maximum: 5, exclusiveMaximum: false, multipleOf: nil)
     public static let relationshipIdRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
+    public static let studentNameRule = StringRule(minLength: 1, maxLength: 120, pattern: nil)
     public static let summariesRule = ArrayRule(minItems: 1, maxItems: 7, uniqueItems: false)
     public static let unresolvedCountRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 84, exclusiveMaximum: false, multipleOf: nil)
     public static let revisionChangesRule = ArrayRule(minItems: nil, maxItems: 100, uniqueItems: false)
@@ -29,13 +30,28 @@ public struct WorkoutAuthoringProposalView: Codable, JSONEncodable, Hashable {
     public var revision: Int
     /** Instante RFC 3339 / ISO 8601 com offset explícito. */
     public var submittedAt: Date
-    /** Vencimento da proposta sem revisão (jornada §10, 24 h); depois dele some da caixa. */
+    /** Prazo de 24 h da proposta não assumida (jornada §10). Em `IN_REVIEW` e nos estados finais repete o último valor gravado e **não** deve ser exibido. */
     public var expiresAt: Date
     public var origin: WorkoutAuthoringProposalOrigin
     /** Vínculo de destino; só em `INDIVIDUAL`. */
     public var relationshipId: String?
     /** Rótulo do aluno já visível na sessão do personal; só em `INDIVIDUAL`. */
     public var studentLabel: String?
+    /** Nome de exibição do perfil do aluno; só em `INDIVIDUAL` com vínculo ativo ou pausado. Ausente em `TEMPLATE`, vínculo encerrado, perfil sem nome ou falha de leitura. */
+    public var studentName: String?
+    public var parameters: WorkoutAuthoringParameters?
+    /** Criação da solicitação. */
+    public var requestCreatedAt: Date?
+    /** Até quando a IA pode reenviar: enquanto `state = PENDING`, antes deste instante e com `revision` abaixo de 5. */
+    public var requestExpiresAt: Date?
+    /** Prazo da revisão assumida; só em `IN_REVIEW`. */
+    public var reviewDeadline: Date?
+    /** Presente em `ACCEPTED`, `DISCARDED` e `EXPIRED`. */
+    public var endReason: WorkoutAuthoringEndReason?
+    /** Resultado do aceite; presente em `ACCEPTED`. */
+    public var acceptance: WorkoutAuthoringAcceptanceView?
+    /** Verdadeiro quando o personal está no limite de modelos ativos; enviado em `PENDING` e `IN_REVIEW`, para o app avisar antes de pedir o nome. */
+    public var templateLimitReached: Bool?
     public var plan: WorkoutAuthoringPlan
     public var summaries: [WorkoutAuthoringSummary]
     /** Movimentos ainda sem exercício confirmado; qualquer valor acima de zero bloqueia o aceite. */
@@ -45,7 +61,7 @@ public struct WorkoutAuthoringProposalView: Codable, JSONEncodable, Hashable {
     /** Mudanças da última revisão em relação à anterior (jornada §8.3 — exercício trocado, séries, descanso); só presente quando `revision` > 1. Só a última revisão pode ser aceita. */
     public var revisionChanges: [WorkoutAuthoringRevisionChange]?
 
-    public init(proposalId: String, requestId: String, mode: WorkoutAuthoringMode, state: WorkoutAuthoringProposalState, revision: Int, submittedAt: Date, expiresAt: Date, origin: WorkoutAuthoringProposalOrigin, relationshipId: String? = nil, studentLabel: String? = nil, plan: WorkoutAuthoringPlan, summaries: [WorkoutAuthoringSummary], unresolvedCount: Int, draftComparison: WorkoutAuthoringDraftComparison? = nil, revisionChanges: [WorkoutAuthoringRevisionChange]? = nil) {
+    public init(proposalId: String, requestId: String, mode: WorkoutAuthoringMode, state: WorkoutAuthoringProposalState, revision: Int, submittedAt: Date, expiresAt: Date, origin: WorkoutAuthoringProposalOrigin, relationshipId: String? = nil, studentLabel: String? = nil, studentName: String? = nil, parameters: WorkoutAuthoringParameters? = nil, requestCreatedAt: Date? = nil, requestExpiresAt: Date? = nil, reviewDeadline: Date? = nil, endReason: WorkoutAuthoringEndReason? = nil, acceptance: WorkoutAuthoringAcceptanceView? = nil, templateLimitReached: Bool? = nil, plan: WorkoutAuthoringPlan, summaries: [WorkoutAuthoringSummary], unresolvedCount: Int, draftComparison: WorkoutAuthoringDraftComparison? = nil, revisionChanges: [WorkoutAuthoringRevisionChange]? = nil) {
         self.proposalId = proposalId
         self.requestId = requestId
         self.mode = mode
@@ -56,6 +72,14 @@ public struct WorkoutAuthoringProposalView: Codable, JSONEncodable, Hashable {
         self.origin = origin
         self.relationshipId = relationshipId
         self.studentLabel = studentLabel
+        self.studentName = studentName
+        self.parameters = parameters
+        self.requestCreatedAt = requestCreatedAt
+        self.requestExpiresAt = requestExpiresAt
+        self.reviewDeadline = reviewDeadline
+        self.endReason = endReason
+        self.acceptance = acceptance
+        self.templateLimitReached = templateLimitReached
         self.plan = plan
         self.summaries = summaries
         self.unresolvedCount = unresolvedCount
@@ -74,6 +98,14 @@ public struct WorkoutAuthoringProposalView: Codable, JSONEncodable, Hashable {
         case origin
         case relationshipId
         case studentLabel
+        case studentName
+        case parameters
+        case requestCreatedAt
+        case requestExpiresAt
+        case reviewDeadline
+        case endReason
+        case acceptance
+        case templateLimitReached
         case plan
         case summaries
         case unresolvedCount
@@ -95,6 +127,14 @@ public struct WorkoutAuthoringProposalView: Codable, JSONEncodable, Hashable {
         try container.encode(origin, forKey: .origin)
         try container.encodeIfPresent(relationshipId, forKey: .relationshipId)
         try container.encodeIfPresent(studentLabel, forKey: .studentLabel)
+        try container.encodeIfPresent(studentName, forKey: .studentName)
+        try container.encodeIfPresent(parameters, forKey: .parameters)
+        try container.encodeIfPresent(requestCreatedAt, forKey: .requestCreatedAt)
+        try container.encodeIfPresent(requestExpiresAt, forKey: .requestExpiresAt)
+        try container.encodeIfPresent(reviewDeadline, forKey: .reviewDeadline)
+        try container.encodeIfPresent(endReason, forKey: .endReason)
+        try container.encodeIfPresent(acceptance, forKey: .acceptance)
+        try container.encodeIfPresent(templateLimitReached, forKey: .templateLimitReached)
         try container.encode(plan, forKey: .plan)
         try container.encode(summaries, forKey: .summaries)
         try container.encode(unresolvedCount, forKey: .unresolvedCount)
@@ -108,6 +148,7 @@ extension WorkoutAuthoringProposalView: UnknownCaseCheckable {
     public var containsUnknownDefaultOpenApiCase: Bool {
         if mode == .unknownDefaultOpenApi { return true }
         if state == .unknownDefaultOpenApi { return true }
+        if endReason == .unknownDefaultOpenApi { return true }
         return false
     }
 }

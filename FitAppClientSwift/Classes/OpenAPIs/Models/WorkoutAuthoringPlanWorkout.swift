@@ -14,7 +14,7 @@ public struct WorkoutAuthoringPlanWorkout: Codable, JSONEncodable, Hashable {
 
     public static let nameRule = StringRule(minLength: 1, maxLength: 120, pattern: nil)
     public static let exercisesRule = ArrayRule(minItems: 1, maxItems: 12, uniqueItems: false)
-    /** Nome do treino no rascunho ou modelo criado pelo aceite (vira `PrescriptionDraftWorkout.name`). A proposta da IA chega sem nome; o app o preenche na cópia de trabalho e o personal pode ajustá-lo. Ausente em qualquer treino da cópia exibida, o aceite responde `422` com `fieldErrors[].field = plan.workouts[<i>].name` e `code = required`. O servidor nunca gera nome. */
+    /** Nome do treino no rascunho ou modelo criado pelo aceite (vira `PrescriptionDraftWorkout.name`). O servidor preenche, na primeira leitura, com o nome dado pela IA (até 40 caracteres), e o personal pode ajustá-lo. Ao receber o nome da IA, `\"\"` já é recusado pelo schema da ferramenta (`minLength: 1`); texto só com espaços passa pelo schema e, depois de aparado pelo servidor, conta como ausente. O servidor exige começo com letra ou dígito e, depois, só letras, dígitos, espaço e ` · - / & ,`, sem quebra de linha, tabulação, caractere de controle ou invisível; a violação é `INVALID_TEXT`, com o `path` do campo e sem repetir o valor recusado. Ausente em qualquer treino da cópia exibida, o aceite responde `422` com `fieldErrors[].field = plan.workouts[<i>].name` e `code = required`. O servidor não inventa nome. */
     public var name: String?
     public var exercises: [WorkoutAuthoringPlanExercise]
 

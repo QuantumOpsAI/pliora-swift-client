@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **expiresAt** | **Date** | Instante RFC 3339 / ISO 8601 com offset explícito. |
 **origin** | [**WorkoutAuthoringProposalOrigin**](WorkoutAuthoringProposalOrigin.md) |  |
 **studentLabel** | **String** | Rótulo do aluno já visível na sessão do personal; só em &#x60;INDIVIDUAL&#x60;. | [optional]
+**studentName** | **String** | Nome de exibição do perfil do aluno; só em &#x60;INDIVIDUAL&#x60; com vínculo ativo ou pausado. Ausente em &#x60;TEMPLATE&#x60;, vínculo encerrado, perfil sem nome ou falha de leitura. | [optional]
 **warningsCount** | **Int** | Total de avisos por treino somados (até 2 por treino × 7). |
 **unresolvedCount** | **Int** | Movimentos ainda sem exercício confirmado — os itens \&quot;Escolher exercício\&quot; da revisão. |
 

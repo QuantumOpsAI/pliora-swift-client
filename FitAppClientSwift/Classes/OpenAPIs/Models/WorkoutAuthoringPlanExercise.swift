@@ -10,27 +10,35 @@ import Foundation
 import AnyCodable
 #endif
 
+/** Exercício do plano. &#x60;movementCode&#x60; e &#x60;label&#x60; faltam no exercício acrescentado pelo personal, e sem &#x60;movementCode&#x60; a resolução precisa ser &#x60;CONFIRMED&#x60;. */
 public struct WorkoutAuthoringPlanExercise: Codable, JSONEncodable, Hashable {
 
     public static let movementCodeRule = StringRule(minLength: nil, maxLength: nil, pattern: "^mv_[a-z0-9_]{2,32}$")
     public static let labelRule = StringRule(minLength: 1, maxLength: 64, pattern: nil)
     public static let groupsRule = ArrayRule(minItems: 1, maxItems: 10, uniqueItems: false)
-    public var movementCode: String
+    public static let noteRule = StringRule(minLength: 1, maxLength: 160, pattern: nil)
+    public var movementCode: String?
     /** Rótulo autoral do vocabulário próprio, em pt-BR. */
-    public var label: String
+    public var label: String?
     public var groups: [WorkoutAuthoringPlanGroup]
     public var restRange: WorkoutAuthoringRestRange?
     /** Marca meta por lado; incompatível com séries por tempo. */
     public var repsPerSide: Bool?
     public var resolution: WorkoutAuthoringMovementResolution
+    /** Observação curta do exercício; é sugestão que o personal revisa. */
+    public var note: String?
+    /** Autoria de `note`; calculada pelo servidor. */
+    public var noteOrigin: WorkoutAuthoringNoteOrigin?
 
-    public init(movementCode: String, label: String, groups: [WorkoutAuthoringPlanGroup], restRange: WorkoutAuthoringRestRange? = nil, repsPerSide: Bool? = nil, resolution: WorkoutAuthoringMovementResolution) {
+    public init(movementCode: String? = nil, label: String? = nil, groups: [WorkoutAuthoringPlanGroup], restRange: WorkoutAuthoringRestRange? = nil, repsPerSide: Bool? = nil, resolution: WorkoutAuthoringMovementResolution, note: String? = nil, noteOrigin: WorkoutAuthoringNoteOrigin? = nil) {
         self.movementCode = movementCode
         self.label = label
         self.groups = groups
         self.restRange = restRange
         self.repsPerSide = repsPerSide
         self.resolution = resolution
+        self.note = note
+        self.noteOrigin = noteOrigin
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -40,17 +48,29 @@ public struct WorkoutAuthoringPlanExercise: Codable, JSONEncodable, Hashable {
         case restRange
         case repsPerSide
         case resolution
+        case note
+        case noteOrigin
     }
 
     // Encodable protocol methods
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
-        try container.encode(movementCode, forKey: .movementCode)
-        try container.encode(label, forKey: .label)
+        try container.encodeIfPresent(movementCode, forKey: .movementCode)
+        try container.encodeIfPresent(label, forKey: .label)
         try container.encode(groups, forKey: .groups)
         try container.encodeIfPresent(restRange, forKey: .restRange)
         try container.encodeIfPresent(repsPerSide, forKey: .repsPerSide)
         try container.encode(resolution, forKey: .resolution)
+        try container.encodeIfPresent(note, forKey: .note)
+        try container.encodeIfPresent(noteOrigin, forKey: .noteOrigin)
+    }
+}
+
+
+extension WorkoutAuthoringPlanExercise: UnknownCaseCheckable {
+    public var containsUnknownDefaultOpenApiCase: Bool {
+        if noteOrigin == .unknownDefaultOpenApi { return true }
+        return false
     }
 }

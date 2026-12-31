@@ -24,22 +24,35 @@ public struct WorkoutAuthoringRevisionChange: Codable, JSONEncodable, Hashable {
     }
     public static let workoutIndexRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 6, exclusiveMaximum: false, multipleOf: nil)
     public static let exerciseIndexRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 11, exclusiveMaximum: false, multipleOf: nil)
+    public static let labelRule = StringRule(minLength: 1, maxLength: 64, pattern: nil)
     /** Treino afetado na última revisão (posição 0-based). */
     public var workoutIndex: Int
     /** Exercício afetado dentro do treino; ausente em mudança de treino inteiro. */
     public var exerciseIndex: Int?
     public var change: Change
+    /** Rótulo do movimento ou nome do treino afetado. */
+    public var label: String?
+    /** Como era antes. `MOVEMENT_CHANGED` traz `label`; `SETS_CHANGED`, `groups`; `REST_CHANGED`, `restRange`; ausente em `EXERCISE_ADDED` e `WORKOUT_ADDED`. */
+    public var previous: WorkoutAuthoringChangeSnapshot?
+    /** Como ficou, com os mesmos campos por tipo; ausente em `EXERCISE_REMOVED` e `WORKOUT_REMOVED`. */
+    public var current: WorkoutAuthoringChangeSnapshot?
 
-    public init(workoutIndex: Int, exerciseIndex: Int? = nil, change: Change) {
+    public init(workoutIndex: Int, exerciseIndex: Int? = nil, change: Change, label: String? = nil, previous: WorkoutAuthoringChangeSnapshot? = nil, current: WorkoutAuthoringChangeSnapshot? = nil) {
         self.workoutIndex = workoutIndex
         self.exerciseIndex = exerciseIndex
         self.change = change
+        self.label = label
+        self.previous = previous
+        self.current = current
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case workoutIndex
         case exerciseIndex
         case change
+        case label
+        case previous
+        case current
     }
 
     // Encodable protocol methods
@@ -49,6 +62,9 @@ public struct WorkoutAuthoringRevisionChange: Codable, JSONEncodable, Hashable {
         try container.encode(workoutIndex, forKey: .workoutIndex)
         try container.encodeIfPresent(exerciseIndex, forKey: .exerciseIndex)
         try container.encode(change, forKey: .change)
+        try container.encodeIfPresent(label, forKey: .label)
+        try container.encodeIfPresent(previous, forKey: .previous)
+        try container.encodeIfPresent(current, forKey: .current)
     }
 }
 

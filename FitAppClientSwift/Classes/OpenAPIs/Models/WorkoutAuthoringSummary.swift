@@ -16,17 +16,21 @@ public struct WorkoutAuthoringSummary: Codable, JSONEncodable, Hashable {
     public static let setCountRule = NumericRule<Int>(minimum: 1, exclusiveMinimum: false, maximum: 120, exclusiveMaximum: false, multipleOf: nil)
     public static let estimatedMinutesRule = NumericRule<Int>(minimum: 1, exclusiveMinimum: false, maximum: 10000, exclusiveMaximum: false, multipleOf: nil)
     public static let warningsRule = ArrayRule(minItems: 0, maxItems: 2, uniqueItems: false)
+    public static let missingRestCountRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 12, exclusiveMaximum: false, multipleOf: nil)
     public var exerciseCount: Int
     public var setCount: Int
     /** Estimativa operacional, sem valor clínico. */
     public var estimatedMinutes: Int
     public var warnings: [WorkoutAuthoringWarning]
+    /** Exercícios do treino sem descanso informado (base do aviso de tempo parcial). */
+    public var missingRestCount: Int?
 
-    public init(exerciseCount: Int, setCount: Int, estimatedMinutes: Int, warnings: [WorkoutAuthoringWarning]) {
+    public init(exerciseCount: Int, setCount: Int, estimatedMinutes: Int, warnings: [WorkoutAuthoringWarning], missingRestCount: Int? = nil) {
         self.exerciseCount = exerciseCount
         self.setCount = setCount
         self.estimatedMinutes = estimatedMinutes
         self.warnings = warnings
+        self.missingRestCount = missingRestCount
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -34,6 +38,7 @@ public struct WorkoutAuthoringSummary: Codable, JSONEncodable, Hashable {
         case setCount
         case estimatedMinutes
         case warnings
+        case missingRestCount
     }
 
     // Encodable protocol methods
@@ -44,5 +49,6 @@ public struct WorkoutAuthoringSummary: Codable, JSONEncodable, Hashable {
         try container.encode(setCount, forKey: .setCount)
         try container.encode(estimatedMinutes, forKey: .estimatedMinutes)
         try container.encode(warnings, forKey: .warnings)
+        try container.encodeIfPresent(missingRestCount, forKey: .missingRestCount)
     }
 }
